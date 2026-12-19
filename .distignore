@@ -14,3 +14,4 @@ phpcs.xml.dist
 phpstan.neon.dist
 .phpunit.cache
 README.md
+CONTRIBUTING.md
