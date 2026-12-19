@@ -48,4 +48,6 @@ add_action(
 	}
 );
 
+register_activation_hook( FILE, array( Plugin::class, 'activate' ) );
+register_deactivation_hook( FILE, array( Plugin::class, 'deactivate' ) );
 add_action( 'plugins_loaded', array( Plugin::class, 'boot' ) );

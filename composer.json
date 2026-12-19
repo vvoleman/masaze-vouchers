@@ -17,7 +17,7 @@
 		"phpstan/extension-installer": "^1.4",
 		"php-stubs/woocommerce-stubs": "*"
 	},
-	"autoload": { "psr-4": { "Vvoleman\\Vouchers\\": "src/" }, "files": [ "src/functions.php" ] },
+	"autoload": { "psr-4": { "Vvoleman\\Vouchers\\": "src/" }, "files": [ "src/functions.php", "src/api.php" ] },
 	"autoload-dev": { "psr-4": { "Vvoleman\\Vouchers\\Tests\\": "tests/" } },
 	"config": {
 		"allow-plugins": {

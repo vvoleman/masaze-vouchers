@@ -25,6 +25,7 @@
 	<rule ref="WordPress.Security.EscapeOutput.ExceptionNotEscaped">
 		<exclude-pattern>/src/Domain/*</exclude-pattern>
 		<exclude-pattern>/src/Application/*</exclude-pattern>
+		<exclude-pattern>/src/Infrastructure/Persistence/*</exclude-pattern>
 	</rule>
 	<!-- Soubory pojmenované podle obsahu, ne podle tříd WP stylu. -->
 	<rule ref="WordPress.Files.FileName"><exclude-pattern>*</exclude-pattern></rule>
