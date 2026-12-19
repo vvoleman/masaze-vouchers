@@ -33,7 +33,7 @@ final class CodeGenerator {
 
 	public function is_valid_format( string $code ): bool {
 		$pattern = sprintf(
-			'/^%s(-[%s]{%d}){%d}$/',
+			'/^%s(-[%s]{%d}){%d}\z/',
 			preg_quote( $this->prefix, '/' ),
 			self::ALPHABET,
 			$this->group_length,
