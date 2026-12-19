@@ -13,13 +13,16 @@ declare(strict_types=1);
 
 namespace Vvoleman\Vouchers\WooCommerce;
 
+use Vvoleman\Vouchers\Application\Port\TemplateRepository;
 use Vvoleman\Vouchers\Contracts\Hookable;
 use WC_Product;
 use WP_Post;
 
-final class ProductVoucherFields implements Hookable {
+final readonly class ProductVoucherFields implements Hookable {
 
 	public const TAB = 'vvoleman_vouchers';
+
+	public function __construct( private TemplateRepository $templates ) {}
 
 	public function register(): void {
 		add_filter( 'woocommerce_product_data_tabs', $this->add_tab( ... ) );
@@ -88,6 +91,14 @@ final class ProductVoucherFields implements Hookable {
 				),
 			)
 		);
+		woocommerce_wp_select(
+			array(
+				'id'      => ProductMeta::TEMPLATE,
+				'label'   => __( 'Template', 'vvoleman-vouchers' ),
+				'value'   => (string) $product?->get_meta( ProductMeta::TEMPLATE ),
+				'options' => $this->template_options( __( 'Default template', 'vvoleman-vouchers' ) ),
+			)
+		);
 		woocommerce_wp_text_input(
 			array(
 				'id'          => ProductMeta::SERVICE_NAME,
@@ -108,7 +119,7 @@ final class ProductVoucherFields implements Hookable {
 
 	private function save_product( WC_Product $product ): void {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- nonce a oprávnění ověřil WooCommerce před woocommerce_admin_process_product_object.
-		foreach ( array( ProductMeta::TYPE, ProductMeta::ENTRIES, ProductMeta::VALIDITY, ProductMeta::SERVICE_NAME ) as $key ) {
+		foreach ( array( ProductMeta::TYPE, ProductMeta::ENTRIES, ProductMeta::VALIDITY, ProductMeta::TEMPLATE, ProductMeta::SERVICE_NAME ) as $key ) {
 			$value = isset( $_POST[ $key ] ) ? sanitize_text_field( wp_unslash( $_POST[ $key ] ) ) : '';
 			$product->update_meta_data( $key, ProductMeta::sanitize( $key, $value ) );
 		}
@@ -148,6 +159,16 @@ final class ProductVoucherFields implements Hookable {
 				'wrapper_class' => 'form-row form-row-last',
 			)
 		);
+		woocommerce_wp_select(
+			array(
+				'id'            => ProductMeta::TEMPLATE . '_' . $loop,
+				'name'          => ProductMeta::TEMPLATE . '[' . $loop . ']',
+				'label'         => __( 'Template', 'vvoleman-vouchers' ),
+				'value'         => (string) $product->get_meta( ProductMeta::TEMPLATE ),
+				'options'       => $this->template_options( __( 'From the product', 'vvoleman-vouchers' ) ),
+				'wrapper_class' => 'form-row form-row-full',
+			)
+		);
 		/**
 		 * Vlastní pole u varianty.
 		 *
@@ -164,10 +185,27 @@ final class ProductVoucherFields implements Hookable {
 	 */
 	private function save_variation( WC_Product $variation, int $index ): void {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- nonce a oprávnění ověřil WooCommerce (ukládání variant).
-		foreach ( array( ProductMeta::ENTRIES, ProductMeta::VALIDITY ) as $key ) {
+		foreach ( array( ProductMeta::ENTRIES, ProductMeta::VALIDITY, ProductMeta::TEMPLATE ) as $key ) {
 			$value = isset( $_POST[ $key ][ $index ] ) ? sanitize_text_field( wp_unslash( $_POST[ $key ][ $index ] ) ) : '';
 			$variation->update_meta_data( $key, ProductMeta::sanitize( $key, $value ) );
 		}
 		// phpcs:enable
+	}
+
+	/**
+	 * Zapnuté šablony pro výběr; vypnutá zůstane vidět, pokud je už nastavená.
+	 *
+	 * @param string $placeholder Popisek prázdné volby.
+	 * @return array<int|string, string>
+	 */
+	private function template_options( string $placeholder ): array {
+		$options = array( '' => $placeholder );
+		foreach ( $this->templates->all() as $template ) {
+			$options[ (string) $template->id ] = $template->enabled
+				? $template->name
+				/* translators: %s: template name. */
+				: sprintf( __( '%s (disabled)', 'vvoleman-vouchers' ), $template->name );
+		}
+		return $options;
 	}
 }

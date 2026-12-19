@@ -21,4 +21,8 @@ final class FakeOrderGateway implements OrderGateway {
 	public function add_note( int $order_id, string $note ): void {
 		$this->notes[ $order_id ][] = $note;
 	}
+
+	public function number( int $order_id ): string {
+		return 'N' . $order_id;
+	}
 }

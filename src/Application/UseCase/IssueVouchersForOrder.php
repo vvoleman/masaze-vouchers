@@ -14,6 +14,7 @@ namespace Vvoleman\Vouchers\Application\UseCase;
 
 use RuntimeException;
 use Vvoleman\Vouchers\Application\ChangeSet;
+use Vvoleman\Vouchers\Application\Document\TemplateResolver;
 use Vvoleman\Vouchers\Application\EventType;
 use Vvoleman\Vouchers\Application\IssueResult;
 use Vvoleman\Vouchers\Application\OrderLine;
@@ -49,6 +50,7 @@ final readonly class IssueVouchersForOrder {
 		private OrderGateway $orders,
 		private ProductCatalog $catalog,
 		private IssuanceSettings $settings,
+		private TemplateResolver $templates,
 		private Clock $clock,
 	) {}
 
@@ -107,7 +109,7 @@ final readonly class IssueVouchersForOrder {
 			new OrderLink( $line->order_id, $line->item_id, $index ),
 			$line->product_id,
 			$line->variation_id,
-			null,
+			$this->templates->revision_for_issue( $config->template_id ),
 		);
 	}
 

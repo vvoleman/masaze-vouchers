@@ -22,6 +22,8 @@ final class IssuanceOptions implements IssuanceSettings {
 	public const DEFAULT_TEMPLATE = 'vvoleman_vouchers_default_template';
 	public const PAID_STATUSES    = 'vvoleman_vouchers_paid_statuses';
 	public const MAX_PER_ORDER    = 'vvoleman_vouchers_max_per_order';
+	public const PRINT_METHODS    = 'vvoleman_vouchers_print_methods';
+	public const COMPLETE_ORDER   = 'vvoleman_vouchers_complete_order';
 
 	public const DEFAULT_PAID_STATUSES = array( 'processing', 'completed' );
 	public const DEFAULT_MAX_PER_ORDER = 10;
@@ -68,5 +70,22 @@ final class IssuanceOptions implements IssuanceSettings {
 	public function max_per_order(): int {
 		$max = (int) get_option( self::MAX_PER_ORDER, self::DEFAULT_MAX_PER_ORDER );
 		return max( 1, min( 50, $max ) );
+	}
+
+	/**
+	 * Platební metody, u kterých jdou poukazy obchodu k tisku místo zákazníkovi.
+	 *
+	 * @return list<string>
+	 */
+	public function print_methods(): array {
+		$methods = get_option( self::PRINT_METHODS, array() );
+		return is_array( $methods ) ? array_values( array_filter( array_map( 'strval', $methods ) ) ) : array();
+	}
+
+	/**
+	 * Po odeslání poukazů přepnout objednávku na Dokončeno.
+	 */
+	public function complete_order(): bool {
+		return 'no' !== get_option( self::COMPLETE_ORDER, 'yes' );
 	}
 }

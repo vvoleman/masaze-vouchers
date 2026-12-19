@@ -28,4 +28,9 @@ interface OrderGateway {
 	 * @param string $note     Text.
 	 */
 	public function add_note( int $order_id, string $note ): void;
+
+	/**
+	 * Číslo objednávky, jak ho vidí zákazník (může se lišit od ID).
+	 */
+	public function number( int $order_id ): string;
 }

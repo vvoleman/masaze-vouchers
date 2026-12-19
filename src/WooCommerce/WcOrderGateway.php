@@ -52,4 +52,9 @@ final class WcOrderGateway implements OrderGateway {
 			$order->add_order_note( $note );
 		}
 	}
+
+	public function number( int $order_id ): string {
+		$order = wc_get_order( $order_id );
+		return $order instanceof WC_Order ? $order->get_order_number() : (string) $order_id;
+	}
 }

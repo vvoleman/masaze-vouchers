@@ -18,6 +18,9 @@ use Vvoleman\Vouchers\Application\Port\OrderGateway;
 use Vvoleman\Vouchers\Application\Port\ProductCatalog;
 use Vvoleman\Vouchers\Application\UseCase\CancelOrderVouchers;
 use Vvoleman\Vouchers\Application\UseCase\IssueVouchersForOrder;
+use Vvoleman\Vouchers\Application\UseCase\SendOrderVouchers;
+use Throwable;
+use WC_Order;
 use Vvoleman\Vouchers\Application\VoucherView;
 use Vvoleman\Vouchers\Contracts\Hookable;
 use Vvoleman\Vouchers\Domain\Channel;
@@ -27,6 +30,8 @@ use Vvoleman\Vouchers\Settings\IssuanceOptions;
 final readonly class OrderVouchers implements Hookable {
 
 	public const ISSUE_HOOK = 'vvoleman_vouchers/issue_order';
+	public const SEND_HOOK  = 'vvoleman_vouchers/send_order';
+	public const ATTEMPTS   = 3;
 	public const GROUP      = 'vvoleman-vouchers';
 
 	public function __construct(
@@ -35,11 +40,13 @@ final readonly class OrderVouchers implements Hookable {
 		private OrderGateway $orders,
 		private ProductCatalog $catalog,
 		private IssuanceOptions $options,
+		private SendOrderVouchers $send,
 	) {}
 
 	public function register(): void {
 		add_action( 'woocommerce_order_status_changed', $this->status_changed( ... ), 10, 3 );
 		add_action( self::ISSUE_HOOK, $this->run_issue( ... ) );
+		add_action( self::SEND_HOOK, $this->run_send( ... ), 10, 2 );
 	}
 
 	/**
@@ -84,11 +91,68 @@ final readonly class OrderVouchers implements Hookable {
 		 * @param IssueResult $result   Vystavené poukazy.
 		 */
 		do_action( 'vvoleman_vouchers/order_issued', $order_id, $result );
+		if ( array() !== $result->issued ) {
+			$this->schedule_send( $order_id, 1 );
+		}
 		return $result;
 	}
 
 	private function run_issue( int $order_id ): void {
 		$this->issue( $order_id );
+	}
+
+	/**
+	 * Naplánuje odeslání e-mailu s poukazy (s odstupem při opakování).
+	 *
+	 * @param int $order_id Objednávka.
+	 * @param int $attempt  Pokus 1 až ATTEMPTS.
+	 */
+	public function schedule_send( int $order_id, int $attempt ): void {
+		$args = array(
+			'order_id' => $order_id,
+			'attempt'  => $attempt,
+		);
+		if ( function_exists( 'as_schedule_single_action' ) ) {
+			as_schedule_single_action( time() + ( $attempt - 1 ) * 5 * MINUTE_IN_SECONDS, self::SEND_HOOK, $args, self::GROUP, true );
+			return;
+		}
+		$this->run_send( $order_id, $attempt );
+	}
+
+	/**
+	 * Odešle poukazy. Při chybě zkusí znovu (celkem ATTEMPTS pokusů), pak zapíše poznámku k objednávce.
+	 *
+	 * @param int $order_id Objednávka.
+	 * @param int $attempt  Pokus.
+	 */
+	private function run_send( int $order_id, int $attempt = 1 ): void {
+		$order = wc_get_order( $order_id );
+		if ( ! $order instanceof WC_Order ) {
+			return;
+		}
+		$to_shop = in_array( $order->get_payment_method(), $this->options->print_methods(), true );
+		try {
+			$sent = $this->send->handle( $order_id, $to_shop );
+		} catch ( Throwable $e ) {
+			$sent = null;
+			/* translators: %s: error message. */
+			$this->orders->add_note( $order_id, sprintf( __( 'Sending vouchers failed: %s', 'vvoleman-vouchers' ), $e->getMessage() ) );
+		}
+		if ( null === $sent ) {
+			if ( $attempt < self::ATTEMPTS ) {
+				$this->schedule_send( $order_id, $attempt + 1 );
+				return;
+			}
+			/* translators: %d: number of attempts. */
+			$this->orders->add_note( $order_id, sprintf( __( 'Vouchers could not be emailed after %d attempts. Check the email settings and send them again from the order.', 'vvoleman-vouchers' ), self::ATTEMPTS ) );
+			return;
+		}
+		if ( $sent > 0 ) {
+			$this->orders->add_note( $order_id, $to_shop ? __( 'Vouchers were sent to the shop to print.', 'vvoleman-vouchers' ) : __( 'Vouchers were emailed to the customer.', 'vvoleman-vouchers' ) );
+			if ( $this->options->complete_order() && ! $order->has_status( 'completed' ) ) {
+				$order->update_status( 'completed' );
+			}
+		}
 	}
 
 	/**

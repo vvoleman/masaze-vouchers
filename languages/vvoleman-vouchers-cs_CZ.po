@@ -337,3 +337,123 @@ msgid_plural "One order can contain at most %d vouchers."
 msgstr[0] "Jedna objednávka může obsahovat nejvýše %d poukaz."
 msgstr[1] "Jedna objednávka může obsahovat nejvýše %d poukazy."
 msgstr[2] "Jedna objednávka může obsahovat nejvýše %d poukazů."
+
+msgid "%s (disabled)"
+msgstr "%s (vypnutá)"
+
+msgid ""
+"Book your visit in advance and bring the voucher with you, printed or on "
+"your phone."
+msgstr ""
+"Termín si prosím rezervujte předem a poukaz vezměte s sebou, vytištěný nebo "
+"v telefonu."
+
+msgid "Code: %s"
+msgstr "Kód: %s"
+
+msgid "Comma separated. Defaults to %s."
+msgstr "Více adres oddělte čárkou. Výchozí je %s."
+
+msgid "Default template"
+msgstr "Výchozí šablona"
+
+msgid "Entries: %s"
+msgstr "Počet vstupů: %s"
+
+msgid "For: %s"
+msgstr "Pro: %s"
+
+msgid "Hello %s,"
+msgstr "Dobrý den, %s,"
+
+msgid "How to use the voucher"
+msgstr "Jak poukaz uplatnit"
+
+msgid "Print the attached vouchers and hand them over to the customer."
+msgstr "Přiložené poukazy vytiskněte a předejte zákazníkovi."
+
+msgid "Recipient(s)"
+msgstr "Příjemci"
+
+msgid "Sending vouchers failed: %s"
+msgstr "Odeslání poukazů selhalo: %s"
+
+msgid ""
+"Sent to the customer after payment. Each voucher is attached as a separate "
+"PDF."
+msgstr ""
+"Posílá se zákazníkovi po zaplacení. Každý poukaz je v příloze jako "
+"samostatné PDF."
+
+msgid ""
+"Sent to the shop instead of the customer for payment methods selected in the"
+" voucher settings."
+msgstr ""
+"Posílá se obchodu místo zákazníkovi u platebních metod vybraných v nastavení"
+" poukazů."
+
+msgid "Shown below the list of vouchers."
+msgstr "Zobrazí se pod seznamem poukazů."
+
+msgid "Template"
+msgstr "Šablona"
+
+msgid "Thank you, your payment has arrived. We look forward to your visit."
+msgstr "Děkujeme, platba dorazila. Těšíme se na vaši návštěvu."
+
+msgid "Valid until {valid_until}"
+msgstr "Platí do {valid_until}"
+
+msgid "Valid until: %s"
+msgstr "Platí do: %s"
+
+msgid ""
+"Vouchers could not be emailed after %d attempts. Check the email settings "
+"and send them again from the order."
+msgstr ""
+"Poukazy se nepodařilo odeslat ani po %d pokusech. Zkontrolujte nastavení "
+"e-mailů a odešlete je znovu z objednávky."
+
+msgid "Vouchers to print"
+msgstr "Poukazy k tisku"
+
+msgid "Vouchers were emailed to the customer."
+msgstr "Poukazy byly odeslány zákazníkovi e-mailem."
+
+msgid "Vouchers were sent to the shop to print."
+msgstr "Poukazy byly odeslány obchodu k tisku."
+
+msgid "Your vouchers are ready"
+msgstr "Vaše poukazy jsou připravené"
+
+msgid "Your vouchers from {site_title}"
+msgstr "Vaše poukazy od {site_title}"
+
+msgid "[{site_title}] Vouchers to print for order {order_number}"
+msgstr "[{site_title}] Poukazy k tisku k objednávce {order_number}"
+
+msgid "default template in the settings"
+msgstr "výchozí šablona v nastavení"
+
+msgid "for {recipient}"
+msgstr "pro {recipient}"
+
+msgid "Code"
+msgstr "Kód"
+
+msgid "Valid until"
+msgstr "Platí do"
+
+msgctxt "PDF file name"
+msgid "voucher"
+msgstr "poukaz"
+
+msgid "your voucher from order %s is attached to this email as a PDF."
+msgid_plural ""
+"your vouchers from order %s are attached to this email, each as a separate "
+"PDF."
+msgstr[0] "v příloze posíláme poukaz z objednávky %s jako PDF."
+msgstr[1] ""
+"v příloze posíláme poukazy z objednávky %s, každý jako samostatné PDF."
+msgstr[2] ""
+"v příloze posíláme poukazy z objednávky %s, každý jako samostatné PDF."

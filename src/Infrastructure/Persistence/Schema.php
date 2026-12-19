@@ -13,7 +13,7 @@ namespace Vvoleman\Vouchers\Infrastructure\Persistence;
 
 final class Schema {
 
-	public const VERSION = '1';
+	public const VERSION = '2';
 	public const OPTION  = 'vvoleman_vouchers_db_version';
 
 	/**
@@ -27,6 +27,8 @@ final class Schema {
 		$vouchers    = $prefix . Tables::VOUCHERS;
 		$redemptions = $prefix . Tables::REDEMPTIONS;
 		$events      = $prefix . Tables::EVENTS;
+		$templates   = $prefix . Tables::TEMPLATES;
+		$revisions   = $prefix . Tables::REVISIONS;
 
 		return array(
 			"CREATE TABLE {$vouchers} (
@@ -90,6 +92,23 @@ final class Schema {
   PRIMARY KEY  (id),
   KEY voucher_id (voucher_id),
   KEY created_at (created_at)
+) ENGINE=InnoDB {$collate};",
+			"CREATE TABLE {$templates} (
+  id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  name varchar(190) NOT NULL,
+  enabled tinyint(1) unsigned NOT NULL DEFAULT 1,
+  revision_id bigint(20) unsigned DEFAULT NULL,
+  updated_at datetime NOT NULL,
+  PRIMARY KEY  (id)
+) ENGINE=InnoDB {$collate};",
+			"CREATE TABLE {$revisions} (
+  id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  template_id bigint(20) unsigned NOT NULL,
+  definition longtext NOT NULL,
+  created_at datetime NOT NULL,
+  created_by bigint(20) unsigned DEFAULT NULL,
+  PRIMARY KEY  (id),
+  KEY template_id (template_id)
 ) ENGINE=InnoDB {$collate};",
 		);
 	}

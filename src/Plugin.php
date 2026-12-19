@@ -25,7 +25,21 @@ use Vvoleman\Vouchers\Infrastructure\WordPress\ExpiredHoldsJob;
 use Vvoleman\Vouchers\Infrastructure\WordPress\HookDispatcher;
 use Vvoleman\Vouchers\Infrastructure\WordPress\Installer;
 use Vvoleman\Vouchers\Infrastructure\WordPress\WordPressClock;
+use Vvoleman\Vouchers\Application\Document\BuiltInTemplate;
+use Vvoleman\Vouchers\Infrastructure\Pdf\BundledFonts;
+use Vvoleman\Vouchers\Infrastructure\Pdf\DompdfRenderer;
+use Vvoleman\Vouchers\Infrastructure\Pdf\FontCollection;
+use Vvoleman\Vouchers\Infrastructure\Pdf\LazyRenderer;
+use Vvoleman\Vouchers\Infrastructure\Persistence\DbTemplateRepository;
+use Vvoleman\Vouchers\Infrastructure\WordPress\CustomFonts;
+use Vvoleman\Vouchers\Infrastructure\WordPress\Storage;
+use Vvoleman\Vouchers\Infrastructure\WordPress\WpFormats;
+use Vvoleman\Vouchers\Infrastructure\WordPress\WpImageSource;
+use Vvoleman\Vouchers\Infrastructure\WordPress\WpShopProfile;
 use Vvoleman\Vouchers\Settings\IssuanceOptions;
+use Vvoleman\Vouchers\WooCommerce\Email\Emails;
+use Vvoleman\Vouchers\WooCommerce\Email\WcVoucherMailer;
+use Vvoleman\Vouchers\WooCommerce\WcTemplateUsage;
 use Vvoleman\Vouchers\Settings\VoucherSettings;
 use Vvoleman\Vouchers\WooCommerce\CartLimit;
 use Vvoleman\Vouchers\WooCommerce\OrderVouchers;
@@ -53,6 +67,7 @@ final class Plugin {
 		$options         = new IssuanceOptions();
 		self::$container = self::build_container( $options );
 		$container       = self::$container;
+		$templates       = $container->ports->templates;
 
 		$dir = dirname( FILE );
 
@@ -66,10 +81,11 @@ final class Plugin {
 			new OrderPayment( $dir . '/blocks/order-payment', $dir . '/views/order-payment.php' ),
 			new Installer( self::wpdb() ),
 			new ExpiredHoldsJob( $container->release_expired ),
-			new ProductVoucherFields(),
-			new CartLimit( $container->catalog, $options ),
-			new OrderVouchers( $container->issue, $container->cancel_order, $container->orders, $container->catalog, $options ),
-			// PDF, e-maily a administrace přibudou v dalších krocích.
+			new ProductVoucherFields( $templates ),
+			new CartLimit( $container->ports->catalog, $options ),
+			new OrderVouchers( $container->issue, $container->cancel_order, $container->ports->orders, $container->ports->catalog, $options, $container->send ),
+			new Emails( $dir . '/templates/' ),
+			// Administrace a editor šablon přibudou v dalších krocích.
 		);
 
 		foreach ( $services as $service ) {
@@ -96,17 +112,37 @@ final class Plugin {
 	}
 
 	private static function build_container( IssuanceOptions $options ): Container {
-		$db = new WpdbDatabase( self::wpdb() );
+		$db      = new WpdbDatabase( self::wpdb() );
+		$formats = new WpFormats();
+		$dir     = dirname( FILE );
+		$fonts   = new FontCollection( new BundledFonts( $dir . '/assets/fonts', $dir . '/vendor/dompdf/dompdf/lib/fonts' ), new CustomFonts() );
 		return new Container(
-			new DbVoucherRepository( $db ),
-			new DbRedemptionRepository( $db ),
-			new DbEventLog( $db ),
-			new DatabaseTransaction( $db ),
-			new HookDispatcher(),
-			new WordPressClock(),
-			new WcOrderGateway(),
-			new WcProductCatalog(),
-			$options,
+			new Ports(
+				new DbVoucherRepository( $db ),
+				new DbRedemptionRepository( $db ),
+				new DbEventLog( $db ),
+				new DatabaseTransaction( $db ),
+				new HookDispatcher(),
+				new WordPressClock(),
+				new WcOrderGateway(),
+				new WcProductCatalog(),
+				$options,
+				new DbTemplateRepository( $db ),
+				new WcTemplateUsage( $options ),
+				new LazyRenderer( static fn(): DompdfRenderer => new DompdfRenderer( $fonts, new WpImageSource(), Storage::dir( 'cache' ) ) ),
+				new WpShopProfile(),
+				$formats,
+				new WcVoucherMailer( $formats ),
+			),
+			BuiltInTemplate::definition(
+				__( 'Gift voucher', 'vvoleman-vouchers' ),
+				/* translators: {recipient} is a placeholder, keep it. */
+				__( 'for {recipient}', 'vvoleman-vouchers' ),
+				/* translators: {valid_until} is a placeholder, keep it. */
+				__( 'Valid until {valid_until}', 'vvoleman-vouchers' ),
+				__( 'Voucher code', 'vvoleman-vouchers' ),
+			),
+			_x( 'voucher', 'PDF file name', 'vvoleman-vouchers' ),
 		);
 	}
 

@@ -135,7 +135,7 @@ final class SqliteDatabase implements Database {
 				$columns[] = preg_replace( '/^(\w+) .*$/', '$1 INTEGER PRIMARY KEY AUTOINCREMENT', $line );
 				continue;
 			}
-			$columns[] = (string) preg_replace( '/\b(bigint|smallint)\(\d+\) unsigned\b/', 'INTEGER', $line );
+			$columns[] = (string) preg_replace( '/\b(bigint|smallint|tinyint)\(\d+\) unsigned\b/', 'INTEGER', $line );
 		}
 		return array_merge( array( sprintf( 'CREATE TABLE "%s" (%s)', $table, implode( ', ', $columns ) ) ), $extra );
 	}

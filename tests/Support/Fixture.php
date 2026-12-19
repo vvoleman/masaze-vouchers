@@ -7,6 +7,10 @@ namespace Vvoleman\Vouchers\Tests\Support;
 use DateTimeImmutable;
 use DateTimeZone;
 use Vvoleman\Vouchers\Api\VoucherApi;
+use Vvoleman\Vouchers\Application\Document\BuiltInTemplate;
+use Vvoleman\Vouchers\Container;
+use Vvoleman\Vouchers\Domain\Template\TemplateDefinition;
+use Vvoleman\Vouchers\Ports;
 use Vvoleman\Vouchers\Application\UnitOfWork;
 use Vvoleman\Vouchers\Application\UseCase\CancelOrderVouchers;
 use Vvoleman\Vouchers\Application\UseCase\ChangeRedemption;
@@ -49,26 +53,63 @@ final class Fixture {
 	public FixedIssuanceSettings $issuance;
 	public IssueVouchersForOrder $issue;
 	public CancelOrderVouchers $cancel_order;
+	public InMemoryTemplateRepository $templates;
+	public FakeTemplateUsage $template_usage;
+	public FakeRenderer $renderer;
+	public RecordingMailer $mailer;
+	public Container $container;
 
 	public function __construct() {
-		$this->clock       = new FrozenClock();
-		$this->vouchers    = new InMemoryVoucherRepository();
-		$this->redemptions = new InMemoryRedemptionRepository();
-		$this->log         = new InMemoryEventLog();
-		$this->dispatcher  = new RecordingDispatcher();
-		$this->transaction = new SnapshotTransaction( $this->vouchers, $this->redemptions, $this->log );
-		$this->work        = new UnitOfWork( $this->transaction, $this->log, $this->dispatcher, $this->redemptions, $this->clock );
-		$this->locator     = new VoucherLocator( $this->vouchers );
-		$this->take        = new TakeEntries( $this->work, $this->locator, $this->redemptions, $this->clock );
-		$this->change      = new ChangeRedemption( $this->work, $this->locator, $this->redemptions, $this->clock );
-		$this->manage      = new ManageVoucher( $this->work, $this->locator, $this->vouchers, $this->redemptions, $this->clock );
-		$this->expired     = new ReleaseExpiredHolds( $this->change, $this->redemptions, $this->clock );
-		$this->api         = new VoucherApi( new LookupVoucher( $this->locator, $this->redemptions, $this->clock ), $this->take, $this->change );
-		$this->orders       = new FakeOrderGateway();
-		$this->catalog      = new FakeProductCatalog();
-		$this->issuance     = new FixedIssuanceSettings();
-		$this->issue        = new IssueVouchersForOrder( $this->work, $this->vouchers, $this->redemptions, $this->orders, $this->catalog, $this->issuance, $this->clock );
-		$this->cancel_order = new CancelOrderVouchers( $this->work, $this->locator, $this->vouchers, $this->redemptions, $this->clock );
+		$this->clock          = new FrozenClock();
+		$this->vouchers       = new InMemoryVoucherRepository();
+		$this->redemptions    = new InMemoryRedemptionRepository();
+		$this->log            = new InMemoryEventLog();
+		$this->dispatcher     = new RecordingDispatcher();
+		$this->transaction    = new SnapshotTransaction( $this->vouchers, $this->redemptions, $this->log );
+		$this->orders         = new FakeOrderGateway();
+		$this->catalog        = new FakeProductCatalog();
+		$this->issuance       = new FixedIssuanceSettings();
+		$this->templates      = new InMemoryTemplateRepository();
+		$this->template_usage = new FakeTemplateUsage();
+		$this->renderer       = new FakeRenderer();
+		$this->mailer         = new RecordingMailer();
+
+		$this->container = new Container(
+			new Ports(
+				$this->vouchers,
+				$this->redemptions,
+				$this->log,
+				$this->transaction,
+				$this->dispatcher,
+				$this->clock,
+				$this->orders,
+				$this->catalog,
+				$this->issuance,
+				$this->templates,
+				$this->template_usage,
+				$this->renderer,
+				new FixedShopProfile(),
+				new PlainFormats(),
+				$this->mailer,
+			),
+			self::built_in(),
+			'Poukaz',
+		);
+		$c = $this->container;
+
+		$this->work         = $c->work;
+		$this->locator      = $c->locator;
+		$this->take         = $c->take;
+		$this->change       = $c->change;
+		$this->manage       = $c->manage;
+		$this->expired      = $c->release_expired;
+		$this->api          = $c->api;
+		$this->issue        = $c->issue;
+		$this->cancel_order = $c->cancel_order;
+	}
+
+	public static function built_in(): TemplateDefinition {
+		return BuiltInTemplate::definition( 'Gift voucher', 'for {recipient}', 'Valid until {valid_until}', 'Code' );
 	}
 
 	public static function voucher( string $code = 'AB-CDEF-GHJK', int $entries = 1, string $expires_on = '2027-06-15', ?int $id = null ): Voucher {
