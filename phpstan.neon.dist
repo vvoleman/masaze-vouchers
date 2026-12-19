@@ -1,0 +1,7 @@
+includes:
+	- vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php
+parameters:
+	level: 8
+	paths:
+		- annalou-vouchers.php
+		- src

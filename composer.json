@@ -1,0 +1,36 @@
+{
+	"name": "vvoleman/annalou-vouchers",
+	"description": "Anna Lou – dárkové poukazy pro WooCommerce",
+	"type": "wordpress-plugin",
+	"license": "GPL-2.0-or-later",
+	"require": {
+		"php": ">=8.2"
+	},
+	"require-dev": {
+		"phpunit/phpunit": "^11.5",
+		"wp-coding-standards/wpcs": "^3.1",
+		"phpcompatibility/phpcompatibility-wp": "^2.1",
+		"dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+		"phpstan/phpstan": "^2.1",
+		"szepeviktor/phpstan-wordpress": "^2.0",
+		"phpstan/extension-installer": "^1.4",
+		"php-stubs/woocommerce-stubs": "*"
+	},
+	"autoload": { "psr-4": { "AnnaLou\\Vouchers\\": "src/" } },
+	"autoload-dev": { "psr-4": { "AnnaLou\\Vouchers\\Tests\\": "tests/" } },
+	"config": {
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true,
+			"phpstan/extension-installer": true
+		},
+		"platform": { "php": "8.2.0" },
+		"optimize-autoloader": true
+	},
+	"scripts": {
+		"lint": "phpcs",
+		"lint:fix": "phpcbf",
+		"analyse": "phpstan analyse --memory-limit=1G",
+		"test": "phpunit",
+		"release": "bash bin/release.sh"
+	}
+}
