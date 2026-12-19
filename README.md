@@ -2,6 +2,10 @@
 
 Přepis původního `wordpress-plugin-voucher`. Obchod prodává jen poukazy, platba převodem. Po potvrzení platby plugin vytvoří poukaz, vygeneruje PDF a pošle ho e-mailem.
 
+Co už plugin umí:
+- Pole „Pro koho je poukaz“ na detailu produktu (nepovinné, max. 60 znaků): uloží se do položky košíku a objednávky (meta `annalou_recipient`, v administraci „Pro koho“). Funguje i s blokovým košíkem a pokladnou.
+- Blok `annalou-vouchers/preview`: živý náhled poukazu na detailu produktu (masáž, délka podle zvolené varianty, jméno obdarovaného). Bez buildu, skripty jsou čisté JS.
+
 Zásady nové verze:
 - Kódy z `random_int`, dlouhé a bez zaměnitelných znaků (`CodeGenerator`).
 - PDF mimo veřejné `uploads/`, ke stažení jen přes ověřený odkaz.

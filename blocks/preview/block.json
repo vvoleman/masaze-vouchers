@@ -1,0 +1,15 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "annalou-vouchers/preview",
+	"title": "Náhled dárkového poukazu",
+	"category": "woocommerce",
+	"icon": "tickets-alt",
+	"description": "Živý náhled poukazu na detailu produktu: masáž, délka a jméno obdarovaného se mění podle formuláře.",
+	"textdomain": "annalou-vouchers",
+	"usesContext": [ "postId", "postType" ],
+	"supports": { "html": false, "spacing": { "margin": true } },
+	"editorScript": "file:./editor.js",
+	"viewScript": "file:./view.js",
+	"style": "file:./style.css"
+}

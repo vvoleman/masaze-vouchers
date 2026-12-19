@@ -3,5 +3,6 @@ parameters:
 	paths:
 		- annalou-vouchers.php
 		- src
+		- views
 	scanFiles:
 		- vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php
