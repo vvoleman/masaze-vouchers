@@ -10,6 +10,8 @@ declare(strict_types=1);
 namespace AnnaLou\Vouchers\Blocks;
 
 use AnnaLou\Vouchers\Contracts\Hookable;
+use AnnaLou\Vouchers\Settings\VoucherSettings;
+use DateTimeImmutable;
 use WC_Product;
 use WC_Product_Variable;
 use WC_Product_Variation;
@@ -20,13 +22,13 @@ final readonly class VoucherPreview implements Hookable {
 	/** Ukázkový kód; skutečný vznikne až po zaplacení (CodeGenerator). */
 	private const SAMPLE_CODE = 'AL-7K3P-9QXM';
 
-	private const VALIDITY = '+12 months';
-
 	/**
-	 * @param string $block_dir Složka s block.json.
-	 * @param string $view      Šablona náhledu.
+	 * @param VoucherSettings $settings  Nastavení poukazů (platnost).
+	 * @param string          $block_dir Složka s block.json.
+	 * @param string          $view      Šablona náhledu.
 	 */
 	public function __construct(
+		private VoucherSettings $settings,
 		private string $block_dir,
 		private string $view,
 	) {}
@@ -79,7 +81,7 @@ final readonly class VoucherPreview implements Hookable {
 			'duration'    => $product ? $this->default_duration( $product ) : __( '60 min', 'annalou-vouchers' ),
 			'code'        => self::SAMPLE_CODE,
 			/* translators: %s: datum konce platnosti. */
-			'valid_until' => sprintf( __( 'Platí do %s', 'annalou-vouchers' ), wp_date( 'j. n. Y', (int) strtotime( self::VALIDITY ) ) ),
+			'valid_until' => sprintf( __( 'Platí do %s', 'annalou-vouchers' ), wp_date( 'j. n. Y', $this->settings->validity()->until( new DateTimeImmutable() )->getTimestamp() ) ),
 			'contact'     => array_values( $contact ),
 		);
 	}
