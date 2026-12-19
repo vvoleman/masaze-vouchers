@@ -9,8 +9,10 @@ declare(strict_types=1);
 
 namespace AnnaLou\Vouchers;
 
+use AnnaLou\Vouchers\Blocks\OrderPayment;
 use AnnaLou\Vouchers\Blocks\VoucherPreview;
 use AnnaLou\Vouchers\Cart\RecipientField;
+use AnnaLou\Vouchers\Checkout\BillingWithoutAddress;
 use AnnaLou\Vouchers\Contracts\Hookable;
 use AnnaLou\Vouchers\Settings\VoucherSettings;
 use LogicException;
@@ -31,7 +33,9 @@ final class Plugin {
 		$services = array(
 			self::$settings,
 			new RecipientField(),
+			new BillingWithoutAddress(),
 			new VoucherPreview( self::$settings, $dir . '/blocks/preview', $dir . '/views/voucher-preview.php' ),
+			new OrderPayment( $dir . '/blocks/order-payment', $dir . '/views/order-payment.php' ),
 			// Generování poukazů, PDF, e-maily a administrace přibudou v dalších krocích.
 		);
 

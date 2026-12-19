@@ -1,0 +1,14 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "annalou-vouchers/order-payment",
+	"title": "Poděkování a platba převodem",
+	"category": "woocommerce",
+	"icon": "money-alt",
+	"description": "Na stránce potvrzení objednávky: číslo objednávky, údaje k převodu s QR Platbou a další kroky.",
+	"textdomain": "annalou-vouchers",
+	"supports": { "html": false, "multiple": false, "spacing": { "margin": true } },
+	"editorScript": "file:./editor.js",
+	"viewScript": "file:./view.js",
+	"style": "file:./style.css"
+}
