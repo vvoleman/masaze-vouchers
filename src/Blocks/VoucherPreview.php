@@ -20,7 +20,7 @@ use WP_Block;
 final readonly class VoucherPreview implements Hookable {
 
 	/** Ukázkový kód; skutečný vznikne až po zaplacení (CodeGenerator). */
-	private const SAMPLE_CODE = 'AL-7K3P-9QXM';
+	private const SAMPLE_CODE = 'XY-7K3P-9QXM';
 
 	/**
 	 * @param VoucherSettings $settings  Nastavení poukazů (platnost).

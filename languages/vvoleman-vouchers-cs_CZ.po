@@ -216,7 +216,7 @@ msgstr "Takhle bude poukaz vypadat. Jméno a kód se doplní automaticky."
 
 #: vvoleman-vouchers.php:33
 msgid "Vvoleman Vouchers: the vendor/ directory is missing. Run composer install or install the release ZIP."
-msgstr "Anna Lou – poukazy: chybí vendor/. Spusť composer install, nebo nainstaluj release ZIP."
+msgstr "Vvoleman Vouchers: chybí složka vendor/. Spusť composer install, nebo nainstaluj release ZIP."
 
 #: blocks/order-payment/editor.js:13
 msgid "Thank-you message, order number and bank transfer details with a QR code. Shown to the customer after placing the order."

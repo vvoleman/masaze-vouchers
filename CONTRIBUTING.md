@@ -6,9 +6,9 @@ Píšeme jako profesionální PHP vývojáři: čitelně, bezpečně, jednoduše
 - `declare(strict_types=1);` v každém souboru, typy u parametrů, návratových hodnot i vlastností. PHP 8.2+.
 - Malé třídy s jednou odpovědností, `final` (a `readonly`, kde to jde), constructor promotion, enumy místo „magických“ řetězců.
 - Doménová logika (hodnoty, výpočty, sanitizace) v objektech nezávislých na hoocích WordPressu, aby šla testovat PHPUnitem bez WP.
-- Závislosti přes konstruktor. Jeden composition root (`Plugin::boot()`), který služby sestaví a zaregistruje (rozhraní `Hookable`). Žádné globální funkce kromě tenkého veřejného API (např. `AnnaLou\Core\site_info()`).
+- Závislosti přes konstruktor. Jeden composition root (`Plugin::boot()`), který služby sestaví a zaregistruje (rozhraní `Hookable`). Žádné globální funkce kromě tenkého veřejného API (např. `site_info()` pluginu masaze-core).
 - Čtení dat přes rozhraní (`SiteInfoProvider`), ne přes statické gettery rozeseté po kódu.
-- Názvy metod a proměnných `snake_case` podle WordPress Coding Standards, třídy `PascalCase`, namespace `AnnaLou\<Balík>`.
+- Názvy metod a proměnných `snake_case` podle WordPress Coding Standards, třídy `PascalCase`, namespace `Vvoleman\<Balík>`.
 
 ## Bezpečnost
 - Escapovat až při výstupu (`esc_html`, `esc_attr`, `esc_url`, `wp_kses`), sanitizovat při vstupu.
