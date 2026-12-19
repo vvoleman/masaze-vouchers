@@ -140,7 +140,8 @@ final class RepositoriesTest extends TestCase {
 		$dispatcher = new RecordingDispatcher();
 		$container  = new Container(
 			new Ports( $this->vouchers, $this->redemptions, $this->log, new DatabaseTransaction( $this->db ), $dispatcher, $clock, new FakeOrderGateway(), new FakeProductCatalog(), new FixedIssuanceSettings(), new DbTemplateRepository( $this->db ), new FakeTemplateUsage(), new FakeRenderer(), new FixedShopProfile(), new PlainFormats(), new RecordingMailer() ),
-			Fixture::built_in()
+			Fixture::built_in( ... ),
+			static fn(): string => 'voucher',
 		);
 		$this->vouchers->add( Fixture::voucher( 'PS-AAAA-BBBB', 2 ) );
 

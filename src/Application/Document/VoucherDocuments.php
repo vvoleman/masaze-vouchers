@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Vvoleman\Vouchers\Application\Document;
 
+use Closure;
 use Vvoleman\Vouchers\Application\Port\DocumentRenderer;
 use Vvoleman\Vouchers\Application\Port\Formats;
 use Vvoleman\Vouchers\Application\Port\OrderGateway;
@@ -25,7 +26,7 @@ final readonly class VoucherDocuments {
 	 * @param ShopProfile      $shop            Údaje obchodu.
 	 * @param Formats          $formats         Formát data a ceny.
 	 * @param OrderGateway     $orders          Číslo objednávky.
-	 * @param string           $filename_prefix Začátek názvu souboru (v jazyce webu).
+	 * @param Closure(): string $filename_prefix Začátek názvu souboru (v jazyce webu, líně kvůli překladům).
 	 */
 	public function __construct(
 		private TemplateResolver $templates,
@@ -33,7 +34,7 @@ final readonly class VoucherDocuments {
 		private ShopProfile $shop,
 		private Formats $formats,
 		private OrderGateway $orders,
-		private string $filename_prefix = 'voucher',
+		private Closure $filename_prefix,
 	) {}
 
 	public function pdf( Voucher $voucher ): PdfFile {
@@ -65,7 +66,7 @@ final readonly class VoucherDocuments {
 	}
 
 	private function filename( Voucher $voucher ): string {
-		$prefix = trim( (string) preg_replace( '/[^a-z0-9]+/', '-', strtolower( $this->filename_prefix ) ), '-' );
+		$prefix = trim( (string) preg_replace( '/[^a-z0-9]+/', '-', strtolower( ( $this->filename_prefix )() ) ), '-' );
 		$code   = (string) preg_replace( '/[^A-Za-z0-9-]+/', '', $voucher->code->value );
 		return ( '' === $prefix ? 'voucher' : $prefix ) . '-' . $code . '.pdf';
 	}

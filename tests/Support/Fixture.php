@@ -92,8 +92,8 @@ final class Fixture {
 				new PlainFormats(),
 				$this->mailer,
 			),
-			self::built_in(),
-			'Poukaz',
+			self::built_in( ... ),
+			static fn(): string => 'Poukaz',
 		);
 		$c = $this->container;
 

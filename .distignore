@@ -16,3 +16,6 @@ phpstan.neon.dist
 README.md
 CONTRIBUTING.md
 .claude
+src-js
+package.json
+package-lock.json

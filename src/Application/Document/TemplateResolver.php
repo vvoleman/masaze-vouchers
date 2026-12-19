@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Vvoleman\Vouchers\Application\Document;
 
+use Closure;
 use Vvoleman\Vouchers\Application\Port\IssuanceSettings;
 use Vvoleman\Vouchers\Application\Port\TemplateRepository;
 use Vvoleman\Vouchers\Domain\Template\TemplateDefinition;
@@ -16,14 +17,14 @@ use Vvoleman\Vouchers\Domain\Template\TemplateDefinition;
 final readonly class TemplateResolver {
 
 	/**
-	 * @param TemplateRepository $templates Šablony.
-	 * @param IssuanceSettings   $settings  Výchozí šablona.
-	 * @param TemplateDefinition $built_in  Záloha, když žádná šablona není.
+	 * @param TemplateRepository            $templates Šablony.
+	 * @param IssuanceSettings              $settings  Výchozí šablona.
+	 * @param Closure(): TemplateDefinition $built_in  Záloha, když žádná šablona není (líně kvůli překladům).
 	 */
 	public function __construct(
 		private TemplateRepository $templates,
 		private IssuanceSettings $settings,
-		private TemplateDefinition $built_in,
+		private Closure $built_in,
 	) {}
 
 	/**
@@ -48,6 +49,6 @@ final readonly class TemplateResolver {
 	 */
 	public function definition( ?int $revision_id ): TemplateDefinition {
 		$revision_id ??= $this->revision_for_issue( null );
-		return ( null === $revision_id ? null : $this->templates->revision( $revision_id )?->definition ) ?? $this->built_in;
+		return ( null === $revision_id ? null : $this->templates->revision( $revision_id )?->definition ) ?? ( $this->built_in )();
 	}
 }

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Vvoleman\Vouchers\Infrastructure\WordPress;
 
+use Vvoleman\Vouchers\Admin\Capabilities;
 use Vvoleman\Vouchers\Contracts\Hookable;
 use Vvoleman\Vouchers\Infrastructure\Persistence\Schema;
 use wpdb;
@@ -35,6 +36,7 @@ final readonly class Installer implements Hookable {
 		foreach ( Schema::statements( $this->wpdb->prefix, $this->wpdb->get_charset_collate() ) as $statement ) {
 			dbDelta( $statement );
 		}
+		Capabilities::grant();
 		update_option( Schema::OPTION, Schema::VERSION, true );
 	}
 }

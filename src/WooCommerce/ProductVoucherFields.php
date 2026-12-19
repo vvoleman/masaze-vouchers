@@ -201,10 +201,9 @@ final readonly class ProductVoucherFields implements Hookable {
 	private function template_options( string $placeholder ): array {
 		$options = array( '' => $placeholder );
 		foreach ( $this->templates->all() as $template ) {
-			$options[ (string) $template->id ] = $template->enabled
-				? $template->name
-				/* translators: %s: template name. */
-				: sprintf( __( '%s (disabled)', 'vvoleman-vouchers' ), $template->name );
+			/* translators: %s: template name. */
+			$disabled                          = sprintf( __( '%s (disabled)', 'vvoleman-vouchers' ), $template->name );
+			$options[ (string) $template->id ] = $template->enabled ? $template->name : $disabled;
 		}
 		return $options;
 	}

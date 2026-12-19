@@ -25,7 +25,11 @@ use Vvoleman\Vouchers\Infrastructure\WordPress\ExpiredHoldsJob;
 use Vvoleman\Vouchers\Infrastructure\WordPress\HookDispatcher;
 use Vvoleman\Vouchers\Infrastructure\WordPress\Installer;
 use Vvoleman\Vouchers\Infrastructure\WordPress\WordPressClock;
+use Vvoleman\Vouchers\Admin\TemplatesPage;
+use Vvoleman\Vouchers\Admin\TemplatesRest;
 use Vvoleman\Vouchers\Application\Document\BuiltInTemplate;
+use Vvoleman\Vouchers\Application\Port\FontLibrary;
+use Vvoleman\Vouchers\Domain\Template\TemplateDefinition;
 use Vvoleman\Vouchers\Infrastructure\Pdf\BundledFonts;
 use Vvoleman\Vouchers\Infrastructure\Pdf\DompdfRenderer;
 use Vvoleman\Vouchers\Infrastructure\Pdf\FontCollection;
@@ -65,7 +69,8 @@ final class Plugin {
 		}
 		self::$settings  = new VoucherSettings();
 		$options         = new IssuanceOptions();
-		self::$container = self::build_container( $options );
+		$fonts           = self::fonts();
+		self::$container = self::build_container( $options, $fonts );
 		$container       = self::$container;
 		$templates       = $container->ports->templates;
 
@@ -85,8 +90,13 @@ final class Plugin {
 			new CartLimit( $container->ports->catalog, $options ),
 			new OrderVouchers( $container->issue, $container->cancel_order, $container->ports->orders, $container->ports->catalog, $options, $container->send ),
 			new Emails( $dir . '/templates/' ),
+			new TemplatesRest( $container, $fonts ),
 			// Administrace a editor šablon přibudou v dalších krocích.
 		);
+
+		if ( is_admin() ) {
+			$services[] = new TemplatesPage( $container, $fonts, new CustomFonts(), FILE );
+		}
 
 		foreach ( $services as $service ) {
 			$service->register();
@@ -111,11 +121,14 @@ final class Plugin {
 		return self::$container ?? throw new LogicException( 'Plugin vvoleman-vouchers has not booted yet.' );
 	}
 
-	private static function build_container( IssuanceOptions $options ): Container {
+	private static function fonts(): FontLibrary {
+		$dir = dirname( FILE );
+		return new FontCollection( new BundledFonts( $dir . '/assets/fonts', $dir . '/vendor/dompdf/dompdf/lib/fonts' ), new CustomFonts() );
+	}
+
+	private static function build_container( IssuanceOptions $options, FontLibrary $fonts ): Container {
 		$db      = new WpdbDatabase( self::wpdb() );
 		$formats = new WpFormats();
-		$dir     = dirname( FILE );
-		$fonts   = new FontCollection( new BundledFonts( $dir . '/assets/fonts', $dir . '/vendor/dompdf/dompdf/lib/fonts' ), new CustomFonts() );
 		return new Container(
 			new Ports(
 				new DbVoucherRepository( $db ),
@@ -134,7 +147,7 @@ final class Plugin {
 				$formats,
 				new WcVoucherMailer( $formats ),
 			),
-			BuiltInTemplate::definition(
+			static fn(): TemplateDefinition => BuiltInTemplate::definition(
 				__( 'Gift voucher', 'vvoleman-vouchers' ),
 				/* translators: {recipient} is a placeholder, keep it. */
 				__( 'for {recipient}', 'vvoleman-vouchers' ),
@@ -142,7 +155,7 @@ final class Plugin {
 				__( 'Valid until {valid_until}', 'vvoleman-vouchers' ),
 				__( 'Voucher code', 'vvoleman-vouchers' ),
 			),
-			_x( 'voucher', 'PDF file name', 'vvoleman-vouchers' ),
+			static fn(): string => _x( 'voucher', 'PDF file name', 'vvoleman-vouchers' ),
 		);
 	}
 

@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-19T18:53:59+00:00\n"
+"POT-Creation-Date: 2026-12-19T22:28:50+00:00\n"
 "Project-Id-Version: Vvoleman Vouchers 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/vvoleman-vouchers\n"
 "X-Domain: vvoleman-vouchers\n"
@@ -34,6 +34,237 @@ msgstr ""
 msgid "Vojtěch Voleman"
 msgstr ""
 
+#: src/Admin/SampleVoucher.php:39
+#: src/Blocks/VoucherPreview.php:80
+msgid "Thai oil massage"
+msgstr ""
+
+#: src/Admin/SampleVoucher.php:39
+#: src/Blocks/VoucherPreview.php:81
+msgid "60 min"
+msgstr ""
+
+#: src/Admin/SampleVoucher.php:40
+#: views/voucher-preview.php:30
+msgid "Jane Doe"
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:50
+#: src/Admin/TemplatesPage.php:51
+#: src/Admin/TemplatesPage.php:105
+msgid "Voucher templates"
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:69
+#: src/Admin/TemplatesPage.php:218
+msgid "You are not allowed to manage voucher templates."
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:74
+msgid "Loading the editor…"
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:107
+msgid "Add template"
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:110
+msgid "Name"
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:110
+msgid "Status"
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:110
+msgid "Last change"
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:110
+msgid "Actions"
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:115
+msgid "No templates yet. Vouchers use the built-in template until you add one."
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:122
+msgid "Import template"
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:125
+msgid "Import"
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:126
+msgid "Images are not part of the export; choose them again after the import."
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:141
+msgid "Enabled"
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:141
+msgid "Disabled"
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:143
+msgid "default"
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:148
+msgid "Edit"
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:149
+#: build/template-editor/index.js:1
+msgid "Duplicate"
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:150
+msgid "Disable"
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:150
+msgid "Enable"
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:152
+msgid "Make default"
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:154
+msgid "Export"
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:155
+#: src/Admin/TemplatesPage.php:173
+#: build/template-editor/index.js:1
+msgid "Delete"
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:160
+msgid "Fonts"
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:161
+msgid "Bundled fonts support Czech. Upload your own TTF (or OTF with TrueType outlines) for each weight you need."
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:162
+#: build/template-editor/index.js:1
+msgid "Font"
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:162
+#: src/Admin/TemplatesPage.php:186
+#: build/template-editor/index.js:1
+msgid "Weight"
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:164
+msgid "(italic)"
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:176
+msgid "bundled"
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:182
+#: src/Admin/TemplatesPage.php:191
+msgid "Upload font"
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:185
+msgid "Family name"
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:185
+#: src/Admin/TemplatesPage.php:186
+msgid "From the file"
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:190
+#: build/template-editor/index.js:1
+msgid "Italic"
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:208
+msgid "Delete this template?"
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:232
+msgid "Unknown action."
+msgstr ""
+
+#. translators: %s: comma-separated places where the template is used.
+#: src/Admin/TemplatesPage.php:236
+#, php-format
+msgid "The template is in use and cannot be deleted: %s. Disable it instead."
+msgstr ""
+
+#. translators: %s: template name.
+#: src/Admin/TemplatesPage.php:247
+#, php-format
+msgid "%s (copy)"
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:248
+msgid "Template duplicated."
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:255
+msgid "Template disabled."
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:255
+msgid "Template enabled."
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:262
+msgid "Default template changed."
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:268
+msgid "Template deleted."
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:286
+msgid "Choose an exported template file (JSON, up to 1 MB)."
+msgstr ""
+
+#. translators: %s: template name.
+#: src/Admin/TemplatesPage.php:291
+#, php-format
+msgid "Template \"%s\" imported."
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:297
+msgid "Choose a font file."
+msgstr ""
+
+#. translators: 1: font family, 2: weight.
+#: src/Admin/TemplatesPage.php:307
+#, php-format
+msgid "Font %1$s %2$d uploaded."
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:317
+msgid "Font deleted. Texts using it fall back to DejaVu Sans."
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:381
+msgid "New template"
+msgstr ""
+
+#: src/Admin/TemplatesRest.php:114
+msgid "Template not found."
+msgstr ""
+
+#: src/Admin/TemplatesRest.php:160
+msgid "Font not found."
+msgstr ""
+
 #. translators: %s: order number.
 #: src/Blocks/OrderPayment.php:78
 #, php-format
@@ -45,14 +276,6 @@ msgstr ""
 msgid "Booking: %s"
 msgstr ""
 
-#: src/Blocks/VoucherPreview.php:80
-msgid "Thai oil massage"
-msgstr ""
-
-#: src/Blocks/VoucherPreview.php:81
-msgid "60 min"
-msgstr ""
-
 #. translators: %s: expiry date.
 #: src/Blocks/VoucherPreview.php:84
 #, php-format
@@ -60,6 +283,7 @@ msgid "Valid until %s"
 msgstr ""
 
 #: src/Cart/RecipientField.php:30
+#: build/template-editor/index.js:1
 msgid "Recipient"
 msgstr ""
 
@@ -89,8 +313,34 @@ msgid_plural "%d months"
 msgstr[0] ""
 msgstr[1] ""
 
+#: src/Plugin.php:151
+#: views/voucher-preview.php:21
+msgid "Gift voucher"
+msgstr ""
+
+#. translators: {recipient} is a placeholder, keep it.
+#: src/Plugin.php:153
+msgid "for {recipient}"
+msgstr ""
+
+#. translators: {valid_until} is a placeholder, keep it.
+#: src/Plugin.php:155
+msgid "Valid until {valid_until}"
+msgstr ""
+
+#: src/Plugin.php:156
+#: views/voucher-preview.php:39
+msgid "Voucher code"
+msgstr ""
+
+#: src/Plugin.php:158
+msgctxt "PDF file name"
+msgid "voucher"
+msgstr ""
+
 #: src/Settings/VoucherSettings.php:37
 #: src/Settings/VoucherSettings.php:54
+#: src/WooCommerce/Email/CustomerVoucherEmail.php:19
 msgid "Gift vouchers"
 msgstr ""
 
@@ -100,6 +350,226 @@ msgstr ""
 
 #: src/Settings/VoucherSettings.php:60
 msgid "Counted from payment. Shown in the voucher preview and in the FAQ on the product page."
+msgstr ""
+
+#. translators: %d: maximum number of vouchers in one order.
+#: src/WooCommerce/CartLimit.php:46
+#, php-format
+msgid "One order can contain at most %d voucher."
+msgid_plural "One order can contain at most %d vouchers."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/WooCommerce/Email/CustomerVoucherEmail.php:20
+msgid "Sent to the customer after payment. Each voucher is attached as a separate PDF."
+msgstr ""
+
+#: src/WooCommerce/Email/CustomerVoucherEmail.php:25
+msgid "Your vouchers from {site_title}"
+msgstr ""
+
+#: src/WooCommerce/Email/CustomerVoucherEmail.php:29
+msgid "Your vouchers are ready"
+msgstr ""
+
+#: src/WooCommerce/Email/CustomerVoucherEmail.php:33
+msgid "Thank you, your payment has arrived. We look forward to your visit."
+msgstr ""
+
+#: src/WooCommerce/Email/ShopVoucherEmail.php:18
+#: src/WooCommerce/Email/ShopVoucherEmail.php:30
+msgid "Vouchers to print"
+msgstr ""
+
+#: src/WooCommerce/Email/ShopVoucherEmail.php:19
+msgid "Sent to the shop instead of the customer for payment methods selected in the voucher settings."
+msgstr ""
+
+#: src/WooCommerce/Email/ShopVoucherEmail.php:26
+msgid "[{site_title}] Vouchers to print for order {order_number}"
+msgstr ""
+
+#: src/WooCommerce/Email/ShopVoucherEmail.php:34
+msgid "Print the attached vouchers and hand them over to the customer."
+msgstr ""
+
+#: src/WooCommerce/Email/ShopVoucherEmail.php:43
+msgid "Recipient(s)"
+msgstr ""
+
+#. translators: %s: admin email address.
+#: src/WooCommerce/Email/ShopVoucherEmail.php:46
+#, php-format
+msgid "Comma separated. Defaults to %s."
+msgstr ""
+
+#: src/WooCommerce/Email/VoucherEmail.php:90
+msgid "How to use the voucher"
+msgstr ""
+
+#: src/WooCommerce/Email/VoucherEmail.php:96
+msgid "Shown below the list of vouchers."
+msgstr ""
+
+#: src/WooCommerce/Email/VoucherEmail.php:101
+msgid "Book your visit in advance and bring the voucher with you, printed or on your phone."
+msgstr ""
+
+#. translators: %s: comma-separated voucher codes.
+#: src/WooCommerce/OrderVouchers.php:85
+#, php-format
+msgid "Vouchers issued: %s"
+msgstr ""
+
+#. translators: %s: error message.
+#: src/WooCommerce/OrderVouchers.php:139
+#, php-format
+msgid "Sending vouchers failed: %s"
+msgstr ""
+
+#. translators: %d: number of attempts.
+#: src/WooCommerce/OrderVouchers.php:147
+#, php-format
+msgid "Vouchers could not be emailed after %d attempts. Check the email settings and send them again from the order."
+msgstr ""
+
+#: src/WooCommerce/OrderVouchers.php:151
+msgid "Vouchers were sent to the shop to print."
+msgstr ""
+
+#: src/WooCommerce/OrderVouchers.php:151
+msgid "Vouchers were emailed to the customer."
+msgstr ""
+
+#. translators: %s: comma-separated voucher codes.
+#: src/WooCommerce/OrderVouchers.php:168
+#, php-format
+msgid "Vouchers cancelled: %s"
+msgstr ""
+
+#. translators: %s: comma-separated voucher codes.
+#: src/WooCommerce/OrderVouchers.php:172
+#, php-format
+msgid "These vouchers were already used or reserved and stay valid. Cancel them manually if needed: %s"
+msgstr ""
+
+#: src/WooCommerce/ProductVoucherFields.php:41
+#: templates/emails/vvoleman-vouchers.php:37
+msgid "Voucher"
+msgstr ""
+
+#: src/WooCommerce/ProductVoucherFields.php:56
+msgid "Voucher type"
+msgstr ""
+
+#: src/WooCommerce/ProductVoucherFields.php:59
+msgid "Not a voucher"
+msgstr ""
+
+#: src/WooCommerce/ProductVoucherFields.php:60
+msgid "Gift voucher (one entry)"
+msgstr ""
+
+#: src/WooCommerce/ProductVoucherFields.php:61
+msgid "Pass (several entries)"
+msgstr ""
+
+#: src/WooCommerce/ProductVoucherFields.php:68
+#: src/WooCommerce/ProductVoucherFields.php:144
+msgid "Entries (pass)"
+msgstr ""
+
+#: src/WooCommerce/ProductVoucherFields.php:82
+#: src/WooCommerce/ProductVoucherFields.php:155
+msgid "Validity (months)"
+msgstr ""
+
+#: src/WooCommerce/ProductVoucherFields.php:85
+msgid "Empty = default from the settings."
+msgstr ""
+
+#: src/WooCommerce/ProductVoucherFields.php:97
+#: src/WooCommerce/ProductVoucherFields.php:166
+msgid "Template"
+msgstr ""
+
+#: src/WooCommerce/ProductVoucherFields.php:99
+msgid "Default template"
+msgstr ""
+
+#: src/WooCommerce/ProductVoucherFields.php:105
+msgid "Service name on the voucher"
+msgstr ""
+
+#: src/WooCommerce/ProductVoucherFields.php:107
+msgid "Empty = product name."
+msgstr ""
+
+#: src/WooCommerce/ProductVoucherFields.php:147
+#: src/WooCommerce/ProductVoucherFields.php:158
+#: src/WooCommerce/ProductVoucherFields.php:168
+msgid "From the product"
+msgstr ""
+
+#: src/WooCommerce/ProductVoucherFields.php:207
+#, php-format
+msgid "%s (disabled)"
+msgstr ""
+
+#: src/WooCommerce/WcTemplateUsage.php:22
+msgid "default template in the settings"
+msgstr ""
+
+#. translators: %s: customer first name.
+#: templates/emails/plain/vvoleman-vouchers.php:20
+#: templates/emails/vvoleman-vouchers.php:24
+#, php-format
+msgid "Hello %s,"
+msgstr ""
+
+#. translators: %s: order number.
+#: templates/emails/plain/vvoleman-vouchers.php:22
+#: templates/emails/vvoleman-vouchers.php:30
+#, php-format
+msgid "your voucher from order %s is attached to this email as a PDF."
+msgid_plural "your vouchers from order %s are attached to this email, each as a separate PDF."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: voucher code.
+#: templates/emails/plain/vvoleman-vouchers.php:29
+#, php-format
+msgid "Code: %s"
+msgstr ""
+
+#. translators: %s: date.
+#: templates/emails/plain/vvoleman-vouchers.php:31
+#, php-format
+msgid "Valid until: %s"
+msgstr ""
+
+#. translators: %s: number of entries.
+#: templates/emails/plain/vvoleman-vouchers.php:33
+#: templates/emails/vvoleman-vouchers.php:54
+#, php-format
+msgid "Entries: %s"
+msgstr ""
+
+#. translators: %s: recipient name.
+#: templates/emails/plain/vvoleman-vouchers.php:35
+#: templates/emails/vvoleman-vouchers.php:61
+#, php-format
+msgid "For: %s"
+msgstr ""
+
+#: templates/emails/vvoleman-vouchers.php:38
+#: build/template-editor/index.js:1
+msgid "Code"
+msgstr ""
+
+#: templates/emails/vvoleman-vouchers.php:39
+#: build/template-editor/index.js:1
+msgid "Valid until"
 msgstr ""
 
 #: views/order-payment.php:22
@@ -189,24 +659,12 @@ msgstr ""
 msgid "scan it in your banking app"
 msgstr ""
 
-#: views/voucher-preview.php:21
-msgid "Gift voucher"
-msgstr ""
-
 #: views/voucher-preview.php:23
 msgid "Voucher for"
 msgstr ""
 
 #: views/voucher-preview.php:29
 msgid "for"
-msgstr ""
-
-#: views/voucher-preview.php:30
-msgid "Jane Doe"
-msgstr ""
-
-#: views/voucher-preview.php:39
-msgid "Voucher code"
 msgstr ""
 
 #: views/voucher-preview.php:51
@@ -227,6 +685,312 @@ msgstr ""
 
 #: blocks/order-payment/view.js:16
 msgid "Cannot copy"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Image"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Choose image"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Format"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Page size"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Orientation"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Portrait"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Landscape"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Front side"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Back side"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Background color"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Background image"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "PNG or JPEG covering the whole page, e.g. exported from your design."
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Replace"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Choose"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Remove"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Service"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Variant"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Entries"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Issued on"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Price"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Order number"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Shop name"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Shop phone"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Shop email"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Shop address"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Shop web"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Booking link"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Text"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Content"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Placeholders in braces are replaced with voucher data."
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Hide when a placeholder is empty"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "For example \"for {recipient}\" when the customer left the name empty."
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Typography"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Size"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Letter spacing"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Line height"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Alignment"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Left"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Center"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Right"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Uppercase"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Color"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "QR code"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "QR code leads to"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Custom text"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Replace image"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Position and size"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Width"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Height"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Center horizontally"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Center vertically"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Quick width"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Element"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Forward"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Backward"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Template saved. New vouchers will use this version, issued ones keep theirs."
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Saving failed."
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Front"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Back"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Templates"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Template name"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Undo"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Redo"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Preview failed."
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Preview PDF"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Save"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Saved"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Add back side"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Remove back side"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Sample data"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Zoom out"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Zoom in"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Drag to move, handles resize. Arrows nudge by 0.5 mm, with Shift by 5 mm. Hold Alt to move without snapping."
+msgstr ""
+
+#. translators: %s: template name.
+#: build/template-editor/index.js:1
+#, js-format
+msgid "Preview of %s"
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "Real PDF with sample data, exactly as customers will get it."
+msgstr ""
+
+#: build/template-editor/index.js:1
+msgid "PDF preview"
 msgstr ""
 
 #: blocks/order-payment/block.json

@@ -23,6 +23,7 @@ use Vvoleman\Vouchers\Application\UseCase\ReleaseExpiredHolds;
 use Vvoleman\Vouchers\Application\UseCase\SendOrderVouchers;
 use Vvoleman\Vouchers\Application\UseCase\TakeEntries;
 use Vvoleman\Vouchers\Application\UseCase\VoucherLocator;
+use Closure;
 use Vvoleman\Vouchers\Domain\Template\TemplateDefinition;
 
 final class Container {
@@ -43,11 +44,11 @@ final class Container {
 	public readonly VoucherApi $api;
 
 	/**
-	 * @param Ports              $ports        Implementace rozhraní.
-	 * @param TemplateDefinition $built_in     Šablona, když v administraci žádná není.
-	 * @param string             $pdf_filename Začátek názvu PDF (v jazyce webu).
+	 * @param Ports                         $ports        Implementace rozhraní.
+	 * @param Closure(): TemplateDefinition $built_in     Šablona, když v administraci žádná není.
+	 * @param Closure(): string             $pdf_filename Začátek názvu PDF (v jazyce webu).
 	 */
-	public function __construct( public readonly Ports $ports, TemplateDefinition $built_in, string $pdf_filename = 'voucher' ) {
+	public function __construct( public readonly Ports $ports, Closure $built_in, Closure $pdf_filename ) {
 		$p = $ports;
 
 		$this->work              = new UnitOfWork( $p->transaction, $p->log, $p->dispatcher, $p->redemptions, $p->clock );
