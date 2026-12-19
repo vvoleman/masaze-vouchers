@@ -28,6 +28,14 @@ interface VoucherRepository {
 	public function lock( int $id ): ?Voucher;
 
 	/**
+	 * Poukazy objednávky v pořadí vystavení.
+	 *
+	 * @param int $order_id Objednávka.
+	 * @return list<Voucher>
+	 */
+	public function for_order( int $order_id ): array;
+
+	/**
 	 * Poukaz vystavený za daný kus položky objednávky.
 	 *
 	 * @param int $order_item_id ID položky.

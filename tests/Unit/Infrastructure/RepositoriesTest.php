@@ -26,7 +26,10 @@ use Vvoleman\Vouchers\Infrastructure\Persistence\DatabaseTransaction;
 use Vvoleman\Vouchers\Infrastructure\Persistence\DbEventLog;
 use Vvoleman\Vouchers\Infrastructure\Persistence\DbRedemptionRepository;
 use Vvoleman\Vouchers\Infrastructure\Persistence\DbVoucherRepository;
+use Vvoleman\Vouchers\Tests\Support\FakeOrderGateway;
+use Vvoleman\Vouchers\Tests\Support\FakeProductCatalog;
 use Vvoleman\Vouchers\Tests\Support\Fixture;
+use Vvoleman\Vouchers\Tests\Support\FixedIssuanceSettings;
 use Vvoleman\Vouchers\Tests\Support\FrozenClock;
 use Vvoleman\Vouchers\Tests\Support\RecordingDispatcher;
 use Vvoleman\Vouchers\Tests\Support\SqliteDatabase;
@@ -128,7 +131,7 @@ final class RepositoriesTest extends TestCase {
 	public function test_whole_stack_on_database_with_rollback(): void {
 		$clock      = new FrozenClock();
 		$dispatcher = new RecordingDispatcher();
-		$container  = new Container( $this->vouchers, $this->redemptions, $this->log, new DatabaseTransaction( $this->db ), $dispatcher, $clock );
+		$container  = new Container( $this->vouchers, $this->redemptions, $this->log, new DatabaseTransaction( $this->db ), $dispatcher, $clock, new FakeOrderGateway(), new FakeProductCatalog(), new FixedIssuanceSettings() );
 		$this->vouchers->add( Fixture::voucher( 'PS-AAAA-BBBB', 2 ) );
 
 		$container->api->consume( 'PS-AAAA-BBBB', 1, new RedemptionContext( Channel::reception(), 'k1' ) );

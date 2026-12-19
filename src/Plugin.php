@@ -25,7 +25,13 @@ use Vvoleman\Vouchers\Infrastructure\WordPress\ExpiredHoldsJob;
 use Vvoleman\Vouchers\Infrastructure\WordPress\HookDispatcher;
 use Vvoleman\Vouchers\Infrastructure\WordPress\Installer;
 use Vvoleman\Vouchers\Infrastructure\WordPress\WordPressClock;
+use Vvoleman\Vouchers\Settings\IssuanceOptions;
 use Vvoleman\Vouchers\Settings\VoucherSettings;
+use Vvoleman\Vouchers\WooCommerce\CartLimit;
+use Vvoleman\Vouchers\WooCommerce\OrderVouchers;
+use Vvoleman\Vouchers\WooCommerce\ProductVoucherFields;
+use Vvoleman\Vouchers\WooCommerce\WcOrderGateway;
+use Vvoleman\Vouchers\WooCommerce\WcProductCatalog;
 use LogicException;
 
 final class Plugin {
@@ -44,7 +50,9 @@ final class Plugin {
 			return;
 		}
 		self::$settings  = new VoucherSettings();
-		self::$container = self::build_container();
+		$options         = new IssuanceOptions();
+		self::$container = self::build_container( $options );
+		$container       = self::$container;
 
 		$dir = dirname( FILE );
 
@@ -57,8 +65,11 @@ final class Plugin {
 			new VoucherPreview( self::$settings, $dir . '/blocks/preview', $dir . '/views/voucher-preview.php' ),
 			new OrderPayment( $dir . '/blocks/order-payment', $dir . '/views/order-payment.php' ),
 			new Installer( self::wpdb() ),
-			new ExpiredHoldsJob( self::$container->release_expired ),
-			// Generování poukazů, PDF, e-maily a administrace přibudou v dalších krocích.
+			new ExpiredHoldsJob( $container->release_expired ),
+			new ProductVoucherFields(),
+			new CartLimit( $container->catalog, $options ),
+			new OrderVouchers( $container->issue, $container->cancel_order, $container->orders, $container->catalog, $options ),
+			// PDF, e-maily a administrace přibudou v dalších krocích.
 		);
 
 		foreach ( $services as $service ) {
@@ -84,7 +95,7 @@ final class Plugin {
 		return self::$container ?? throw new LogicException( 'Plugin vvoleman-vouchers has not booted yet.' );
 	}
 
-	private static function build_container(): Container {
+	private static function build_container( IssuanceOptions $options ): Container {
 		$db = new WpdbDatabase( self::wpdb() );
 		return new Container(
 			new DbVoucherRepository( $db ),
@@ -93,6 +104,9 @@ final class Plugin {
 			new DatabaseTransaction( $db ),
 			new HookDispatcher(),
 			new WordPressClock(),
+			new WcOrderGateway(),
+			new WcProductCatalog(),
+			$options,
 		);
 	}
 

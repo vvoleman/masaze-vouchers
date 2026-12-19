@@ -43,6 +43,11 @@ final readonly class DbVoucherRepository implements VoucherRepository {
 		return $this->one( 'SELECT * FROM %i WHERE id = %d' . $this->db->lock_clause(), array( $this->table, $id ) );
 	}
 
+	public function for_order( int $order_id ): array {
+		$rows = $this->db->rows( 'SELECT * FROM %i WHERE order_id = %d ORDER BY id', array( $this->table, $order_id ) );
+		return array_map( self::from_row( ... ), $rows );
+	}
+
 	public function find_by_order_item( int $order_item_id, int $item_index ): ?Voucher {
 		return $this->one( 'SELECT * FROM %i WHERE order_item_id = %d AND item_index = %d', array( $this->table, $order_item_id, $item_index ) );
 	}

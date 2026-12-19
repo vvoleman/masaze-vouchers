@@ -35,6 +35,10 @@ final class InMemoryVoucherRepository implements VoucherRepository {
 		return $this->find( $id );
 	}
 
+	public function for_order( int $order_id ): array {
+		return array_values( array_filter( $this->rows, static fn( Voucher $v ): bool => $v->order?->order_id === $order_id ) );
+	}
+
 	public function find_by_order_item( int $order_item_id, int $item_index ): ?Voucher {
 		foreach ( $this->rows as $voucher ) {
 			if ( $voucher->order?->order_item_id === $order_item_id && $voucher->order->item_index === $item_index ) {

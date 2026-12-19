@@ -8,7 +8,9 @@ use DateTimeImmutable;
 use DateTimeZone;
 use Vvoleman\Vouchers\Api\VoucherApi;
 use Vvoleman\Vouchers\Application\UnitOfWork;
+use Vvoleman\Vouchers\Application\UseCase\CancelOrderVouchers;
 use Vvoleman\Vouchers\Application\UseCase\ChangeRedemption;
+use Vvoleman\Vouchers\Application\UseCase\IssueVouchersForOrder;
 use Vvoleman\Vouchers\Application\UseCase\LookupVoucher;
 use Vvoleman\Vouchers\Application\UseCase\ManageVoucher;
 use Vvoleman\Vouchers\Application\UseCase\ReleaseExpiredHolds;
@@ -42,6 +44,11 @@ final class Fixture {
 	public ManageVoucher $manage;
 	public ReleaseExpiredHolds $expired;
 	public VoucherApi $api;
+	public FakeOrderGateway $orders;
+	public FakeProductCatalog $catalog;
+	public FixedIssuanceSettings $issuance;
+	public IssueVouchersForOrder $issue;
+	public CancelOrderVouchers $cancel_order;
 
 	public function __construct() {
 		$this->clock       = new FrozenClock();
@@ -57,6 +64,11 @@ final class Fixture {
 		$this->manage      = new ManageVoucher( $this->work, $this->locator, $this->vouchers, $this->redemptions, $this->clock );
 		$this->expired     = new ReleaseExpiredHolds( $this->change, $this->redemptions, $this->clock );
 		$this->api         = new VoucherApi( new LookupVoucher( $this->locator, $this->redemptions, $this->clock ), $this->take, $this->change );
+		$this->orders       = new FakeOrderGateway();
+		$this->catalog      = new FakeProductCatalog();
+		$this->issuance     = new FixedIssuanceSettings();
+		$this->issue        = new IssueVouchersForOrder( $this->work, $this->vouchers, $this->redemptions, $this->orders, $this->catalog, $this->issuance, $this->clock );
+		$this->cancel_order = new CancelOrderVouchers( $this->work, $this->locator, $this->vouchers, $this->redemptions, $this->clock );
 	}
 
 	public static function voucher( string $code = 'AB-CDEF-GHJK', int $entries = 1, string $expires_on = '2027-06-15', ?int $id = null ): Voucher {

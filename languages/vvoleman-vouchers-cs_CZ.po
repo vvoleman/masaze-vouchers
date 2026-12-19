@@ -1,16 +1,17 @@
+#
 msgid ""
 msgstr ""
-"Content-Transfer-Encoding: 8bit\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Language: cs_CZ\n"
-"Language-Team: Czech\n"
-"Last-Translator: Vojtěch Voleman\n"
-"MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-19T18:53:59+00:00\n"
-"POT-Creation-Date: 2026-12-19T18:52:03+00:00\n"
-"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 "Project-Id-Version: Vvoleman Vouchers 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/vvoleman/masaze-vouchers/issues\n"
+"POT-Creation-Date: 2026-12-19T18:52:03+00:00\n"
+"PO-Revision-Date: 2026-12-19T18:53:59+00:00\n"
+"Last-Translator: Vojtěch Voleman\n"
+"Language-Team: Czech\n"
+"Language: cs_CZ\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 "X-Domain: vvoleman-vouchers\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
@@ -26,8 +27,12 @@ msgstr ""
 
 #. Description of the plugin
 #: vvoleman-vouchers.php:5
-msgid "Gift vouchers and multi-entry passes for WooCommerce: issued after payment, rendered as PDF and sent by e-mail."
-msgstr "Dárkové poukazy a permanentky pro WooCommerce: vystaví je po zaplacení, vytvoří PDF a pošle e-mailem."
+msgid ""
+"Gift vouchers and multi-entry passes for WooCommerce: issued after payment, "
+"rendered as PDF and sent by e-mail."
+msgstr ""
+"Dárkové poukazy a permanentky pro WooCommerce: vystaví je po zaplacení, "
+"vytvoří PDF a pošle e-mailem."
 
 #. Author of the plugin
 #: vvoleman-vouchers.php:11
@@ -78,8 +83,13 @@ msgstr "např. Jana Nováková"
 #. translators: %s: plugin file of the old voucher plugin.
 #: src/Compatibility/LegacyPlugin.php:52
 #, php-format
-msgid "Vvoleman Vouchers is paused: the old voucher plugin (%s) is active. Both use the same text domain and must not run together. Deactivate the old plugin."
-msgstr "Vvoleman Vouchers je pozastavený: je aktivní starý plugin poukazů (%s). Oba používají stejný text domain a nesmí běžet současně. Deaktivujte starý plugin."
+msgid ""
+"Vvoleman Vouchers is paused: the old voucher plugin (%s) is active. Both use"
+" the same text domain and must not run together. Deactivate the old plugin."
+msgstr ""
+"Vvoleman Vouchers je pozastavený: je aktivní starý plugin poukazů (%s). Oba "
+"používají stejný text domain a nesmí běžet současně. Deaktivujte starý "
+"plugin."
 
 #. translators: %d: number of months.
 #: src/functions.php:27
@@ -90,8 +100,7 @@ msgstr[0] "%d měsíc"
 msgstr[1] "%d měsíce"
 msgstr[2] "%d měsíců"
 
-#: src/Settings/VoucherSettings.php:37
-#: src/Settings/VoucherSettings.php:54
+#: src/Settings/VoucherSettings.php:37 src/Settings/VoucherSettings.php:54
 msgid "Gift vouchers"
 msgstr "Dárkové poukazy"
 
@@ -100,8 +109,12 @@ msgid "Voucher validity (months)"
 msgstr "Platnost poukazu (měsíce)"
 
 #: src/Settings/VoucherSettings.php:60
-msgid "Counted from payment. Shown in the voucher preview and in the FAQ on the product page."
-msgstr "Od zaplacení. Ukazuje se v náhledu poukazu a v častých dotazech na detailu produktu."
+msgid ""
+"Counted from payment. Shown in the voucher preview and in the FAQ on the "
+"product page."
+msgstr ""
+"Od zaplacení. Ukazuje se v náhledu poukazu a v častých dotazech na detailu "
+"produktu."
 
 #: views/order-payment.php:22
 msgid "Account number"
@@ -136,7 +149,9 @@ msgid "Pay by bank transfer"
 msgstr "Zaplaťte převodem"
 
 #: views/order-payment.php:32
-msgid "Use the details above or the QR code. We match the payment by the variable symbol."
+msgid ""
+"Use the details above or the QR code. We match the payment by the variable "
+"symbol."
 msgstr "Údaje výše nebo QR kód. Platbu spárujeme podle variabilního symbolu."
 
 #: views/order-payment.php:33
@@ -164,8 +179,12 @@ msgstr "Děkujeme za <strong>objednávku</strong>"
 #. translators: %s: customer e-mail.
 #: views/order-payment.php:54
 #, php-format
-msgid "We sent the same details to <strong>%s</strong>. We will send the voucher as a PDF once the payment arrives, usually within 1 business day."
-msgstr "Stejné údaje jsme poslali na <strong>%s</strong>. Poukaz vám pošleme jako PDF, jakmile platba dorazí, obvykle do 1 pracovního dne."
+msgid ""
+"We sent the same details to <strong>%s</strong>. We will send the voucher as"
+" a PDF once the payment arrives, usually within 1 business day."
+msgstr ""
+"Stejné údaje jsme poslali na <strong>%s</strong>. Poukaz vám pošleme jako "
+"PDF, jakmile platba dorazí, obvykle do 1 pracovního dne."
 
 #. translators: %s: customer e-mail.
 #: views/order-payment.php:57
@@ -173,8 +192,7 @@ msgstr "Stejné údaje jsme poslali na <strong>%s</strong>. Poukaz vám pošleme
 msgid "We sent the confirmation to <strong>%s</strong>."
 msgstr "Potvrzení jsme poslali na <strong>%s</strong>."
 
-#: views/order-payment.php:71
-#: blocks/order-payment/view.js:18
+#: views/order-payment.php:71 blocks/order-payment/view.js:18
 msgid "Copy"
 msgstr "Kopírovat"
 
@@ -211,16 +229,26 @@ msgid "Voucher code"
 msgstr "Kód poukazu"
 
 #: views/voucher-preview.php:51
-msgid "This is how the voucher will look. The name and code are filled in automatically."
+msgid ""
+"This is how the voucher will look. The name and code are filled in "
+"automatically."
 msgstr "Takhle bude poukaz vypadat. Jméno a kód se doplní automaticky."
 
 #: vvoleman-vouchers.php:33
-msgid "Vvoleman Vouchers: the vendor/ directory is missing. Run composer install or install the release ZIP."
-msgstr "Vvoleman Vouchers: chybí složka vendor/. Spusť composer install, nebo nainstaluj release ZIP."
+msgid ""
+"Vvoleman Vouchers: the vendor/ directory is missing. Run composer install or"
+" install the release ZIP."
+msgstr ""
+"Vvoleman Vouchers: chybí složka vendor/. Spusť composer install, nebo "
+"nainstaluj release ZIP."
 
 #: blocks/order-payment/editor.js:13
-msgid "Thank-you message, order number and bank transfer details with a QR code. Shown to the customer after placing the order."
-msgstr "Poděkování, číslo objednávky a údaje k převodu s QR kódem. Zobrazí se zákazníkovi po odeslání objednávky."
+msgid ""
+"Thank-you message, order number and bank transfer details with a QR code. "
+"Shown to the customer after placing the order."
+msgstr ""
+"Poděkování, číslo objednávky a údaje k převodu s QR kódem. Zobrazí se "
+"zákazníkovi po odeslání objednávky."
 
 #: blocks/order-payment/view.js:14
 msgid "Copied"
@@ -237,8 +265,12 @@ msgstr "Poděkování a platba převodem"
 
 #: blocks/order-payment/block.json
 msgctxt "block description"
-msgid "For the order confirmation page: order number, bank transfer details with a payment QR code and next steps."
-msgstr "Na stránce potvrzení objednávky: číslo objednávky, údaje k převodu s QR Platbou a další kroky."
+msgid ""
+"For the order confirmation page: order number, bank transfer details with a "
+"payment QR code and next steps."
+msgstr ""
+"Na stránce potvrzení objednávky: číslo objednávky, údaje k převodu s QR "
+"Platbou a další kroky."
 
 #: blocks/preview/block.json
 msgctxt "block title"
@@ -247,5 +279,61 @@ msgstr "Náhled dárkového poukazu"
 
 #: blocks/preview/block.json
 msgctxt "block description"
-msgid "Live voucher preview on the product page: service, duration and recipient name follow the add-to-cart form."
-msgstr "Živý náhled poukazu na detailu produktu: masáž, délka a jméno obdarovaného se mění podle formuláře."
+msgid ""
+"Live voucher preview on the product page: service, duration and recipient "
+"name follow the add-to-cart form."
+msgstr ""
+"Živý náhled poukazu na detailu produktu: masáž, délka a jméno obdarovaného "
+"se mění podle formuláře."
+
+msgid "Empty = default from the settings."
+msgstr "Prázdné = výchozí hodnota z nastavení."
+
+msgid "Empty = product name."
+msgstr "Prázdné = název produktu."
+
+msgid "Entries (pass)"
+msgstr "Počet vstupů (permanentka)"
+
+msgid "From the product"
+msgstr "Podle produktu"
+
+msgid "Gift voucher (one entry)"
+msgstr "Dárkový poukaz (jeden vstup)"
+
+msgid "Not a voucher"
+msgstr "Není poukaz"
+
+msgid "Pass (several entries)"
+msgstr "Permanentka (více vstupů)"
+
+msgid "Service name on the voucher"
+msgstr "Název služby na poukazu"
+
+msgid ""
+"These vouchers were already used or reserved and stay valid. Cancel them "
+"manually if needed: %s"
+msgstr ""
+"Tyto poukazy už byly čerpány nebo blokovány a zůstávají platné. V případě "
+"potřeby je zrušte ručně: %s"
+
+msgid "Validity (months)"
+msgstr "Platnost (měsíce)"
+
+msgid "Voucher type"
+msgstr "Typ poukazu"
+
+msgid "Voucher"
+msgstr "Poukaz"
+
+msgid "Vouchers cancelled: %s"
+msgstr "Zrušené poukazy: %s"
+
+msgid "Vouchers issued: %s"
+msgstr "Vystavené poukazy: %s"
+
+msgid "One order can contain at most %d voucher."
+msgid_plural "One order can contain at most %d vouchers."
+msgstr[0] "Jedna objednávka může obsahovat nejvýše %d poukaz."
+msgstr[1] "Jedna objednávka může obsahovat nejvýše %d poukazy."
+msgstr[2] "Jedna objednávka může obsahovat nejvýše %d poukazů."

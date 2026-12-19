@@ -62,7 +62,7 @@ final readonly class VoucherPreview implements Hookable {
 	 */
 	private function data( ?WC_Product $product ): array {
 		/** @var array<string, string> $site */
-		$site = (array) apply_filters( 'vvoleman_vouchers/site_info', array() ); // phpcs:ignore WordPress.NamingConventions.ValidHookName.UseUnderscores -- název filtru používá masaze-core.
+		$site = (array) apply_filters( 'vvoleman_vouchers/site_info', array() ); // Filtr plní vvoleman-core.
 
 		$contact = array_filter(
 			array(
