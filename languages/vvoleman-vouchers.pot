@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-19T22:47:22+00:00\n"
+"POT-Creation-Date: 2026-12-19T22:52:07+00:00\n"
 "Project-Id-Version: Vvoleman Vouchers 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/vvoleman-vouchers\n"
 "X-Domain: vvoleman-vouchers\n"
@@ -267,6 +267,7 @@ msgid "Not paid (gift, complaint)"
 msgstr ""
 
 #: src/Admin/IssuePage.php:72
+#: src/Settings/SettingsPage.php:179
 msgid "Email"
 msgstr ""
 
@@ -289,7 +290,7 @@ msgid "Pass"
 msgstr ""
 
 #: src/Admin/Labels.php:34
-#: src/Plugin.php:168
+#: src/Plugin.php:176
 #: views/voucher-preview.php:21
 msgid "Gift voucher"
 msgstr ""
@@ -422,6 +423,8 @@ msgstr ""
 #: src/Admin/VouchersPage.php:65
 #: src/Admin/VouchersPage.php:72
 #: src/Admin/VouchersPage.php:100
+#: src/Settings/SettingsPage.php:21
+#: src/Settings/SettingsPage.php:78
 msgid "Vouchers"
 msgstr ""
 
@@ -494,7 +497,7 @@ msgid "Too many checks in a short time. Wait a few minutes and try again."
 msgstr ""
 
 #: src/Admin/ReceptionPage.php:125
-#: src/Plugin.php:173
+#: src/Plugin.php:181
 #: views/voucher-preview.php:39
 msgid "Voucher code"
 msgstr ""
@@ -918,7 +921,7 @@ msgid "Filter"
 msgstr ""
 
 #. translators: %s: order number.
-#: src/Blocks/OrderPayment.php:78
+#: src/Blocks/OrderPayment.php:80
 #, php-format
 msgid "Voucher %s"
 msgstr ""
@@ -966,32 +969,178 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: {recipient} is a placeholder, keep it.
-#: src/Plugin.php:170
+#: src/Plugin.php:178
 msgid "for {recipient}"
 msgstr ""
 
 #. translators: {valid_until} is a placeholder, keep it.
-#: src/Plugin.php:172
+#: src/Plugin.php:180
 msgid "Valid until {valid_until}"
 msgstr ""
 
-#: src/Plugin.php:175
+#: src/Plugin.php:183
 msgctxt "PDF file name"
 msgid "voucher"
 msgstr ""
 
+#: src/Settings/SettingsPage.php:30
+msgid "General"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:31
+#: src/Settings/SettingsPage.php:141
+msgid "Issuing"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:32
+#: src/Settings/SettingsPage.php:211
+msgid "Details on the voucher"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:33
+#: src/Settings/SettingsPage.php:227
+msgid "Checkout and data"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:70
+msgid "Built-in template"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:83
+msgid "Code format"
+msgstr ""
+
+#. translators: 1: example code, 2: number of combinations.
+#: src/Settings/SettingsPage.php:87
+#, php-format
+msgid "Fixed characters plus groups of random characters like [A-Z0-9]{4}. Example: %1$s, %2$s combinations. Changes affect new vouchers only; old codes stay valid."
+msgstr ""
+
+#: src/Settings/SettingsPage.php:96
+msgid "Default validity (months)"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:97
+msgid "Counted from the day the voucher is issued. A product can set its own."
+msgstr ""
+
+#: src/Settings/SettingsPage.php:108
+#: src/WooCommerce/ProductVoucherFields.php:99
+msgid "Default template"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:115
+msgid "Maximum vouchers per order"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:147
+msgid "Paid order statuses"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:148
+msgid "Vouchers are issued when an order reaches one of these statuses."
+msgstr ""
+
+#: src/Settings/SettingsPage.php:155
+msgid "Complete the order"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:156
+msgid "Mark the order as completed once the vouchers are sent"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:163
+msgid "Print in the shop"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:164
+msgid "For these payment methods the PDF goes to the shop to print instead of to the customer."
+msgstr ""
+
+#: src/Settings/SettingsPage.php:177
+#: build/template-editor/index.js:1
+msgid "Shop name"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:178
+msgid "Phone"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:180
+msgid "Address"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:181
+msgid "Website"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:195
+msgid "Booking address"
+msgstr ""
+
+#. translators: %s: short link on this website.
+#: src/Settings/SettingsPage.php:198
+#, php-format
+msgid "Vouchers show the short link %s, which redirects here. Empty = no redirect. Must start with https://."
+msgstr ""
+
+#: src/Settings/SettingsPage.php:207
+msgid "Short link"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:209
+msgid "Path on this website. Change it only before vouchers with the link are printed."
+msgstr ""
+
+#: src/Settings/SettingsPage.php:211
+msgid "Empty fields use the values from the site details (Vvoleman Core) or from WordPress and WooCommerce."
+msgstr ""
+
+#: src/Settings/SettingsPage.php:229
+msgid "Postal address"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:229
+msgid "Hide the postal address at checkout (vouchers are sent by email)"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:230
+msgid "Recipient field"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:230
+msgid "Ask who the voucher is for on the product page"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:231
+#: views/order-payment.php:79
+msgid "QR payment"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:231
+msgid "Show a QR code for bank transfers in CZK after the order"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:232
+msgid "Uninstall"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:232
+msgid "Delete all vouchers, templates and settings when the plugin is deleted"
+msgstr ""
+
 #: src/Settings/VoucherSettings.php:37
-#: src/Settings/VoucherSettings.php:54
-#: src/WooCommerce/Email/CustomerVoucherEmail.php:19
-msgid "Gift vouchers"
+msgid "The booking address must start with https://."
 msgstr ""
 
-#: src/Settings/VoucherSettings.php:59
-msgid "Voucher validity (months)"
+#: src/Settings/VoucherSettings.php:38
+msgid "The short link may contain lowercase letters, digits, hyphens and slashes."
 msgstr ""
 
-#: src/Settings/VoucherSettings.php:60
-msgid "Counted from payment. Shown in the voucher preview and in the FAQ on the product page."
+#. translators: %s: reason.
+#: src/Settings/VoucherSettings.php:69
+#, php-format
+msgid "The code format was not saved: %s"
 msgstr ""
 
 #. translators: %d: maximum number of vouchers in one order.
@@ -1001,6 +1150,10 @@ msgid "One order can contain at most %d voucher."
 msgid_plural "One order can contain at most %d vouchers."
 msgstr[0] ""
 msgstr[1] ""
+
+#: src/WooCommerce/Email/CustomerVoucherEmail.php:19
+msgid "Gift vouchers"
+msgstr ""
 
 #: src/WooCommerce/Email/CustomerVoucherEmail.php:20
 msgid "Sent to the customer after payment. Each voucher is attached as a separate PDF."
@@ -1139,10 +1292,6 @@ msgstr ""
 #: src/WooCommerce/ProductVoucherFields.php:97
 #: src/WooCommerce/ProductVoucherFields.php:166
 msgid "Template"
-msgstr ""
-
-#: src/WooCommerce/ProductVoucherFields.php:99
-msgid "Default template"
 msgstr ""
 
 #: src/WooCommerce/ProductVoucherFields.php:105
@@ -1291,10 +1440,6 @@ msgid "QR code for bank transfer"
 msgstr ""
 
 #: views/order-payment.php:79
-msgid "QR payment"
-msgstr ""
-
-#: views/order-payment.php:79
 msgid "scan it in your banking app"
 msgstr ""
 
@@ -1392,10 +1537,6 @@ msgstr ""
 
 #: build/template-editor/index.js:1
 msgid "Order number"
-msgstr ""
-
-#: build/template-editor/index.js:1
-msgid "Shop name"
 msgstr ""
 
 #: build/template-editor/index.js:1

@@ -23,10 +23,12 @@ final readonly class OrderPayment implements Hookable {
 	/**
 	 * @param string $block_dir Složka s block.json.
 	 * @param string $view      Šablona bloku.
+	 * @param bool   $qr        Zobrazit QR Platbu.
 	 */
 	public function __construct(
 		private string $block_dir,
 		private string $view,
+		private bool $qr = true,
 	) {}
 
 	public function register(): void {
@@ -85,7 +87,7 @@ final readonly class OrderPayment implements Hookable {
 			'email'            => $order->get_billing_email(),
 			'awaiting_payment' => $awaiting,
 			'payment'          => $payment,
-			'qr'               => null !== $spayd ? (string) ( new QRCode() )->render( $spayd ) : '',
+			'qr'               => $this->qr && null !== $spayd ? (string) ( new QRCode() )->render( $spayd ) : '',
 			'amount'           => wp_strip_all_tags( wc_price( (float) $order->get_total(), array( 'currency' => $order->get_currency() ) ) ),
 		);
 	}

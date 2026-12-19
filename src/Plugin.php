@@ -50,6 +50,8 @@ use Vvoleman\Vouchers\Infrastructure\WordPress\WpFormats;
 use Vvoleman\Vouchers\Infrastructure\WordPress\WpImageSource;
 use Vvoleman\Vouchers\Infrastructure\WordPress\WpShopProfile;
 use Vvoleman\Vouchers\Settings\IssuanceOptions;
+use Vvoleman\Vouchers\Settings\SiteOptions;
+use Vvoleman\Vouchers\Infrastructure\WordPress\BookingRedirect;
 use Vvoleman\Vouchers\WooCommerce\Email\Emails;
 use Vvoleman\Vouchers\WooCommerce\Email\WcVoucherMailer;
 use Vvoleman\Vouchers\WooCommerce\WcTemplateUsage;
@@ -76,12 +78,13 @@ final class Plugin {
 			LegacyPlugin::notice( $legacy );
 			return;
 		}
-		self::$settings  = new VoucherSettings();
 		$options         = new IssuanceOptions();
+		$site            = new SiteOptions();
 		$fonts           = self::fonts();
-		self::$container = self::build_container( $options, $fonts );
+		self::$container = self::build_container( $options, $site, $fonts );
 		$container       = self::$container;
 		$templates       = $container->ports->templates;
+		self::$settings  = new VoucherSettings( $templates );
 
 		$dir            = dirname( FILE );
 		$order_vouchers = new OrderVouchers( $container->issue, $container->cancel_order, $container->ports->orders, $container->ports->catalog, $options, $container->send );
@@ -91,10 +94,9 @@ final class Plugin {
 		$services = array(
 			new Translations( $dir . '/languages', dirname( plugin_basename( FILE ) ) . '/languages' ),
 			self::$settings,
-			new RecipientField(),
-			new BillingWithoutAddress(),
 			new VoucherPreview( self::$settings, $dir . '/blocks/preview', $dir . '/views/voucher-preview.php' ),
-			new OrderPayment( $dir . '/blocks/order-payment', $dir . '/views/order-payment.php' ),
+			new OrderPayment( $dir . '/blocks/order-payment', $dir . '/views/order-payment.php', $site->qr_payment() ),
+			new BookingRedirect( $site ),
 			new Installer( self::wpdb() ),
 			new ExpiredHoldsJob( $container->release_expired ),
 			new ProductVoucherFields( $templates ),
@@ -105,6 +107,12 @@ final class Plugin {
 			new TemplatesRest( $container, $fonts ),
 		);
 
+		if ( $site->recipient_field() ) {
+			$services[] = new RecipientField();
+		}
+		if ( $site->hide_address() ) {
+			$services[] = new BillingWithoutAddress();
+		}
 		if ( is_admin() ) {
 			$services[] = new OrderBox( $container, $order_vouchers );
 			$services[] = new IssuePage( $container, $manual_sale );
@@ -143,7 +151,7 @@ final class Plugin {
 		return new FontCollection( new BundledFonts( $dir . '/assets/fonts', $dir . '/vendor/dompdf/dompdf/lib/fonts' ), new CustomFonts() );
 	}
 
-	private static function build_container( IssuanceOptions $options, FontLibrary $fonts ): Container {
+	private static function build_container( IssuanceOptions $options, SiteOptions $site, FontLibrary $fonts ): Container {
 		$db      = new WpdbDatabase( self::wpdb() );
 		$formats = new WpFormats();
 		return new Container(
@@ -160,7 +168,7 @@ final class Plugin {
 				new DbTemplateRepository( $db ),
 				new WcTemplateUsage( $options ),
 				new LazyRenderer( static fn(): DompdfRenderer => new DompdfRenderer( $fonts, new WpImageSource(), Storage::dir( 'cache' ) ) ),
-				new WpShopProfile(),
+				new WpShopProfile( $site ),
 				$formats,
 				new WcVoucherMailer( $formats ),
 			),

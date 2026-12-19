@@ -1,8 +1,6 @@
 <?php
 /**
- * Nastavení poukazů ve WooCommerce → Nastavení → Produkty → Dárkové poukazy.
- *
- * Používá Settings API WooCommerce (oprávnění, nonce a uložení řeší WooCommerce).
+ * Registrace záložky Poukazy v nastavení WooCommerce a sanitizace jejích hodnot.
  *
  * @package Vvoleman\Vouchers
  */
@@ -11,18 +9,39 @@ declare(strict_types=1);
 
 namespace Vvoleman\Vouchers\Settings;
 
+use Closure;
+use Vvoleman\Vouchers\Application\Port\TemplateRepository;
 use Vvoleman\Vouchers\Contracts\Hookable;
+use Vvoleman\Vouchers\Domain\BookingLink;
+use Vvoleman\Vouchers\Domain\Code\CodeFormat;
+use Vvoleman\Vouchers\Domain\Exception\InvalidCodeFormat;
+use Vvoleman\Vouchers\Domain\Exception\InvalidValue;
 use Vvoleman\Vouchers\Domain\Validity;
 
 final class VoucherSettings implements Hookable {
 
-	public const SECTION         = 'vvoleman_vouchers';
+	public const TAB             = 'vvoleman_vouchers';
 	public const OPTION_VALIDITY = 'vvoleman_vouchers_validity_months';
 
+	public function __construct( private readonly TemplateRepository $templates ) {}
+
 	public function register(): void {
-		add_filter( 'woocommerce_get_sections_products', $this->add_section( ... ) );
-		add_filter( 'woocommerce_get_settings_products', $this->settings( ... ), 10, 2 );
-		add_filter( 'woocommerce_admin_settings_sanitize_option_' . self::OPTION_VALIDITY, $this->sanitize_validity( ... ) );
+		add_filter( 'woocommerce_get_settings_pages', $this->add_page( ... ) );
+		$sanitize = array(
+			self::OPTION_VALIDITY              => static fn( mixed $value ): int => Validity::from_mixed( $value )->months,
+			IssuanceOptions::CODE_FORMAT       => self::code_format( ... ),
+			IssuanceOptions::MAX_PER_ORDER     => static fn( mixed $value ): int => max( 1, min( 50, (int) $value ) ),
+			IssuanceOptions::DEFAULT_TEMPLATE  => static fn( mixed $value ): int => max( 0, (int) $value ),
+			IssuanceOptions::PAID_STATUSES     => self::keys( ... ),
+			IssuanceOptions::PRINT_METHODS     => self::keys( ... ),
+			SiteOptions::BOOKING_TARGET        => static fn( mixed $value ): string => self::checked( $value, BookingLink::target( ... ), SiteOptions::BOOKING_TARGET, __( 'The booking address must start with https://.', 'vvoleman-vouchers' ) ),
+			SiteOptions::BOOKING_PATH          => static fn( mixed $value ): string => self::checked( $value, BookingLink::path( ... ), SiteOptions::BOOKING_PATH, __( 'The short link may contain lowercase letters, digits, hyphens and slashes.', 'vvoleman-vouchers' ) ),
+			SiteOptions::SHOP_PREFIX . 'email' => static fn( mixed $value ): string => sanitize_email( is_string( $value ) ? $value : '' ),
+		);
+		foreach ( $sanitize as $option => $callback ) {
+			add_filter( 'woocommerce_admin_settings_sanitize_option_' . $option, $callback );
+		}
+		add_action( 'update_option_' . SiteOptions::BOOKING_PATH, static fn() => flush_rewrite_rules( false ) );
 	}
 
 	public function validity(): Validity {
@@ -30,49 +49,48 @@ final class VoucherSettings implements Hookable {
 	}
 
 	/**
-	 * @param array<string, string> $sections Sekce záložky Produkty.
-	 * @return array<string, string>
+	 * @param array<int, \WC_Settings_Page> $pages Záložky.
+	 * @return array<int, \WC_Settings_Page>
 	 */
-	private function add_section( array $sections ): array {
-		$sections[ self::SECTION ] = __( 'Gift vouchers', 'vvoleman-vouchers' );
-		return $sections;
+	private function add_page( array $pages ): array {
+		$pages[] = new SettingsPage( new IssuanceOptions(), $this->templates );
+		return $pages;
+	}
+
+	private static function code_format( mixed $value ): string {
+		$pattern = is_string( $value ) ? trim( $value ) : '';
+		if ( '' === $pattern ) {
+			return '';
+		}
+		try {
+			return CodeFormat::parse( $pattern )->pattern;
+		} catch ( InvalidCodeFormat $e ) {
+			/* translators: %s: reason. */
+			\WC_Admin_Settings::add_error( sprintf( __( 'The code format was not saved: %s', 'vvoleman-vouchers' ), $e->getMessage() ) );
+			return (string) get_option( IssuanceOptions::CODE_FORMAT, '' );
+		}
 	}
 
 	/**
-	 * @param array<int, array<string, mixed>> $settings Pole nastavení sekce.
-	 * @param string                           $section  Aktuální sekce.
-	 * @return array<int, array<string, mixed>>
+	 * @param mixed                  $value    Hodnota z formuláře.
+	 * @param Closure(string):string $validate Ověření (vyhodí InvalidValue).
+	 * @param string                 $option   Volba (při chybě zůstane stará hodnota).
+	 * @param string                 $error    Hláška při chybě.
 	 */
-	private function settings( array $settings, string $section ): array {
-		if ( self::SECTION !== $section ) {
-			return $settings;
+	private static function checked( mixed $value, Closure $validate, string $option, string $error ): string {
+		try {
+			return $validate( is_string( $value ) ? $value : '' );
+		} catch ( InvalidValue ) {
+			\WC_Admin_Settings::add_error( $error );
+			return (string) get_option( $option, '' );
 		}
-		return array(
-			array(
-				'id'    => self::SECTION,
-				'type'  => 'title',
-				'title' => __( 'Gift vouchers', 'vvoleman-vouchers' ),
-			),
-			array(
-				'id'                => self::OPTION_VALIDITY,
-				'type'              => 'number',
-				'title'             => __( 'Voucher validity (months)', 'vvoleman-vouchers' ),
-				'desc'              => __( 'Counted from payment. Shown in the voucher preview and in the FAQ on the product page.', 'vvoleman-vouchers' ),
-				'default'           => (string) Validity::DEFAULT_MONTHS,
-				'custom_attributes' => array(
-					'min'  => (string) Validity::MIN_MONTHS,
-					'max'  => (string) Validity::MAX_MONTHS,
-					'step' => '1',
-				),
-			),
-			array(
-				'id'   => self::SECTION,
-				'type' => 'sectionend',
-			),
-		);
 	}
 
-	private function sanitize_validity( mixed $value ): int {
-		return Validity::from_mixed( $value )->months;
+	/**
+	 * @param mixed $value Hodnota multiselectu.
+	 * @return list<string>
+	 */
+	private static function keys( mixed $value ): array {
+		return array_values( array_filter( array_map( static fn( mixed $v ): string => is_string( $v ) ? sanitize_key( $v ) : '', is_array( $value ) ? $value : array() ) ) );
 	}
 }

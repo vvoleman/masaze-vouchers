@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: Vvoleman Vouchers 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/vvoleman/masaze-vouchers/issues\n"
 "POT-Creation-Date: 2026-12-19T18:52:03+00:00\n"
-"PO-Revision-Date: 2026-12-19T22:47:26+00:00\n"
+"PO-Revision-Date: 2026-12-19T22:52:11+00:00\n"
 "Last-Translator: Vojtěch Voleman\n"
 "Language-Team: Czech\n"
 "Language: cs_CZ\n"
@@ -239,7 +239,7 @@ msgstr "Platba"
 msgid "Not paid (gift, complaint)"
 msgstr "Neplaceno (dárek, reklamace)"
 
-#: src/Admin/IssuePage.php:72
+#: src/Admin/IssuePage.php:72 src/Settings/SettingsPage.php:179
 msgid "Email"
 msgstr "E-mail"
 
@@ -262,7 +262,7 @@ msgstr[2] "Poukazy vystaveny."
 msgid "Pass"
 msgstr "Permanentka"
 
-#: src/Admin/Labels.php:34 src/Plugin.php:168 views/voucher-preview.php:21
+#: src/Admin/Labels.php:34 src/Plugin.php:176 views/voucher-preview.php:21
 msgid "Gift voucher"
 msgstr "Dárkový poukaz"
 
@@ -391,7 +391,8 @@ msgstr "Něco se pokazilo. Zkuste to prosím znovu."
 
 #: src/Admin/OrderBox.php:50 src/Admin/VouchersPage.php:64
 #: src/Admin/VouchersPage.php:65 src/Admin/VouchersPage.php:72
-#: src/Admin/VouchersPage.php:100
+#: src/Admin/VouchersPage.php:100 src/Settings/SettingsPage.php:21
+#: src/Settings/SettingsPage.php:78
 msgid "Vouchers"
 msgstr "Poukazy"
 
@@ -465,7 +466,7 @@ msgid "Too many checks in a short time. Wait a few minutes and try again."
 msgstr ""
 "Příliš mnoho ověření v krátké době. Počkejte pár minut a zkuste to znovu."
 
-#: src/Admin/ReceptionPage.php:125 src/Plugin.php:173
+#: src/Admin/ReceptionPage.php:125 src/Plugin.php:181
 #: views/voucher-preview.php:39
 msgid "Voucher code"
 msgstr "Kód poukazu"
@@ -888,7 +889,7 @@ msgid "Filter"
 msgstr "Filtrovat"
 
 #. translators: %s: order number.
-#: src/Blocks/OrderPayment.php:78
+#: src/Blocks/OrderPayment.php:80
 #, php-format
 msgid "Voucher %s"
 msgstr "Poukaz %s"
@@ -941,36 +942,195 @@ msgstr[1] "%d měsíce"
 msgstr[2] "%d měsíců"
 
 #. translators: {recipient} is a placeholder, keep it.
-#: src/Plugin.php:170
+#: src/Plugin.php:178
 msgid "for {recipient}"
 msgstr "pro {recipient}"
 
 #. translators: {valid_until} is a placeholder, keep it.
-#: src/Plugin.php:172
+#: src/Plugin.php:180
 msgid "Valid until {valid_until}"
 msgstr "Platí do {valid_until}"
 
-#: src/Plugin.php:175
+#: src/Plugin.php:183
 msgctxt "PDF file name"
 msgid "voucher"
 msgstr "poukaz"
 
-#: src/Settings/VoucherSettings.php:37 src/Settings/VoucherSettings.php:54
-#: src/WooCommerce/Email/CustomerVoucherEmail.php:19
-msgid "Gift vouchers"
-msgstr "Dárkové poukazy"
+#: src/Settings/SettingsPage.php:30
+msgid "General"
+msgstr "Obecné"
 
-#: src/Settings/VoucherSettings.php:59
-msgid "Voucher validity (months)"
-msgstr "Platnost poukazu (měsíce)"
+#: src/Settings/SettingsPage.php:31 src/Settings/SettingsPage.php:141
+msgid "Issuing"
+msgstr "Vystavení"
 
-#: src/Settings/VoucherSettings.php:60
+#: src/Settings/SettingsPage.php:32 src/Settings/SettingsPage.php:211
+msgid "Details on the voucher"
+msgstr "Údaje na poukazu"
+
+#: src/Settings/SettingsPage.php:33 src/Settings/SettingsPage.php:227
+msgid "Checkout and data"
+msgstr "Pokladna a data"
+
+#: src/Settings/SettingsPage.php:70
+msgid "Built-in template"
+msgstr "Vestavěná šablona"
+
+#: src/Settings/SettingsPage.php:83
+msgid "Code format"
+msgstr "Formát kódu"
+
+#. translators: 1: example code, 2: number of combinations.
+#: src/Settings/SettingsPage.php:87
+#, php-format
 msgid ""
-"Counted from payment. Shown in the voucher preview and in the FAQ on the "
-"product page."
+"Fixed characters plus groups of random characters like [A-Z0-9]{4}. Example:"
+" %1$s, %2$s combinations. Changes affect new vouchers only; old codes stay "
+"valid."
 msgstr ""
-"Od zaplacení. Ukazuje se v náhledu poukazu a v častých dotazech na detailu "
-"produktu."
+"Pevné znaky a skupiny náhodných znaků, např. [A-Z0-9]{4}. Ukázka: %1$s, "
+"kombinací: %2$s. Změna platí jen pro nové poukazy, staré kódy zůstávají "
+"platné."
+
+#: src/Settings/SettingsPage.php:96
+msgid "Default validity (months)"
+msgstr "Výchozí platnost (měsíce)"
+
+#: src/Settings/SettingsPage.php:97
+msgid "Counted from the day the voucher is issued. A product can set its own."
+msgstr "Počítá se ode dne vystavení poukazu. Produkt může mít vlastní."
+
+#: src/Settings/SettingsPage.php:108
+#: src/WooCommerce/ProductVoucherFields.php:99
+msgid "Default template"
+msgstr "Výchozí šablona"
+
+#: src/Settings/SettingsPage.php:115
+msgid "Maximum vouchers per order"
+msgstr "Nejvýš poukazů v objednávce"
+
+#: src/Settings/SettingsPage.php:147
+msgid "Paid order statuses"
+msgstr "Stavy „zaplaceno“"
+
+#: src/Settings/SettingsPage.php:148
+msgid "Vouchers are issued when an order reaches one of these statuses."
+msgstr ""
+"Poukazy se vystaví, když objednávka přejde do některého z těchto stavů."
+
+#: src/Settings/SettingsPage.php:155
+msgid "Complete the order"
+msgstr "Dokončit objednávku"
+
+#: src/Settings/SettingsPage.php:156
+msgid "Mark the order as completed once the vouchers are sent"
+msgstr "Po odeslání poukazů nastavit objednávku jako dokončenou"
+
+#: src/Settings/SettingsPage.php:163
+msgid "Print in the shop"
+msgstr "Tisk v provozovně"
+
+#: src/Settings/SettingsPage.php:164
+msgid ""
+"For these payment methods the PDF goes to the shop to print instead of to "
+"the customer."
+msgstr "U těchto platebních metod jde PDF obchodu k tisku místo zákazníkovi."
+
+#: src/Settings/SettingsPage.php:177 build/template-editor/index.js:1
+msgid "Shop name"
+msgstr "Název obchodu"
+
+#: src/Settings/SettingsPage.php:178
+msgid "Phone"
+msgstr "Telefon"
+
+#: src/Settings/SettingsPage.php:180
+msgid "Address"
+msgstr "Adresa"
+
+#: src/Settings/SettingsPage.php:181
+msgid "Website"
+msgstr "Web"
+
+#: src/Settings/SettingsPage.php:195
+msgid "Booking address"
+msgstr "Adresa rezervací"
+
+#. translators: %s: short link on this website.
+#: src/Settings/SettingsPage.php:198
+#, php-format
+msgid ""
+"Vouchers show the short link %s, which redirects here. Empty = no redirect. "
+"Must start with https://."
+msgstr ""
+"Na poukazu je krátký odkaz %s, který sem přesměruje. Prázdné = bez "
+"přesměrování. Musí začínat https://."
+
+#: src/Settings/SettingsPage.php:207
+msgid "Short link"
+msgstr "Krátký odkaz"
+
+#: src/Settings/SettingsPage.php:209
+msgid ""
+"Path on this website. Change it only before vouchers with the link are "
+"printed."
+msgstr ""
+"Cesta na tomto webu. Měňte ji jen dřív, než se poukazy s odkazem vytisknou."
+
+#: src/Settings/SettingsPage.php:211
+msgid ""
+"Empty fields use the values from the site details (Vvoleman Core) or from "
+"WordPress and WooCommerce."
+msgstr ""
+"Prázdná pole převezmou hodnoty z údajů provozovny (Vvoleman Core) nebo z "
+"WordPressu a WooCommerce."
+
+#: src/Settings/SettingsPage.php:229
+msgid "Postal address"
+msgstr "Poštovní adresa"
+
+#: src/Settings/SettingsPage.php:229
+msgid "Hide the postal address at checkout (vouchers are sent by email)"
+msgstr "Skrýt v pokladně poštovní adresu (poukazy chodí e-mailem)"
+
+#: src/Settings/SettingsPage.php:230
+msgid "Recipient field"
+msgstr "Pole „Pro koho“"
+
+#: src/Settings/SettingsPage.php:230
+msgid "Ask who the voucher is for on the product page"
+msgstr "Na stránce produktu se ptát, pro koho poukaz je"
+
+#: src/Settings/SettingsPage.php:231 views/order-payment.php:79
+msgid "QR payment"
+msgstr "QR platba"
+
+#: src/Settings/SettingsPage.php:231
+msgid "Show a QR code for bank transfers in CZK after the order"
+msgstr "Po objednávce zobrazit QR Platbu pro převod v Kč"
+
+#: src/Settings/SettingsPage.php:232
+msgid "Uninstall"
+msgstr "Odinstalace"
+
+#: src/Settings/SettingsPage.php:232
+msgid "Delete all vouchers, templates and settings when the plugin is deleted"
+msgstr "Při smazání pluginu smazat všechny poukazy, šablony a nastavení"
+
+#: src/Settings/VoucherSettings.php:37
+msgid "The booking address must start with https://."
+msgstr "Adresa rezervací musí začínat https://."
+
+#: src/Settings/VoucherSettings.php:38
+msgid ""
+"The short link may contain lowercase letters, digits, hyphens and slashes."
+msgstr "Krátký odkaz smí obsahovat malá písmena, číslice, pomlčky a lomítka."
+
+#. translators: %s: reason.
+#: src/Settings/VoucherSettings.php:69
+#, php-format
+msgid "The code format was not saved: %s"
+msgstr "Formát kódu se neuložil: %s"
 
 #. translators: %d: maximum number of vouchers in one order.
 #: src/WooCommerce/CartLimit.php:46
@@ -980,6 +1140,10 @@ msgid_plural "One order can contain at most %d vouchers."
 msgstr[0] "Jedna objednávka může obsahovat nejvýše %d poukaz."
 msgstr[1] "Jedna objednávka může obsahovat nejvýše %d poukazy."
 msgstr[2] "Jedna objednávka může obsahovat nejvýše %d poukazů."
+
+#: src/WooCommerce/Email/CustomerVoucherEmail.php:19
+msgid "Gift vouchers"
+msgstr "Dárkové poukazy"
 
 #: src/WooCommerce/Email/CustomerVoucherEmail.php:20
 msgid ""
@@ -1140,10 +1304,6 @@ msgstr "Prázdné = výchozí hodnota z nastavení."
 msgid "Template"
 msgstr "Šablona"
 
-#: src/WooCommerce/ProductVoucherFields.php:99
-msgid "Default template"
-msgstr "Výchozí šablona"
-
 #: src/WooCommerce/ProductVoucherFields.php:105
 msgid "Service name on the voucher"
 msgstr "Název služby na poukazu"
@@ -1300,10 +1460,6 @@ msgid "QR code for bank transfer"
 msgstr "QR kód pro platbu převodem"
 
 #: views/order-payment.php:79
-msgid "QR payment"
-msgstr "QR platba"
-
-#: views/order-payment.php:79
 msgid "scan it in your banking app"
 msgstr "naskenujte v bance"
 
@@ -1412,10 +1568,6 @@ msgstr "Vystaveno"
 #: build/template-editor/index.js:1
 msgid "Order number"
 msgstr "Číslo objednávky"
-
-#: build/template-editor/index.js:1
-msgid "Shop name"
-msgstr "Název obchodu"
 
 #: build/template-editor/index.js:1
 msgid "Shop phone"

@@ -2,12 +2,16 @@
 
 Plugin `vvoleman-vouchers` (repo `masaze-vouchers`), přepis původního `wordpress-plugin-voucher`. Obchod prodává jen poukazy, platba převodem. Po potvrzení platby plugin vytvoří poukaz, vygeneruje PDF a pošle ho e-mailem.
 
-Co už plugin umí:
-- Pole „Pro koho je poukaz“ na detailu produktu (nepovinné, max. 60 znaků): uloží se do položky košíku a objednávky (meta `vvoleman_recipient`, v administraci „Pro koho“). Funguje i s blokovým košíkem a pokladnou.
-- Blok `vvoleman-vouchers/preview`: živý náhled poukazu na detailu produktu (masáž, délka podle zvolené varianty, jméno obdarovaného). Bez buildu, skripty jsou čisté JS.
-- Nastavení platnosti poukazu: WooCommerce → Nastavení → Produkty → Dárkové poukazy (1 až 60 měsíců, výchozí 12). Čte ho náhled poukazu a šablona přes `Vvoleman\Vouchers\validity()`.
-- Pokladna bez poštovní adresy: když košík nepotřebuje dopravu (poukazy), skryje adresu, město, PSČ a kraj přes národní nastavení adres WooCommerce. Platí pro blokovou i klasickou pokladnu včetně validace.
-- Blok `vvoleman-vouchers/order-payment` pro stránku potvrzení objednávky: poděkování, údaje k převodu (účet z nastavení „Bankovní převod“, částka, variabilní symbol = číslo objednávky) s tlačítky Kopírovat a QR Platbou (SPAYD, knihovna `chillerlan/php-qrcode`, SVG bez GD). Objednávku ukáže jen s platným klíčem v URL.
+Co plugin umí:
+- Produkty: záložka „Poukaz“ na produktu i variantě (dárkový poukaz nebo permanentka s počtem vstupů, šablona, platnost, název služby).
+- Vystavení po zaplacení: stavy „zaplaceno“ z nastavení, úloha v Action Scheduleru, jeden poukaz za každý kus, nikdy dvakrát. PDF se skládá v paměti (Dompdf) a jde e-mailem (třída `WC_Email`, jde upravit ve WooCommerce → Nastavení → E-maily). U vybraných platebních metod jde PDF obchodu k tisku.
+- Šablony: menu Poukazy → Šablony, vizuální editor (React z `@wordpress/components`, zdroj v `src-js/`, build v `build/`), náhled skutečného PDF, revize, export a import, vlastní fonty TTF/OTF.
+- Administrace: menu Poukazy (pevný slug `vvoleman-vouchers`) se seznamem (hledání, filtry), detailem (úpravy se starou a novou hodnotou v historii, čerpání, storno, zrušení, PDF, znovu poslat), Recepcí (ověření kódu, limit 20 pokusů za 10 minut, widget na nástěnce), ručním vystavením (vytvoří dokončenou objednávku) a exportem CSV. Box „Poukazy“ v detailu objednávky.
+- Role „Recepce“ (zobrazit, čerpat, ručně vystavit) a oprávnění `vvoleman_vouchers_*`.
+- Nastavení: WooCommerce → Nastavení → Poukazy (formát kódu, platnost, výchozí šablona, limit v objednávce, stavy „zaplaceno“, tisk, údaje na poukazu, krátký odkaz na rezervace, pokladna, mazání dat při odinstalaci).
+- Krátký odkaz `<web>/rezervace` přesměruje na adresu rezervací z nastavení (jen https).
+- PHP API pro doplňky (`vvoleman_vouchers()`: lookup, consume, hold, extend_hold, consume_hold, release, revert) a hooky `vvoleman_vouchers/*`.
+- Pole „Pro koho je poukaz“ na produktu, blok živého náhledu poukazu, pokladna bez poštovní adresy a blok potvrzení objednávky s QR Platbou (každé jde vypnout v nastavení).
 
 Zásady nové verze:
 - Kódy z `random_int`, dlouhé a bez zaměnitelných znaků (`CodeGenerator`).
