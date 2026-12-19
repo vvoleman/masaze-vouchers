@@ -34,4 +34,17 @@ final readonly class Validity {
 	public function until( DateTimeImmutable $from ): DateTimeImmutable {
 		return $from->modify( sprintf( '+%d months', $this->months ) );
 	}
+
+	/**
+	 * Poslední den platnosti: den vystavení + počet měsíců (platí do konce toho dne).
+	 *
+	 * @param CalendarDate $issued_on Den vystavení v časovém pásmu webu.
+	 */
+	public function expires_on( CalendarDate $issued_on ): CalendarDate {
+		return $issued_on->plus_months( $this->months );
+	}
+
+	public static function of_months( int $months ): self {
+		return self::from_mixed( $months );
+	}
 }
