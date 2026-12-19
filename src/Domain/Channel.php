@@ -18,6 +18,7 @@ final readonly class Channel implements Stringable {
 	public const BOOKING   = 'booking';
 	public const IMPORT    = 'import';
 	public const SYSTEM    = 'system';
+	public const ADMIN     = 'admin';
 
 	private function __construct( public string $name ) {}
 
@@ -34,6 +35,10 @@ final readonly class Channel implements Stringable {
 
 	public static function reception(): self {
 		return new self( self::RECEPTION );
+	}
+
+	public static function admin(): self {
+		return new self( self::ADMIN );
 	}
 
 	public static function system(): self {

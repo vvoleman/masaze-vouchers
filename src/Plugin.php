@@ -26,6 +26,8 @@ use Vvoleman\Vouchers\Infrastructure\WordPress\HookDispatcher;
 use Vvoleman\Vouchers\Infrastructure\WordPress\Installer;
 use Vvoleman\Vouchers\Infrastructure\WordPress\WordPressClock;
 use Vvoleman\Vouchers\Admin\TemplatesPage;
+use Vvoleman\Vouchers\Admin\VouchersPage;
+use Vvoleman\Vouchers\Infrastructure\Persistence\DbVoucherSearch;
 use Vvoleman\Vouchers\Admin\TemplatesRest;
 use Vvoleman\Vouchers\Application\Document\BuiltInTemplate;
 use Vvoleman\Vouchers\Application\Port\FontLibrary;
@@ -91,10 +93,10 @@ final class Plugin {
 			new OrderVouchers( $container->issue, $container->cancel_order, $container->ports->orders, $container->ports->catalog, $options, $container->send ),
 			new Emails( $dir . '/templates/' ),
 			new TemplatesRest( $container, $fonts ),
-			// Administrace a editor šablon přibudou v dalších krocích.
 		);
 
 		if ( is_admin() ) {
+			$services[] = new VouchersPage( $container, new DbVoucherSearch( new WpdbDatabase( self::wpdb() ) ), FILE );
 			$services[] = new TemplatesPage( $container, $fonts, new CustomFonts(), FILE );
 		}
 

@@ -8,6 +8,7 @@ use PHPUnit\Framework\TestCase;
 use Vvoleman\Vouchers\Application\EventType;
 use Vvoleman\Vouchers\Application\OrderLine;
 use Vvoleman\Vouchers\Domain\Channel;
+use Vvoleman\Vouchers\Domain\Exception\VoucherNotFound;
 use Vvoleman\Vouchers\Domain\Money;
 use Vvoleman\Vouchers\Domain\ProductVoucherConfig;
 use Vvoleman\Vouchers\Domain\RedemptionContext;
@@ -65,5 +66,32 @@ final class SendOrderVouchersTest extends TestCase {
 	public function test_order_without_vouchers(): void {
 		self::assertSame( 0, $this->f->container->send->handle( 99 ) );
 		self::assertSame( array(), $this->f->mailer->sent );
+	}
+
+	public function test_resend_one_voucher(): void {
+		self::assertSame( 1, $this->f->container->send->resend( 2, 5 ) );
+		self::assertCount( 1, $this->f->mailer->sent[0]['codes'] );
+		self::assertSame( 5, $this->f->log->entries[ count( $this->f->log->entries ) - 1 ]->user_id );
+
+		$this->f->manage->cancel( 2, new RedemptionContext( Channel::reception(), user_id: 1, note: 'Refund' ) );
+		self::assertSame( 0, $this->f->container->send->resend( 2, 5 ) );
+	}
+
+	public function test_resend_voucher_without_order_does_nothing(): void {
+		$voucher = $this->f->add_voucher( 'NO-ORDE-R123' );
+		self::assertSame( 0, $this->f->container->send->resend( (int) $voucher->id, 5 ) );
+		self::assertSame( array(), $this->f->mailer->sent );
+	}
+
+	public function test_download_logs_each_file(): void {
+		$files = $this->f->container->download->handle( array( 1, 2 ), new RedemptionContext( Channel::reception(), user_id: 3 ) );
+
+		self::assertCount( 2, $files );
+		self::assertSame( array( 'pdf_downloaded', 'pdf_downloaded' ), $this->f->dispatcher->types() );
+	}
+
+	public function test_download_unknown_voucher(): void {
+		$this->expectException( VoucherNotFound::class );
+		$this->f->container->download->handle( array( 99 ), new RedemptionContext( Channel::reception() ) );
 	}
 }

@@ -21,6 +21,8 @@ use Vvoleman\Vouchers\Application\UseCase\ManageTemplates;
 use Vvoleman\Vouchers\Application\UseCase\ManageVoucher;
 use Vvoleman\Vouchers\Application\UseCase\ReleaseExpiredHolds;
 use Vvoleman\Vouchers\Application\UseCase\SendOrderVouchers;
+use Vvoleman\Vouchers\Application\UseCase\ShowVoucher;
+use Vvoleman\Vouchers\Application\UseCase\DownloadVoucher;
 use Vvoleman\Vouchers\Application\UseCase\TakeEntries;
 use Vvoleman\Vouchers\Application\UseCase\VoucherLocator;
 use Closure;
@@ -41,6 +43,8 @@ final class Container {
 	public readonly IssueVouchersForOrder $issue;
 	public readonly CancelOrderVouchers $cancel_order;
 	public readonly SendOrderVouchers $send;
+	public readonly ShowVoucher $show;
+	public readonly DownloadVoucher $download;
 	public readonly VoucherApi $api;
 
 	/**
@@ -64,6 +68,8 @@ final class Container {
 		$this->issue             = new IssueVouchersForOrder( $this->work, $p->vouchers, $p->redemptions, $p->orders, $p->catalog, $p->issuance, $this->template_resolver, $p->clock );
 		$this->cancel_order      = new CancelOrderVouchers( $this->work, $this->locator, $p->vouchers, $p->redemptions, $p->clock );
 		$this->send              = new SendOrderVouchers( $this->work, $p->vouchers, $this->documents, $p->mailer );
+		$this->show              = new ShowVoucher( $p->vouchers, $p->redemptions, $p->log, $p->clock );
+		$this->download          = new DownloadVoucher( $this->work, $p->vouchers, $this->documents );
 		$this->api               = new VoucherApi( $this->lookup, $this->take, $this->change );
 	}
 }

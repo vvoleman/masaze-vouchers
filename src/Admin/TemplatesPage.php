@@ -46,9 +46,9 @@ final readonly class TemplatesPage implements Hookable {
 
 	private function menu(): void {
 		$hook = add_submenu_page(
-			'woocommerce',
+			VouchersPage::SLUG,
 			__( 'Voucher templates', 'vvoleman-vouchers' ),
-			__( 'Voucher templates', 'vvoleman-vouchers' ),
+			__( 'Templates', 'vvoleman-vouchers' ),
 			Capabilities::TEMPLATES,
 			self::SLUG,
 			$this->render( ... )

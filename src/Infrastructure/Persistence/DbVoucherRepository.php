@@ -45,7 +45,7 @@ final readonly class DbVoucherRepository implements VoucherRepository {
 
 	public function for_order( int $order_id ): array {
 		$rows = $this->db->rows( 'SELECT * FROM %i WHERE order_id = %d ORDER BY id', array( $this->table, $order_id ) );
-		return array_map( self::from_row( ... ), $rows );
+		return array_map( self::hydrate( ... ), $rows );
 	}
 
 	public function find_by_order_item( int $order_item_id, int $item_index ): ?Voucher {
@@ -73,7 +73,7 @@ final readonly class DbVoucherRepository implements VoucherRepository {
 	 */
 	private function one( string $sql, array $params ): ?Voucher {
 		$row = $this->db->row( $sql, $params );
-		return null === $row ? null : self::from_row( $row );
+		return null === $row ? null : self::hydrate( $row );
 	}
 
 	/**
@@ -107,7 +107,7 @@ final readonly class DbVoucherRepository implements VoucherRepository {
 	/**
 	 * @param array<string, mixed> $row Řádek z databáze.
 	 */
-	private static function from_row( array $row ): Voucher {
+	public static function hydrate( array $row ): Voucher {
 		$order = null;
 		if ( null !== $row['order_item_id'] && (int) $row['order_item_id'] > 0 ) {
 			$order = new OrderLink( (int) $row['order_id'], (int) $row['order_item_id'], (int) $row['item_index'] );

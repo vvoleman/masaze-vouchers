@@ -17,6 +17,7 @@ use Vvoleman\Vouchers\Application\Port\VoucherRepository;
 use Vvoleman\Vouchers\Application\UnitOfWork;
 use Vvoleman\Vouchers\Domain\Channel;
 use Vvoleman\Vouchers\Domain\RedemptionContext;
+use Vvoleman\Vouchers\Domain\Exception\VoucherNotFound;
 use Vvoleman\Vouchers\Domain\Voucher;
 use Vvoleman\Vouchers\Domain\VoucherStatus;
 
@@ -37,6 +38,32 @@ final readonly class SendOrderVouchers {
 	 */
 	public function handle( int $order_id, bool $to_shop = false, ?int $user_id = null ): ?int {
 		$vouchers = array_values( array_filter( $this->vouchers->for_order( $order_id ), static fn( Voucher $v ): bool => VoucherStatus::Active === $v->status ) );
+		return $this->deliver( $order_id, $vouchers, $to_shop, $user_id );
+	}
+
+	/**
+	 * Pošle znovu jeden poukaz zákazníkovi jeho objednávky.
+	 *
+	 * @param int      $voucher_id Poukaz.
+	 * @param int|null $user_id    Kdo odeslání spustil.
+	 * @return int|null 1 = odesláno; 0 = poukaz je zrušený nebo nemá objednávku; null = odeslání selhalo.
+	 * @throws VoucherNotFound Když poukaz neexistuje.
+	 */
+	public function resend( int $voucher_id, ?int $user_id ): ?int {
+		$voucher = $this->vouchers->find( $voucher_id ) ?? throw VoucherNotFound::create();
+		if ( null === $voucher->order || VoucherStatus::Active !== $voucher->status ) {
+			return 0;
+		}
+		return $this->deliver( $voucher->order->order_id, array( $voucher ), false, $user_id );
+	}
+
+	/**
+	 * @param int           $order_id Objednávka.
+	 * @param list<Voucher> $vouchers Poukazy k odeslání.
+	 * @param bool          $to_shop  Poslat obchodu k tisku.
+	 * @param int|null      $user_id  Kdo odeslání spustil.
+	 */
+	private function deliver( int $order_id, array $vouchers, bool $to_shop, ?int $user_id ): ?int {
 		if ( array() === $vouchers ) {
 			return 0;
 		}
