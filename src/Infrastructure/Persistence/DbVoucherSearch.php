@@ -10,7 +10,10 @@ declare(strict_types=1);
 
 namespace Vvoleman\Vouchers\Infrastructure\Persistence;
 
+use DateTimeImmutable;
 use Vvoleman\Vouchers\Application\Port\VoucherSearch;
+use Vvoleman\Vouchers\Application\Query\RedemptionRow;
+use Vvoleman\Vouchers\Application\RedemptionView;
 use Vvoleman\Vouchers\Application\Query\VoucherFilter;
 use Vvoleman\Vouchers\Application\Query\VoucherPage;
 use Vvoleman\Vouchers\Application\Query\VoucherSort;
@@ -56,6 +59,32 @@ final readonly class DbVoucherSearch implements VoucherSearch {
 			$items[] = VoucherView::of( $voucher, new EntryBalance( $voucher->entries_total, (int) $row['consumed'], (int) $row['held'] ), $today );
 		}
 		return new VoucherPage( $items, (int) ( $count['total'] ?? 0 ) );
+	}
+
+	public function consumed_between( DateTimeImmutable $from, DateTimeImmutable $before, int $limit ): array {
+		$rows = $this->db->rows(
+			'SELECT r.*, v.code AS voucher_code, v.type AS voucher_type, v.service_name, v.service_variant, v.recipient FROM %i r JOIN %i v ON v.id = r.voucher_id'
+			. ' WHERE r.state = %s AND r.updated_at >= %s AND r.updated_at < %s ORDER BY r.updated_at, r.id LIMIT %d',
+			array(
+				$this->db->table( Tables::REDEMPTIONS ),
+				$this->db->table( Tables::VOUCHERS ),
+				RedemptionState::Consumed->value,
+				(string) DateFormat::to_sql( $from ),
+				(string) DateFormat::to_sql( $before ),
+				$limit,
+			)
+		);
+		return array_map(
+			static fn( array $row ): RedemptionRow => new RedemptionRow(
+				RedemptionView::of( DbRedemptionRepository::hydrate( $row ) ),
+				(string) $row['voucher_code'],
+				(string) $row['voucher_type'],
+				(string) $row['service_name'],
+				(string) $row['service_variant'],
+				(string) $row['recipient'],
+			),
+			$rows
+		);
 	}
 
 	/**

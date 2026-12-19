@@ -127,7 +127,7 @@ final readonly class OrderVouchers implements Hookable {
 	 */
 	private function run_send( int $order_id, int $attempt = 1 ): void {
 		$order = wc_get_order( $order_id );
-		if ( ! $order instanceof WC_Order ) {
+		if ( ! $order instanceof WC_Order || ! ManualSale::sends_email( $order ) ) {
 			return;
 		}
 		$to_shop = in_array( $order->get_payment_method(), $this->options->print_methods(), true );

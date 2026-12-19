@@ -27,6 +27,13 @@ use Vvoleman\Vouchers\Infrastructure\WordPress\Installer;
 use Vvoleman\Vouchers\Infrastructure\WordPress\WordPressClock;
 use Vvoleman\Vouchers\Admin\TemplatesPage;
 use Vvoleman\Vouchers\Admin\VouchersPage;
+use Vvoleman\Vouchers\Admin\IssuePage;
+use Vvoleman\Vouchers\Admin\ExportPage;
+use Vvoleman\Vouchers\Admin\OrderBox;
+use Vvoleman\Vouchers\WooCommerce\ManualSale;
+use Vvoleman\Vouchers\Admin\ReceptionPage;
+use Vvoleman\Vouchers\Application\Throttle;
+use Vvoleman\Vouchers\Infrastructure\WordPress\TransientCounter;
 use Vvoleman\Vouchers\Infrastructure\Persistence\DbVoucherSearch;
 use Vvoleman\Vouchers\Admin\TemplatesRest;
 use Vvoleman\Vouchers\Application\Document\BuiltInTemplate;
@@ -76,7 +83,9 @@ final class Plugin {
 		$container       = self::$container;
 		$templates       = $container->ports->templates;
 
-		$dir = dirname( FILE );
+		$dir            = dirname( FILE );
+		$order_vouchers = new OrderVouchers( $container->issue, $container->cancel_order, $container->ports->orders, $container->ports->catalog, $options, $container->send );
+		$manual_sale    = new ManualSale( $container->ports->catalog, $order_vouchers );
 
 		/** @var list<Hookable> $services */
 		$services = array(
@@ -90,13 +99,19 @@ final class Plugin {
 			new ExpiredHoldsJob( $container->release_expired ),
 			new ProductVoucherFields( $templates ),
 			new CartLimit( $container->ports->catalog, $options ),
-			new OrderVouchers( $container->issue, $container->cancel_order, $container->ports->orders, $container->ports->catalog, $options, $container->send ),
+			$order_vouchers,
+			$manual_sale,
 			new Emails( $dir . '/templates/' ),
 			new TemplatesRest( $container, $fonts ),
 		);
 
 		if ( is_admin() ) {
-			$services[] = new VouchersPage( $container, new DbVoucherSearch( new WpdbDatabase( self::wpdb() ) ), FILE );
+			$services[] = new OrderBox( $container, $order_vouchers );
+			$services[] = new IssuePage( $container, $manual_sale );
+			$services[] = new ReceptionPage( $container, new Throttle( new TransientCounter(), 'lookup', 20, 10 * MINUTE_IN_SECONDS ) );
+			$search     = new DbVoucherSearch( new WpdbDatabase( self::wpdb() ) );
+			$services[] = new VouchersPage( $container, $search, FILE );
+			$services[] = new ExportPage( $search, $container->ports->clock );
 			$services[] = new TemplatesPage( $container, $fonts, new CustomFonts(), FILE );
 		}
 

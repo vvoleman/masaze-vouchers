@@ -13,7 +13,7 @@ namespace Vvoleman\Vouchers\Infrastructure\Persistence;
 
 final class Schema {
 
-	public const VERSION = '2';
+	public const VERSION = '3';
 	public const OPTION  = 'vvoleman_vouchers_db_version';
 
 	/**

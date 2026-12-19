@@ -73,7 +73,9 @@ final readonly class VouchersPage implements Hookable {
 	}
 
 	private function styles( string $hook ): void {
-		if ( ! str_contains( $hook, self::SLUG ) ) {
+		$screen = get_current_screen();
+		$order  = null !== $screen && in_array( $screen->id, array( 'shop_order', 'woocommerce_page_wc-orders' ), true );
+		if ( ! str_contains( $hook, self::SLUG ) && ! $order ) {
 			return;
 		}
 		wp_enqueue_style( 'vvoleman-vouchers-admin', plugins_url( 'assets/admin.css', $this->plugin_file ), array(), (string) filemtime( dirname( $this->plugin_file ) . '/assets/admin.css' ) );

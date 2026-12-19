@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-19T22:28:50+00:00\n"
+"POT-Creation-Date: 2026-12-19T22:47:22+00:00\n"
 "Project-Id-Version: Vvoleman Vouchers 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/vvoleman-vouchers\n"
 "X-Domain: vvoleman-vouchers\n"
@@ -34,6 +34,500 @@ msgstr ""
 msgid "Vojtěch Voleman"
 msgstr ""
 
+#: src/Admin/ExportPage.php:35
+#: src/Admin/ExportPage.php:44
+#: src/Admin/TemplatesPage.php:154
+msgid "Export"
+msgstr ""
+
+#: src/Admin/ExportPage.php:40
+#: src/Admin/ExportPage.php:69
+msgid "You are not allowed to export vouchers."
+msgstr ""
+
+#: src/Admin/ExportPage.php:51
+msgid "What"
+msgstr ""
+
+#: src/Admin/ExportPage.php:52
+msgid "Vouchers issued in the period"
+msgstr ""
+
+#: src/Admin/ExportPage.php:53
+msgid "Entries redeemed in the period"
+msgstr ""
+
+#: src/Admin/ExportPage.php:57
+msgid "From"
+msgstr ""
+
+#: src/Admin/ExportPage.php:59
+#: src/Admin/VoucherTable.php:158
+msgid "to"
+msgstr ""
+
+#: src/Admin/ExportPage.php:62
+msgid "CSV for Excel (semicolon separated, UTF-8). Both days are included."
+msgstr ""
+
+#: src/Admin/ExportPage.php:63
+msgid "Download CSV"
+msgstr ""
+
+#: src/Admin/ExportPage.php:76
+msgid "Choose a valid period."
+msgstr ""
+
+#: src/Admin/ExportPage.php:97
+#: src/Admin/ExportPage.php:112
+#: src/Admin/VoucherTable.php:82
+#: templates/emails/vvoleman-vouchers.php:38
+#: build/template-editor/index.js:1
+msgid "Code"
+msgstr ""
+
+#: src/Admin/ExportPage.php:97
+#: src/Admin/ExportPage.php:112
+#: src/Admin/VouchersPage.php:167
+#: src/Admin/VoucherTable.php:83
+msgid "Type"
+msgstr ""
+
+#: src/Admin/ExportPage.php:97
+#: src/Admin/ExportPage.php:112
+#: src/Admin/Labels.php:90
+#: src/Admin/ReceptionPage.php:137
+#: src/Admin/VouchersPage.php:168
+#: src/Admin/VouchersPage.php:203
+#: src/Admin/VoucherTable.php:84
+#: build/template-editor/index.js:1
+msgid "Service"
+msgstr ""
+
+#: src/Admin/ExportPage.php:97
+#: src/Admin/ExportPage.php:112
+#: src/Admin/Labels.php:91
+#: src/Admin/VouchersPage.php:169
+#: src/Admin/VouchersPage.php:204
+#: build/template-editor/index.js:1
+msgid "Variant"
+msgstr ""
+
+#: src/Admin/ExportPage.php:97
+#: src/Admin/ExportPage.php:112
+#: src/Admin/IssuePage.php:66
+#: src/Admin/Labels.php:88
+#: src/Admin/ReceptionPage.php:138
+#: src/Admin/VouchersPage.php:170
+#: src/Admin/VouchersPage.php:201
+#: src/Admin/VoucherTable.php:85
+msgid "For"
+msgstr ""
+
+#: src/Admin/ExportPage.php:97
+#: src/Admin/ExportPage.php:112
+#: src/Admin/VouchersPage.php:171
+#: src/Admin/VouchersPage.php:233
+#: src/Admin/VouchersPage.php:281
+#: build/template-editor/index.js:1
+msgid "Entries"
+msgstr ""
+
+#: src/Admin/ExportPage.php:97
+msgid "Used"
+msgstr ""
+
+#: src/Admin/ExportPage.php:97
+#: src/Admin/Labels.php:52
+#: src/Admin/Labels.php:76
+msgid "Reserved"
+msgstr ""
+
+#: src/Admin/ExportPage.php:97
+#: build/template-editor/index.js:1
+msgid "Left"
+msgstr ""
+
+#: src/Admin/ExportPage.php:97
+#: src/Admin/TemplatesPage.php:110
+#: src/Admin/VouchersPage.php:281
+#: src/Admin/VoucherTable.php:87
+msgid "Status"
+msgstr ""
+
+#: src/Admin/ExportPage.php:97
+#: src/Admin/Labels.php:72
+#: src/Admin/VouchersPage.php:181
+#: src/Admin/VoucherTable.php:88
+msgid "Issued"
+msgstr ""
+
+#: src/Admin/ExportPage.php:97
+#: src/Admin/Labels.php:89
+#: src/Admin/ReceptionPage.php:140
+#: src/Admin/VouchersPage.php:182
+#: src/Admin/VouchersPage.php:202
+#: src/Admin/VoucherTable.php:89
+#: templates/emails/vvoleman-vouchers.php:39
+#: build/template-editor/index.js:1
+msgid "Valid until"
+msgstr ""
+
+#: src/Admin/ExportPage.php:97
+#: src/Admin/VouchersPage.php:184
+#: src/Admin/VoucherTable.php:90
+msgid "Order"
+msgstr ""
+
+#: src/Admin/ExportPage.php:112
+#: src/Admin/VouchersPage.php:281
+#: src/Admin/VouchersPage.php:309
+msgid "Date"
+msgstr ""
+
+#: src/Admin/ExportPage.php:112
+#: src/Admin/VouchersPage.php:281
+msgid "Source"
+msgstr ""
+
+#: src/Admin/ExportPage.php:112
+msgid "Reference"
+msgstr ""
+
+#: src/Admin/ExportPage.php:112
+#: src/Admin/VouchersPage.php:281
+#: src/Admin/VouchersPage.php:309
+msgid "By"
+msgstr ""
+
+#: src/Admin/ExportPage.php:112
+#: src/Admin/IssuePage.php:73
+#: src/Admin/VouchersPage.php:281
+msgid "Note"
+msgstr ""
+
+#: src/Admin/IssuePage.php:31
+#: src/Admin/IssuePage.php:40
+#: src/Admin/IssuePage.php:49
+#: src/Admin/IssuePage.php:76
+msgid "Issue voucher"
+msgstr ""
+
+#: src/Admin/IssuePage.php:47
+#: src/Admin/IssuePage.php:107
+msgid "You are not allowed to issue vouchers."
+msgstr ""
+
+#: src/Admin/IssuePage.php:51
+msgid "For sales at the counter, gifts and complaints. Creates a completed order with the voucher, so it shows up in the shop reports."
+msgstr ""
+
+#: src/Admin/IssuePage.php:55
+msgid "No product is set up as a voucher yet. Choose the voucher type in the product's Voucher tab."
+msgstr ""
+
+#: src/Admin/IssuePage.php:63
+msgid "Product"
+msgstr ""
+
+#: src/Admin/IssuePage.php:64
+msgid "Quantity"
+msgstr ""
+
+#: src/Admin/IssuePage.php:65
+msgid "Price per piece"
+msgstr ""
+
+#: src/Admin/IssuePage.php:65
+msgid "Empty = product price. Enter 0 for a gift or a complaint."
+msgstr ""
+
+#: src/Admin/IssuePage.php:67
+msgid "Customer first name"
+msgstr ""
+
+#: src/Admin/IssuePage.php:68
+msgid "Customer last name"
+msgstr ""
+
+#: src/Admin/IssuePage.php:69
+msgid "Customer email"
+msgstr ""
+
+#: src/Admin/IssuePage.php:70
+msgid "Customer phone"
+msgstr ""
+
+#: src/Admin/IssuePage.php:71
+msgid "Payment"
+msgstr ""
+
+#: src/Admin/IssuePage.php:71
+msgid "Not paid (gift, complaint)"
+msgstr ""
+
+#: src/Admin/IssuePage.php:72
+msgid "Email"
+msgstr ""
+
+#: src/Admin/IssuePage.php:72
+msgid "Send the PDF to the customer"
+msgstr ""
+
+#: src/Admin/IssuePage.php:97
+msgid "Choose…"
+msgstr ""
+
+#: src/Admin/IssuePage.php:114
+msgid "Voucher issued."
+msgid_plural "Vouchers issued."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/Labels.php:33
+msgid "Pass"
+msgstr ""
+
+#: src/Admin/Labels.php:34
+#: src/Plugin.php:168
+#: views/voucher-preview.php:21
+msgid "Gift voucher"
+msgstr ""
+
+#: src/Admin/Labels.php:41
+msgid "Valid"
+msgstr ""
+
+#: src/Admin/Labels.php:42
+msgid "Used up"
+msgstr ""
+
+#: src/Admin/Labels.php:43
+msgid "Expired"
+msgstr ""
+
+#: src/Admin/Labels.php:44
+#: src/Admin/Labels.php:79
+#: src/Admin/VouchersPage.php:187
+msgid "Cancelled"
+msgstr ""
+
+#: src/Admin/Labels.php:51
+#: src/Admin/Labels.php:74
+msgid "Redeemed"
+msgstr ""
+
+#: src/Admin/Labels.php:53
+msgid "Released"
+msgstr ""
+
+#: src/Admin/Labels.php:54
+msgid "Reverted"
+msgstr ""
+
+#: src/Admin/Labels.php:61
+#: src/Admin/ReceptionPage.php:61
+#: src/Admin/ReceptionPage.php:78
+#: src/Admin/ReceptionPage.php:85
+msgid "Reception"
+msgstr ""
+
+#: src/Admin/Labels.php:62
+msgid "Booking"
+msgstr ""
+
+#: src/Admin/Labels.php:63
+#: src/Admin/TemplatesPage.php:125
+msgid "Import"
+msgstr ""
+
+#: src/Admin/Labels.php:64
+msgid "System"
+msgstr ""
+
+#: src/Admin/Labels.php:65
+msgid "Administration"
+msgstr ""
+
+#: src/Admin/Labels.php:73
+msgid "Emailed"
+msgstr ""
+
+#: src/Admin/Labels.php:75
+msgid "Redemption reverted"
+msgstr ""
+
+#: src/Admin/Labels.php:77
+msgid "Reservation moved"
+msgstr ""
+
+#: src/Admin/Labels.php:78
+msgid "Reservation released"
+msgstr ""
+
+#: src/Admin/Labels.php:80
+msgid "Edited"
+msgstr ""
+
+#: src/Admin/Labels.php:81
+msgid "PDF downloaded"
+msgstr ""
+
+#: src/Admin/Labels.php:82
+msgid "Imported"
+msgstr ""
+
+#: src/Admin/Labels.php:103
+msgid "No voucher with this code exists."
+msgstr ""
+
+#: src/Admin/Labels.php:104
+msgid "This is not a valid voucher code."
+msgstr ""
+
+#: src/Admin/Labels.php:105
+msgid "The voucher has expired."
+msgstr ""
+
+#: src/Admin/Labels.php:106
+msgid "The voucher is cancelled."
+msgstr ""
+
+#. translators: %d: number of remaining entries.
+#: src/Admin/Labels.php:108
+#, php-format
+msgid "Only %d entry remains."
+msgid_plural "Only %d entries remain."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/Labels.php:109
+msgid "This form was already submitted with different values. Reload the page and try again."
+msgstr ""
+
+#: src/Admin/Labels.php:110
+msgid "The redemption does not exist."
+msgstr ""
+
+#: src/Admin/Labels.php:111
+msgid "This change is not possible in the current state."
+msgstr ""
+
+#: src/Admin/Labels.php:113
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: src/Admin/OrderBox.php:50
+#: src/Admin/VouchersPage.php:64
+#: src/Admin/VouchersPage.php:65
+#: src/Admin/VouchersPage.php:72
+#: src/Admin/VouchersPage.php:100
+msgid "Vouchers"
+msgstr ""
+
+#: src/Admin/OrderBox.php:62
+msgid "No vouchers issued yet. They are issued automatically once the order is paid."
+msgstr ""
+
+#: src/Admin/OrderBox.php:80
+msgid "Issue vouchers"
+msgstr ""
+
+#: src/Admin/OrderBox.php:80
+msgid "Issue missing vouchers"
+msgstr ""
+
+#: src/Admin/OrderBox.php:82
+msgid "Send again"
+msgstr ""
+
+#: src/Admin/OrderBox.php:86
+#: src/Admin/VouchersPage.php:244
+msgid "Download PDF"
+msgstr ""
+
+#: src/Admin/OrderBox.php:140
+#: src/Admin/ReceptionPage.php:175
+#: src/Admin/VouchersPage.php:372
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: src/Admin/OrderBox.php:145
+msgid "The order does not exist."
+msgstr ""
+
+#: src/Admin/OrderBox.php:165
+msgid "No vouchers were missing."
+msgstr ""
+
+#: src/Admin/OrderBox.php:167
+#, php-format
+msgid "%d voucher issued. It will be emailed shortly."
+msgid_plural "%d vouchers issued. They will be emailed shortly."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/OrderBox.php:174
+#: src/Admin/VouchersPage.php:445
+msgid "The email could not be sent. Check the email settings."
+msgstr ""
+
+#: src/Admin/OrderBox.php:175
+msgid "The order has no valid vouchers to send."
+msgstr ""
+
+#: src/Admin/OrderBox.php:176
+msgid "Vouchers sent to the customer."
+msgstr ""
+
+#: src/Admin/ReceptionPage.php:66
+msgid "Check a voucher"
+msgstr ""
+
+#: src/Admin/ReceptionPage.php:83
+#: src/Admin/VouchersPage.php:86
+msgid "You are not allowed to view vouchers."
+msgstr ""
+
+#: src/Admin/ReceptionPage.php:94
+msgid "Too many checks in a short time. Wait a few minutes and try again."
+msgstr ""
+
+#: src/Admin/ReceptionPage.php:125
+#: src/Plugin.php:173
+#: views/voucher-preview.php:39
+msgid "Voucher code"
+msgstr ""
+
+#: src/Admin/ReceptionPage.php:127
+msgid "Check"
+msgstr ""
+
+#: src/Admin/ReceptionPage.php:139
+#: src/Admin/VoucherTable.php:86
+msgid "Entries left"
+msgstr ""
+
+#. translators: 1: number of entries, 2: reference such as a booking ID.
+#: src/Admin/ReceptionPage.php:150
+#, php-format
+msgid "%1$d entry reserved (%2$s)"
+msgid_plural "%1$d entries reserved (%2$s)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/ReceptionPage.php:158
+msgid "Redeem 1 entry"
+msgstr ""
+
+#: src/Admin/ReceptionPage.php:161
+msgid "Voucher detail"
+msgstr ""
+
+#: src/Admin/ReceptionPage.php:181
+msgid "Entry redeemed."
+msgstr ""
+
 #: src/Admin/SampleVoucher.php:39
 #: src/Blocks/VoucherPreview.php:80
 msgid "Thai oil massage"
@@ -50,9 +544,13 @@ msgid "Jane Doe"
 msgstr ""
 
 #: src/Admin/TemplatesPage.php:50
-#: src/Admin/TemplatesPage.php:51
 #: src/Admin/TemplatesPage.php:105
 msgid "Voucher templates"
+msgstr ""
+
+#: src/Admin/TemplatesPage.php:51
+#: build/template-editor/index.js:1
+msgid "Templates"
 msgstr ""
 
 #: src/Admin/TemplatesPage.php:69
@@ -73,14 +571,11 @@ msgid "Name"
 msgstr ""
 
 #: src/Admin/TemplatesPage.php:110
-msgid "Status"
-msgstr ""
-
-#: src/Admin/TemplatesPage.php:110
 msgid "Last change"
 msgstr ""
 
 #: src/Admin/TemplatesPage.php:110
+#: src/Admin/VouchersPage.php:242
 msgid "Actions"
 msgstr ""
 
@@ -90,10 +585,6 @@ msgstr ""
 
 #: src/Admin/TemplatesPage.php:122
 msgid "Import template"
-msgstr ""
-
-#: src/Admin/TemplatesPage.php:125
-msgid "Import"
 msgstr ""
 
 #: src/Admin/TemplatesPage.php:126
@@ -131,10 +622,6 @@ msgstr ""
 
 #: src/Admin/TemplatesPage.php:152
 msgid "Make default"
-msgstr ""
-
-#: src/Admin/TemplatesPage.php:154
-msgid "Export"
 msgstr ""
 
 #: src/Admin/TemplatesPage.php:155
@@ -194,6 +681,7 @@ msgid "Delete this template?"
 msgstr ""
 
 #: src/Admin/TemplatesPage.php:232
+#: src/Admin/VouchersPage.php:369
 msgid "Unknown action."
 msgstr ""
 
@@ -265,6 +753,170 @@ msgstr ""
 msgid "Font not found."
 msgstr ""
 
+#: src/Admin/VouchersPage.php:72
+#: src/Admin/VouchersPage.php:140
+msgid "All vouchers"
+msgstr ""
+
+#: src/Admin/VouchersPage.php:123
+msgid "Search vouchers"
+msgstr ""
+
+#: src/Admin/VouchersPage.php:132
+msgid "Voucher not found"
+msgstr ""
+
+#: src/Admin/VouchersPage.php:132
+msgid "Back to vouchers"
+msgstr ""
+
+#. translators: 1: remaining, 2: total, 3: used, 4: reserved entries.
+#: src/Admin/VouchersPage.php:174
+#, php-format
+msgid "%1$d of %2$d left (%3$d used, %4$d reserved)"
+msgstr ""
+
+#: src/Admin/VouchersPage.php:183
+#: build/template-editor/index.js:1
+msgid "Price"
+msgstr ""
+
+#: src/Admin/VouchersPage.php:198
+msgid "Edit details"
+msgstr ""
+
+#: src/Admin/VouchersPage.php:217
+msgid "Changes are recorded in the history with the old and the new value. A new PDF uses the new values."
+msgstr ""
+
+#: src/Admin/VouchersPage.php:218
+msgid "Save changes"
+msgstr ""
+
+#: src/Admin/VouchersPage.php:227
+msgid "Redeem"
+msgstr ""
+
+#: src/Admin/VouchersPage.php:237
+msgid "Note (optional)"
+msgstr ""
+
+#: src/Admin/VouchersPage.php:238
+msgid "Redeem entries"
+msgstr ""
+
+#: src/Admin/VouchersPage.php:238
+msgid "Redeem voucher"
+msgstr ""
+
+#: src/Admin/VouchersPage.php:248
+msgid "Send to customer again"
+msgstr ""
+
+#: src/Admin/VouchersPage.php:264
+#: src/Admin/VouchersPage.php:268
+msgid "Cancel voucher"
+msgstr ""
+
+#: src/Admin/VouchersPage.php:266
+#: src/Admin/VouchersPage.php:295
+msgid "Reason"
+msgstr ""
+
+#: src/Admin/VouchersPage.php:267
+msgid "A cancelled voucher cannot be redeemed. Reservations are released, past redemptions stay in the history."
+msgstr ""
+
+#: src/Admin/VouchersPage.php:274
+msgid "Redemptions"
+msgstr ""
+
+#: src/Admin/VouchersPage.php:276
+msgid "Not redeemed yet."
+msgstr ""
+
+#. translators: %s: date and time.
+#: src/Admin/VouchersPage.php:289
+#, php-format
+msgid "until %s"
+msgstr ""
+
+#: src/Admin/VouchersPage.php:293
+msgid "Revert"
+msgstr ""
+
+#: src/Admin/VouchersPage.php:296
+msgid "Revert redemption"
+msgstr ""
+
+#: src/Admin/VouchersPage.php:308
+msgid "History"
+msgstr ""
+
+#: src/Admin/VouchersPage.php:309
+msgid "Event"
+msgstr ""
+
+#: src/Admin/VouchersPage.php:309
+msgid "Details"
+msgstr ""
+
+#. translators: %d: number of entries.
+#: src/Admin/VouchersPage.php:320
+#, php-format
+msgid "%d entry"
+msgid_plural "%d entries"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of entries.
+#: src/Admin/VouchersPage.php:404
+#, php-format
+msgid "%d entry redeemed."
+msgid_plural "%d entries redeemed."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/VouchersPage.php:414
+msgid "Voucher saved."
+msgstr ""
+
+#: src/Admin/VouchersPage.php:424
+msgid "Voucher cancelled."
+msgstr ""
+
+#: src/Admin/VouchersPage.php:439
+msgid "Redemption reverted."
+msgstr ""
+
+#: src/Admin/VouchersPage.php:446
+msgid "This voucher cannot be sent."
+msgstr ""
+
+#: src/Admin/VouchersPage.php:447
+msgid "Voucher sent to the customer."
+msgstr ""
+
+#: src/Admin/VoucherTable.php:106
+msgid "No vouchers found."
+msgstr ""
+
+#: src/Admin/VoucherTable.php:138
+msgid "All types"
+msgstr ""
+
+#: src/Admin/VoucherTable.php:149
+msgid "All statuses"
+msgstr ""
+
+#: src/Admin/VoucherTable.php:156
+msgid "Issued from"
+msgstr ""
+
+#: src/Admin/VoucherTable.php:161
+msgid "Filter"
+msgstr ""
+
 #. translators: %s: order number.
 #: src/Blocks/OrderPayment.php:78
 #, php-format
@@ -313,27 +965,17 @@ msgid_plural "%d months"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Plugin.php:151
-#: views/voucher-preview.php:21
-msgid "Gift voucher"
-msgstr ""
-
 #. translators: {recipient} is a placeholder, keep it.
-#: src/Plugin.php:153
+#: src/Plugin.php:170
 msgid "for {recipient}"
 msgstr ""
 
 #. translators: {valid_until} is a placeholder, keep it.
-#: src/Plugin.php:155
+#: src/Plugin.php:172
 msgid "Valid until {valid_until}"
 msgstr ""
 
-#: src/Plugin.php:156
-#: views/voucher-preview.php:39
-msgid "Voucher code"
-msgstr ""
-
-#: src/Plugin.php:158
+#: src/Plugin.php:175
 msgctxt "PDF file name"
 msgid "voucher"
 msgstr ""
@@ -413,6 +1055,12 @@ msgstr ""
 
 #: src/WooCommerce/Email/VoucherEmail.php:101
 msgid "Book your visit in advance and bring the voucher with you, printed or on your phone."
+msgstr ""
+
+#. translators: %s: name of the staff member.
+#: src/WooCommerce/ManualSale.php:132
+#, php-format
+msgid "Created manually in the voucher administration by %s."
 msgstr ""
 
 #. translators: %s: comma-separated voucher codes.
@@ -511,7 +1159,8 @@ msgstr ""
 msgid "From the product"
 msgstr ""
 
-#: src/WooCommerce/ProductVoucherFields.php:207
+#. translators: %s: template name.
+#: src/WooCommerce/ProductVoucherFields.php:205
 #, php-format
 msgid "%s (disabled)"
 msgstr ""
@@ -560,16 +1209,6 @@ msgstr ""
 #: templates/emails/vvoleman-vouchers.php:61
 #, php-format
 msgid "For: %s"
-msgstr ""
-
-#: templates/emails/vvoleman-vouchers.php:38
-#: build/template-editor/index.js:1
-msgid "Code"
-msgstr ""
-
-#: templates/emails/vvoleman-vouchers.php:39
-#: build/template-editor/index.js:1
-msgid "Valid until"
 msgstr ""
 
 #: views/order-payment.php:22
@@ -748,23 +1387,7 @@ msgid "Remove"
 msgstr ""
 
 #: build/template-editor/index.js:1
-msgid "Service"
-msgstr ""
-
-#: build/template-editor/index.js:1
-msgid "Variant"
-msgstr ""
-
-#: build/template-editor/index.js:1
-msgid "Entries"
-msgstr ""
-
-#: build/template-editor/index.js:1
 msgid "Issued on"
-msgstr ""
-
-#: build/template-editor/index.js:1
-msgid "Price"
 msgstr ""
 
 #: build/template-editor/index.js:1
@@ -833,10 +1456,6 @@ msgstr ""
 
 #: build/template-editor/index.js:1
 msgid "Alignment"
-msgstr ""
-
-#: build/template-editor/index.js:1
-msgid "Left"
 msgstr ""
 
 #: build/template-editor/index.js:1
@@ -921,10 +1540,6 @@ msgstr ""
 
 #: build/template-editor/index.js:1
 msgid "Back"
-msgstr ""
-
-#: build/template-editor/index.js:1
-msgid "Templates"
 msgstr ""
 
 #: build/template-editor/index.js:1

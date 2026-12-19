@@ -28,12 +28,12 @@ final readonly class DbRedemptionRepository implements RedemptionRepository {
 
 	public function find( int $id ): ?Redemption {
 		$row = $this->db->row( 'SELECT * FROM %i WHERE id = %d', array( $this->table, $id ) );
-		return null === $row ? null : self::from_row( $row );
+		return null === $row ? null : self::hydrate( $row );
 	}
 
 	public function find_by_key( string $idempotency_key ): ?Redemption {
 		$row = $this->db->row( 'SELECT * FROM %i WHERE idempotency_key = %s', array( $this->table, $idempotency_key ) );
-		return null === $row ? null : self::from_row( $row );
+		return null === $row ? null : self::hydrate( $row );
 	}
 
 	public function balance( Voucher $voucher ): EntryBalance {
@@ -53,7 +53,7 @@ final readonly class DbRedemptionRepository implements RedemptionRepository {
 
 	public function for_voucher( int $voucher_id ): array {
 		$rows = $this->db->rows( 'SELECT * FROM %i WHERE voucher_id = %d ORDER BY id DESC', array( $this->table, $voucher_id ) );
-		return array_map( self::from_row( ... ), $rows );
+		return array_map( self::hydrate( ... ), $rows );
 	}
 
 	public function expired_holds( DateTimeImmutable $now, int $limit ): array {
@@ -61,7 +61,7 @@ final readonly class DbRedemptionRepository implements RedemptionRepository {
 			'SELECT * FROM %i WHERE state = %s AND held_until <= %s ORDER BY held_until LIMIT %d',
 			array( $this->table, RedemptionState::Held->value, (string) DateFormat::to_sql( $now ), max( 1, $limit ) )
 		);
-		return array_map( self::from_row( ... ), $rows );
+		return array_map( self::hydrate( ... ), $rows );
 	}
 
 	public function add( Redemption $redemption ): Redemption {
@@ -107,7 +107,7 @@ final readonly class DbRedemptionRepository implements RedemptionRepository {
 	/**
 	 * @param array<string, mixed> $row Řádek z databáze.
 	 */
-	private static function from_row( array $row ): Redemption {
+	public static function hydrate( array $row ): Redemption {
 		return new Redemption(
 			(int) $row['id'],
 			(int) $row['voucher_id'],

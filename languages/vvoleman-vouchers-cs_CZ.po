@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: Vvoleman Vouchers 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/vvoleman/masaze-vouchers/issues\n"
 "POT-Creation-Date: 2026-12-19T18:52:03+00:00\n"
-"PO-Revision-Date: 2026-12-19T22:28:54+00:00\n"
+"PO-Revision-Date: 2026-12-19T22:47:26+00:00\n"
 "Last-Translator: Vojtěch Voleman\n"
 "Language-Team: Czech\n"
 "Language: cs_CZ\n"
@@ -39,6 +39,466 @@ msgstr ""
 msgid "Vojtěch Voleman"
 msgstr "Vojtěch Voleman"
 
+#: src/Admin/ExportPage.php:35 src/Admin/ExportPage.php:44
+#: src/Admin/TemplatesPage.php:154
+msgid "Export"
+msgstr "Exportovat"
+
+#: src/Admin/ExportPage.php:40 src/Admin/ExportPage.php:69
+msgid "You are not allowed to export vouchers."
+msgstr "Nemáte oprávnění exportovat poukazy."
+
+#: src/Admin/ExportPage.php:51
+msgid "What"
+msgstr "Co"
+
+#: src/Admin/ExportPage.php:52
+msgid "Vouchers issued in the period"
+msgstr "Poukazy vystavené v období"
+
+#: src/Admin/ExportPage.php:53
+msgid "Entries redeemed in the period"
+msgstr "Vstupy načerpané v období"
+
+#: src/Admin/ExportPage.php:57
+msgid "From"
+msgstr "Od"
+
+#: src/Admin/ExportPage.php:59 src/Admin/VoucherTable.php:158
+msgid "to"
+msgstr "do"
+
+#: src/Admin/ExportPage.php:62
+msgid "CSV for Excel (semicolon separated, UTF-8). Both days are included."
+msgstr "CSV pro Excel (oddělené středníkem, UTF-8). Oba dny se počítají."
+
+#: src/Admin/ExportPage.php:63
+msgid "Download CSV"
+msgstr "Stáhnout CSV"
+
+#: src/Admin/ExportPage.php:76
+msgid "Choose a valid period."
+msgstr "Zvolte platné období."
+
+#: src/Admin/ExportPage.php:97 src/Admin/ExportPage.php:112
+#: src/Admin/VoucherTable.php:82 templates/emails/vvoleman-vouchers.php:38
+#: build/template-editor/index.js:1
+msgid "Code"
+msgstr "Kód"
+
+#: src/Admin/ExportPage.php:97 src/Admin/ExportPage.php:112
+#: src/Admin/VouchersPage.php:167 src/Admin/VoucherTable.php:83
+msgid "Type"
+msgstr "Typ"
+
+#: src/Admin/ExportPage.php:97 src/Admin/ExportPage.php:112
+#: src/Admin/Labels.php:90 src/Admin/ReceptionPage.php:137
+#: src/Admin/VouchersPage.php:168 src/Admin/VouchersPage.php:203
+#: src/Admin/VoucherTable.php:84 build/template-editor/index.js:1
+msgid "Service"
+msgstr "Služba"
+
+#: src/Admin/ExportPage.php:97 src/Admin/ExportPage.php:112
+#: src/Admin/Labels.php:91 src/Admin/VouchersPage.php:169
+#: src/Admin/VouchersPage.php:204 build/template-editor/index.js:1
+msgid "Variant"
+msgstr "Varianta"
+
+#: src/Admin/ExportPage.php:97 src/Admin/ExportPage.php:112
+#: src/Admin/IssuePage.php:66 src/Admin/Labels.php:88
+#: src/Admin/ReceptionPage.php:138 src/Admin/VouchersPage.php:170
+#: src/Admin/VouchersPage.php:201 src/Admin/VoucherTable.php:85
+msgid "For"
+msgstr "Pro koho"
+
+#: src/Admin/ExportPage.php:97 src/Admin/ExportPage.php:112
+#: src/Admin/VouchersPage.php:171 src/Admin/VouchersPage.php:233
+#: src/Admin/VouchersPage.php:281 build/template-editor/index.js:1
+msgid "Entries"
+msgstr "Vstupy"
+
+#: src/Admin/ExportPage.php:97
+msgid "Used"
+msgstr "Načerpáno"
+
+#: src/Admin/ExportPage.php:97 src/Admin/Labels.php:52 src/Admin/Labels.php:76
+msgid "Reserved"
+msgstr "Rezervováno"
+
+#: src/Admin/ExportPage.php:97 build/template-editor/index.js:1
+msgid "Left"
+msgstr "Vlevo"
+
+#: src/Admin/ExportPage.php:97 src/Admin/TemplatesPage.php:110
+#: src/Admin/VouchersPage.php:281 src/Admin/VoucherTable.php:87
+msgid "Status"
+msgstr "Stav"
+
+#: src/Admin/ExportPage.php:97 src/Admin/Labels.php:72
+#: src/Admin/VouchersPage.php:181 src/Admin/VoucherTable.php:88
+msgid "Issued"
+msgstr "Vystaveno"
+
+#: src/Admin/ExportPage.php:97 src/Admin/Labels.php:89
+#: src/Admin/ReceptionPage.php:140 src/Admin/VouchersPage.php:182
+#: src/Admin/VouchersPage.php:202 src/Admin/VoucherTable.php:89
+#: templates/emails/vvoleman-vouchers.php:39 build/template-editor/index.js:1
+msgid "Valid until"
+msgstr "Platí do"
+
+#: src/Admin/ExportPage.php:97 src/Admin/VouchersPage.php:184
+#: src/Admin/VoucherTable.php:90
+msgid "Order"
+msgstr "Objednávka"
+
+#: src/Admin/ExportPage.php:112 src/Admin/VouchersPage.php:281
+#: src/Admin/VouchersPage.php:309
+msgid "Date"
+msgstr "Datum"
+
+#: src/Admin/ExportPage.php:112 src/Admin/VouchersPage.php:281
+msgid "Source"
+msgstr "Zdroj"
+
+#: src/Admin/ExportPage.php:112
+msgid "Reference"
+msgstr "Reference"
+
+#: src/Admin/ExportPage.php:112 src/Admin/VouchersPage.php:281
+#: src/Admin/VouchersPage.php:309
+msgid "By"
+msgstr "Kdo"
+
+#: src/Admin/ExportPage.php:112 src/Admin/IssuePage.php:73
+#: src/Admin/VouchersPage.php:281
+msgid "Note"
+msgstr "Poznámka"
+
+#: src/Admin/IssuePage.php:31 src/Admin/IssuePage.php:40
+#: src/Admin/IssuePage.php:49 src/Admin/IssuePage.php:76
+msgid "Issue voucher"
+msgstr "Vystavit poukaz"
+
+#: src/Admin/IssuePage.php:47 src/Admin/IssuePage.php:107
+msgid "You are not allowed to issue vouchers."
+msgstr "Nemáte oprávnění vystavovat poukazy."
+
+#: src/Admin/IssuePage.php:51
+msgid ""
+"For sales at the counter, gifts and complaints. Creates a completed order "
+"with the voucher, so it shows up in the shop reports."
+msgstr ""
+"Pro prodej na místě, dárky a reklamace. Vytvoří dokončenou objednávku s "
+"poukazem, takže se objeví i v přehledech obchodu."
+
+#: src/Admin/IssuePage.php:55
+msgid ""
+"No product is set up as a voucher yet. Choose the voucher type in the "
+"product's Voucher tab."
+msgstr ""
+"Zatím žádný produkt není nastavený jako poukaz. Typ poukazu zvolte v záložce"
+" Poukaz u produktu."
+
+#: src/Admin/IssuePage.php:63
+msgid "Product"
+msgstr "Produkt"
+
+#: src/Admin/IssuePage.php:64
+msgid "Quantity"
+msgstr "Počet"
+
+#: src/Admin/IssuePage.php:65
+msgid "Price per piece"
+msgstr "Cena za kus"
+
+#: src/Admin/IssuePage.php:65
+msgid "Empty = product price. Enter 0 for a gift or a complaint."
+msgstr "Prázdné = cena produktu. U dárku nebo reklamace zadejte 0."
+
+#: src/Admin/IssuePage.php:67
+msgid "Customer first name"
+msgstr "Jméno zákazníka"
+
+#: src/Admin/IssuePage.php:68
+msgid "Customer last name"
+msgstr "Příjmení zákazníka"
+
+#: src/Admin/IssuePage.php:69
+msgid "Customer email"
+msgstr "E-mail zákazníka"
+
+#: src/Admin/IssuePage.php:70
+msgid "Customer phone"
+msgstr "Telefon zákazníka"
+
+#: src/Admin/IssuePage.php:71
+msgid "Payment"
+msgstr "Platba"
+
+#: src/Admin/IssuePage.php:71
+msgid "Not paid (gift, complaint)"
+msgstr "Neplaceno (dárek, reklamace)"
+
+#: src/Admin/IssuePage.php:72
+msgid "Email"
+msgstr "E-mail"
+
+#: src/Admin/IssuePage.php:72
+msgid "Send the PDF to the customer"
+msgstr "Poslat PDF zákazníkovi"
+
+#: src/Admin/IssuePage.php:97
+msgid "Choose…"
+msgstr "Vyberte…"
+
+#: src/Admin/IssuePage.php:114
+msgid "Voucher issued."
+msgid_plural "Vouchers issued."
+msgstr[0] "Poukaz vystaven."
+msgstr[1] "Poukazy vystaveny."
+msgstr[2] "Poukazy vystaveny."
+
+#: src/Admin/Labels.php:33
+msgid "Pass"
+msgstr "Permanentka"
+
+#: src/Admin/Labels.php:34 src/Plugin.php:168 views/voucher-preview.php:21
+msgid "Gift voucher"
+msgstr "Dárkový poukaz"
+
+#: src/Admin/Labels.php:41
+msgid "Valid"
+msgstr "Platný"
+
+#: src/Admin/Labels.php:42
+msgid "Used up"
+msgstr "Vyčerpaný"
+
+#: src/Admin/Labels.php:43
+msgid "Expired"
+msgstr "Propadlý"
+
+#: src/Admin/Labels.php:44 src/Admin/Labels.php:79
+#: src/Admin/VouchersPage.php:187
+msgid "Cancelled"
+msgstr "Zrušený"
+
+#: src/Admin/Labels.php:51 src/Admin/Labels.php:74
+msgid "Redeemed"
+msgstr "Načerpáno"
+
+#: src/Admin/Labels.php:53
+msgid "Released"
+msgstr "Uvolněno"
+
+#: src/Admin/Labels.php:54
+msgid "Reverted"
+msgstr "Stornováno"
+
+#: src/Admin/Labels.php:61 src/Admin/ReceptionPage.php:61
+#: src/Admin/ReceptionPage.php:78 src/Admin/ReceptionPage.php:85
+msgid "Reception"
+msgstr "Recepce"
+
+#: src/Admin/Labels.php:62
+msgid "Booking"
+msgstr "Rezervace"
+
+#: src/Admin/Labels.php:63 src/Admin/TemplatesPage.php:125
+msgid "Import"
+msgstr "Importovat"
+
+#: src/Admin/Labels.php:64
+msgid "System"
+msgstr "Systém"
+
+#: src/Admin/Labels.php:65
+msgid "Administration"
+msgstr "Administrace"
+
+#: src/Admin/Labels.php:73
+msgid "Emailed"
+msgstr "Odesláno e-mailem"
+
+#: src/Admin/Labels.php:75
+msgid "Redemption reverted"
+msgstr "Čerpání stornováno"
+
+#: src/Admin/Labels.php:77
+msgid "Reservation moved"
+msgstr "Rezervace přesunuta"
+
+#: src/Admin/Labels.php:78
+msgid "Reservation released"
+msgstr "Rezervace uvolněna"
+
+#: src/Admin/Labels.php:80
+msgid "Edited"
+msgstr "Upraveno"
+
+#: src/Admin/Labels.php:81
+msgid "PDF downloaded"
+msgstr "PDF staženo"
+
+#: src/Admin/Labels.php:82
+msgid "Imported"
+msgstr "Importováno"
+
+#: src/Admin/Labels.php:103
+msgid "No voucher with this code exists."
+msgstr "Poukaz s tímto kódem neexistuje."
+
+#: src/Admin/Labels.php:104
+msgid "This is not a valid voucher code."
+msgstr "Toto není platný kód poukazu."
+
+#: src/Admin/Labels.php:105
+msgid "The voucher has expired."
+msgstr "Poukaz propadl."
+
+#: src/Admin/Labels.php:106
+msgid "The voucher is cancelled."
+msgstr "Poukaz je zrušený."
+
+#. translators: %d: number of remaining entries.
+#: src/Admin/Labels.php:108
+#, php-format
+msgid "Only %d entry remains."
+msgid_plural "Only %d entries remain."
+msgstr[0] "Zbývá jen %d vstup."
+msgstr[1] "Zbývají jen %d vstupy."
+msgstr[2] "Zbývá jen %d vstupů."
+
+#: src/Admin/Labels.php:109
+msgid ""
+"This form was already submitted with different values. Reload the page and "
+"try again."
+msgstr ""
+"Tento formulář už byl odeslán s jinými hodnotami. Načtěte stránku znovu a "
+"zkuste to znovu."
+
+#: src/Admin/Labels.php:110
+msgid "The redemption does not exist."
+msgstr "Čerpání neexistuje."
+
+#: src/Admin/Labels.php:111
+msgid "This change is not possible in the current state."
+msgstr "Tuto změnu v aktuálním stavu nejde provést."
+
+#: src/Admin/Labels.php:113
+msgid "Something went wrong. Please try again."
+msgstr "Něco se pokazilo. Zkuste to prosím znovu."
+
+#: src/Admin/OrderBox.php:50 src/Admin/VouchersPage.php:64
+#: src/Admin/VouchersPage.php:65 src/Admin/VouchersPage.php:72
+#: src/Admin/VouchersPage.php:100
+msgid "Vouchers"
+msgstr "Poukazy"
+
+#: src/Admin/OrderBox.php:62
+msgid ""
+"No vouchers issued yet. They are issued automatically once the order is "
+"paid."
+msgstr ""
+"Zatím nejsou vystavené žádné poukazy. Vystaví se automaticky po zaplacení "
+"objednávky."
+
+#: src/Admin/OrderBox.php:80
+msgid "Issue vouchers"
+msgstr "Vystavit poukazy"
+
+#: src/Admin/OrderBox.php:80
+msgid "Issue missing vouchers"
+msgstr "Vystavit chybějící poukazy"
+
+#: src/Admin/OrderBox.php:82
+msgid "Send again"
+msgstr "Odeslat znovu"
+
+#: src/Admin/OrderBox.php:86 src/Admin/VouchersPage.php:244
+msgid "Download PDF"
+msgstr "Stáhnout PDF"
+
+#: src/Admin/OrderBox.php:140 src/Admin/ReceptionPage.php:175
+#: src/Admin/VouchersPage.php:372
+msgid "You are not allowed to do this."
+msgstr "K této akci nemáte oprávnění."
+
+#: src/Admin/OrderBox.php:145
+msgid "The order does not exist."
+msgstr "Objednávka neexistuje."
+
+#: src/Admin/OrderBox.php:165
+msgid "No vouchers were missing."
+msgstr "Žádné poukazy nechyběly."
+
+#: src/Admin/OrderBox.php:167
+#, php-format
+msgid "%d voucher issued. It will be emailed shortly."
+msgid_plural "%d vouchers issued. They will be emailed shortly."
+msgstr[0] "Vystaven %d poukaz. Za chvíli odejde e-mailem."
+msgstr[1] "Vystaveny %d poukazy. Za chvíli odejdou e-mailem."
+msgstr[2] "Vystaveno %d poukazů. Za chvíli odejdou e-mailem."
+
+#: src/Admin/OrderBox.php:174 src/Admin/VouchersPage.php:445
+msgid "The email could not be sent. Check the email settings."
+msgstr "E-mail se nepodařilo odeslat. Zkontrolujte nastavení e-mailů."
+
+#: src/Admin/OrderBox.php:175
+msgid "The order has no valid vouchers to send."
+msgstr "Objednávka nemá žádné platné poukazy k odeslání."
+
+#: src/Admin/OrderBox.php:176
+msgid "Vouchers sent to the customer."
+msgstr "Poukazy odeslány zákazníkovi."
+
+#: src/Admin/ReceptionPage.php:66
+msgid "Check a voucher"
+msgstr "Ověřit poukaz"
+
+#: src/Admin/ReceptionPage.php:83 src/Admin/VouchersPage.php:86
+msgid "You are not allowed to view vouchers."
+msgstr "Nemáte oprávnění zobrazit poukazy."
+
+#: src/Admin/ReceptionPage.php:94
+msgid "Too many checks in a short time. Wait a few minutes and try again."
+msgstr ""
+"Příliš mnoho ověření v krátké době. Počkejte pár minut a zkuste to znovu."
+
+#: src/Admin/ReceptionPage.php:125 src/Plugin.php:173
+#: views/voucher-preview.php:39
+msgid "Voucher code"
+msgstr "Kód poukazu"
+
+#: src/Admin/ReceptionPage.php:127
+msgid "Check"
+msgstr "Ověřit"
+
+#: src/Admin/ReceptionPage.php:139 src/Admin/VoucherTable.php:86
+msgid "Entries left"
+msgstr "Zbývá vstupů"
+
+#. translators: 1: number of entries, 2: reference such as a booking ID.
+#: src/Admin/ReceptionPage.php:150
+#, php-format
+msgid "%1$d entry reserved (%2$s)"
+msgid_plural "%1$d entries reserved (%2$s)"
+msgstr[0] "%1$d vstup rezervován (%2$s)"
+msgstr[1] "%1$d vstupy rezervovány (%2$s)"
+msgstr[2] "%1$d vstupů rezervováno (%2$s)"
+
+#: src/Admin/ReceptionPage.php:158
+msgid "Redeem 1 entry"
+msgstr "Načerpat 1 vstup"
+
+#: src/Admin/ReceptionPage.php:161
+msgid "Voucher detail"
+msgstr "Detail poukazu"
+
+#: src/Admin/ReceptionPage.php:181
+msgid "Entry redeemed."
+msgstr "Vstup načerpán."
+
 #: src/Admin/SampleVoucher.php:39 src/Blocks/VoucherPreview.php:80
 msgid "Thai oil massage"
 msgstr "Thajská olejová masáž"
@@ -51,10 +511,13 @@ msgstr "60 min"
 msgid "Jane Doe"
 msgstr "Jana Nováková"
 
-#: src/Admin/TemplatesPage.php:50 src/Admin/TemplatesPage.php:51
-#: src/Admin/TemplatesPage.php:105
+#: src/Admin/TemplatesPage.php:50 src/Admin/TemplatesPage.php:105
 msgid "Voucher templates"
 msgstr "Šablony poukazů"
+
+#: src/Admin/TemplatesPage.php:51 build/template-editor/index.js:1
+msgid "Templates"
+msgstr "Šablony"
 
 #: src/Admin/TemplatesPage.php:69 src/Admin/TemplatesPage.php:218
 msgid "You are not allowed to manage voucher templates."
@@ -73,14 +536,10 @@ msgid "Name"
 msgstr "Název"
 
 #: src/Admin/TemplatesPage.php:110
-msgid "Status"
-msgstr "Stav"
-
-#: src/Admin/TemplatesPage.php:110
 msgid "Last change"
 msgstr "Poslední změna"
 
-#: src/Admin/TemplatesPage.php:110
+#: src/Admin/TemplatesPage.php:110 src/Admin/VouchersPage.php:242
 msgid "Actions"
 msgstr "Akce"
 
@@ -94,10 +553,6 @@ msgstr ""
 #: src/Admin/TemplatesPage.php:122
 msgid "Import template"
 msgstr "Import šablony"
-
-#: src/Admin/TemplatesPage.php:125
-msgid "Import"
-msgstr "Importovat"
 
 #: src/Admin/TemplatesPage.php:126
 msgid "Images are not part of the export; choose them again after the import."
@@ -134,10 +589,6 @@ msgstr "Zapnout"
 #: src/Admin/TemplatesPage.php:152
 msgid "Make default"
 msgstr "Nastavit jako výchozí"
-
-#: src/Admin/TemplatesPage.php:154
-msgid "Export"
-msgstr "Exportovat"
 
 #: src/Admin/TemplatesPage.php:155 src/Admin/TemplatesPage.php:173
 #: build/template-editor/index.js:1
@@ -193,7 +644,7 @@ msgstr "Kurzíva"
 msgid "Delete this template?"
 msgstr "Smazat tuto šablonu?"
 
-#: src/Admin/TemplatesPage.php:232
+#: src/Admin/TemplatesPage.php:232 src/Admin/VouchersPage.php:369
 msgid "Unknown action."
 msgstr "Neznámá akce."
 
@@ -266,6 +717,176 @@ msgstr "Šablona neexistuje."
 msgid "Font not found."
 msgstr "Font neexistuje."
 
+#: src/Admin/VouchersPage.php:72 src/Admin/VouchersPage.php:140
+msgid "All vouchers"
+msgstr "Všechny poukazy"
+
+#: src/Admin/VouchersPage.php:123
+msgid "Search vouchers"
+msgstr "Hledat poukazy"
+
+#: src/Admin/VouchersPage.php:132
+msgid "Voucher not found"
+msgstr "Poukaz nenalezen"
+
+#: src/Admin/VouchersPage.php:132
+msgid "Back to vouchers"
+msgstr "Zpět na poukazy"
+
+#. translators: 1: remaining, 2: total, 3: used, 4: reserved entries.
+#: src/Admin/VouchersPage.php:174
+#, php-format
+msgid "%1$d of %2$d left (%3$d used, %4$d reserved)"
+msgstr "zbývá %1$d z %2$d (načerpáno %3$d, rezervováno %4$d)"
+
+#: src/Admin/VouchersPage.php:183 build/template-editor/index.js:1
+msgid "Price"
+msgstr "Cena"
+
+#: src/Admin/VouchersPage.php:198
+msgid "Edit details"
+msgstr "Upravit údaje"
+
+#: src/Admin/VouchersPage.php:217
+msgid ""
+"Changes are recorded in the history with the old and the new value. A new "
+"PDF uses the new values."
+msgstr ""
+"Změny se zapíšou do historie se starou a novou hodnotou. Nové PDF použije "
+"nové hodnoty."
+
+#: src/Admin/VouchersPage.php:218
+msgid "Save changes"
+msgstr "Uložit změny"
+
+#: src/Admin/VouchersPage.php:227
+msgid "Redeem"
+msgstr "Načerpat"
+
+#: src/Admin/VouchersPage.php:237
+msgid "Note (optional)"
+msgstr "Poznámka (nepovinná)"
+
+#: src/Admin/VouchersPage.php:238
+msgid "Redeem entries"
+msgstr "Načerpat vstupy"
+
+#: src/Admin/VouchersPage.php:238
+msgid "Redeem voucher"
+msgstr "Uplatnit poukaz"
+
+#: src/Admin/VouchersPage.php:248
+msgid "Send to customer again"
+msgstr "Poslat zákazníkovi znovu"
+
+#: src/Admin/VouchersPage.php:264 src/Admin/VouchersPage.php:268
+msgid "Cancel voucher"
+msgstr "Zrušit poukaz"
+
+#: src/Admin/VouchersPage.php:266 src/Admin/VouchersPage.php:295
+msgid "Reason"
+msgstr "Důvod"
+
+#: src/Admin/VouchersPage.php:267
+msgid ""
+"A cancelled voucher cannot be redeemed. Reservations are released, past "
+"redemptions stay in the history."
+msgstr ""
+"Zrušený poukaz nejde uplatnit. Rezervace se uvolní, dřívější čerpání "
+"zůstanou v historii."
+
+#: src/Admin/VouchersPage.php:274
+msgid "Redemptions"
+msgstr "Čerpání"
+
+#: src/Admin/VouchersPage.php:276
+msgid "Not redeemed yet."
+msgstr "Zatím nečerpáno."
+
+#. translators: %s: date and time.
+#: src/Admin/VouchersPage.php:289
+#, php-format
+msgid "until %s"
+msgstr "do %s"
+
+#: src/Admin/VouchersPage.php:293
+msgid "Revert"
+msgstr "Stornovat"
+
+#: src/Admin/VouchersPage.php:296
+msgid "Revert redemption"
+msgstr "Stornovat čerpání"
+
+#: src/Admin/VouchersPage.php:308
+msgid "History"
+msgstr "Historie"
+
+#: src/Admin/VouchersPage.php:309
+msgid "Event"
+msgstr "Událost"
+
+#: src/Admin/VouchersPage.php:309
+msgid "Details"
+msgstr "Podrobnosti"
+
+#. translators: %d: number of entries.
+#: src/Admin/VouchersPage.php:320
+#, php-format
+msgid "%d entry"
+msgid_plural "%d entries"
+msgstr[0] "%d vstup"
+msgstr[1] "%d vstupy"
+msgstr[2] "%d vstupů"
+
+#. translators: %d: number of entries.
+#: src/Admin/VouchersPage.php:404
+#, php-format
+msgid "%d entry redeemed."
+msgid_plural "%d entries redeemed."
+msgstr[0] "Načerpán %d vstup."
+msgstr[1] "Načerpány %d vstupy."
+msgstr[2] "Načerpáno %d vstupů."
+
+#: src/Admin/VouchersPage.php:414
+msgid "Voucher saved."
+msgstr "Poukaz uložen."
+
+#: src/Admin/VouchersPage.php:424
+msgid "Voucher cancelled."
+msgstr "Poukaz zrušen."
+
+#: src/Admin/VouchersPage.php:439
+msgid "Redemption reverted."
+msgstr "Čerpání stornováno."
+
+#: src/Admin/VouchersPage.php:446
+msgid "This voucher cannot be sent."
+msgstr "Tento poukaz nejde odeslat."
+
+#: src/Admin/VouchersPage.php:447
+msgid "Voucher sent to the customer."
+msgstr "Poukaz odeslán zákazníkovi."
+
+#: src/Admin/VoucherTable.php:106
+msgid "No vouchers found."
+msgstr "Žádné poukazy nenalezeny."
+
+#: src/Admin/VoucherTable.php:138
+msgid "All types"
+msgstr "Všechny typy"
+
+#: src/Admin/VoucherTable.php:149
+msgid "All statuses"
+msgstr "Všechny stavy"
+
+#: src/Admin/VoucherTable.php:156
+msgid "Issued from"
+msgstr "Vystaveno od"
+
+#: src/Admin/VoucherTable.php:161
+msgid "Filter"
+msgstr "Filtrovat"
+
 #. translators: %s: order number.
 #: src/Blocks/OrderPayment.php:78
 #, php-format
@@ -319,25 +940,17 @@ msgstr[0] "%d měsíc"
 msgstr[1] "%d měsíce"
 msgstr[2] "%d měsíců"
 
-#: src/Plugin.php:151 views/voucher-preview.php:21
-msgid "Gift voucher"
-msgstr "Dárkový poukaz"
-
 #. translators: {recipient} is a placeholder, keep it.
-#: src/Plugin.php:153
+#: src/Plugin.php:170
 msgid "for {recipient}"
 msgstr "pro {recipient}"
 
 #. translators: {valid_until} is a placeholder, keep it.
-#: src/Plugin.php:155
+#: src/Plugin.php:172
 msgid "Valid until {valid_until}"
 msgstr "Platí do {valid_until}"
 
-#: src/Plugin.php:156 views/voucher-preview.php:39
-msgid "Voucher code"
-msgstr "Kód poukazu"
-
-#: src/Plugin.php:158
+#: src/Plugin.php:175
 msgctxt "PDF file name"
 msgid "voucher"
 msgstr "poukaz"
@@ -434,6 +1047,12 @@ msgid ""
 msgstr ""
 "Termín si prosím rezervujte předem a poukaz vezměte s sebou, vytištěný nebo "
 "v telefonu."
+
+#. translators: %s: name of the staff member.
+#: src/WooCommerce/ManualSale.php:132
+#, php-format
+msgid "Created manually in the voucher administration by %s."
+msgstr "Vytvořeno ručně v administraci poukazů (%s)."
 
 #. translators: %s: comma-separated voucher codes.
 #: src/WooCommerce/OrderVouchers.php:85
@@ -539,7 +1158,8 @@ msgstr "Prázdné = název produktu."
 msgid "From the product"
 msgstr "Podle produktu"
 
-#: src/WooCommerce/ProductVoucherFields.php:207
+#. translators: %s: template name.
+#: src/WooCommerce/ProductVoucherFields.php:205
 #, php-format
 msgid "%s (disabled)"
 msgstr "%s (vypnutá)"
@@ -594,14 +1214,6 @@ msgstr "Počet vstupů: %s"
 #, php-format
 msgid "For: %s"
 msgstr "Pro: %s"
-
-#: templates/emails/vvoleman-vouchers.php:38 build/template-editor/index.js:1
-msgid "Code"
-msgstr "Kód"
-
-#: templates/emails/vvoleman-vouchers.php:39 build/template-editor/index.js:1
-msgid "Valid until"
-msgstr "Platí do"
 
 #: views/order-payment.php:22
 msgid "Account number"
@@ -794,24 +1406,8 @@ msgid "Remove"
 msgstr "Odebrat"
 
 #: build/template-editor/index.js:1
-msgid "Service"
-msgstr "Služba"
-
-#: build/template-editor/index.js:1
-msgid "Variant"
-msgstr "Varianta"
-
-#: build/template-editor/index.js:1
-msgid "Entries"
-msgstr "Vstupy"
-
-#: build/template-editor/index.js:1
 msgid "Issued on"
 msgstr "Vystaveno"
-
-#: build/template-editor/index.js:1
-msgid "Price"
-msgstr "Cena"
 
 #: build/template-editor/index.js:1
 msgid "Order number"
@@ -880,10 +1476,6 @@ msgstr "Výška řádku"
 #: build/template-editor/index.js:1
 msgid "Alignment"
 msgstr "Zarovnání"
-
-#: build/template-editor/index.js:1
-msgid "Left"
-msgstr "Vlevo"
 
 #: build/template-editor/index.js:1
 msgid "Center"
@@ -970,10 +1562,6 @@ msgstr "Přední"
 #: build/template-editor/index.js:1
 msgid "Back"
 msgstr "Zadní"
-
-#: build/template-editor/index.js:1
-msgid "Templates"
-msgstr "Šablony"
 
 #: build/template-editor/index.js:1
 msgid "Template name"

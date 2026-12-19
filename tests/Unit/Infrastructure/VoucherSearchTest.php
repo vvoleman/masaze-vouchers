@@ -108,4 +108,14 @@ final class VoucherSearchTest extends TestCase {
 		$this->expectException( InvalidValue::class );
 		new VoucherFilter( page: 0 );
 	}
+
+	public function test_consumed_between(): void {
+		$from = new DateTimeImmutable( '2027-01-10 00:00:00', new DateTimeZone( 'UTC' ) );
+		$rows = $this->search->consumed_between( $from, $from->modify( '+1 day' ), 100 );
+
+		self::assertSame( array( 'PS-BBBB-2222', 'AB-CCCC-3333' ), array_map( static fn( $r ): string => $r->code, $rows ) );
+		self::assertSame( 3, $rows[0]->redemption->entries );
+		self::assertSame( 'Thai massage', $rows[1]->service_name );
+		self::assertSame( array(), $this->search->consumed_between( $from->modify( '+1 day' ), $from->modify( '+2 days' ), 100 ) );
+	}
 }
