@@ -2,12 +2,12 @@
 /**
  * Údaje pro platbu převodem a jejich QR kód (formát SPAYD / QR Platba České bankovní asociace).
  *
- * @package AnnaLou\Vouchers
+ * @package Vvoleman\Vouchers
  */
 
 declare(strict_types=1);
 
-namespace AnnaLou\Vouchers\Domain;
+namespace Vvoleman\Vouchers\Domain;
 
 final readonly class PaymentRequest {
 

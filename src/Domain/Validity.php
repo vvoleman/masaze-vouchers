@@ -2,12 +2,12 @@
 /**
  * Platnost poukazu v měsících.
  *
- * @package AnnaLou\Vouchers
+ * @package Vvoleman\Vouchers
  */
 
 declare(strict_types=1);
 
-namespace AnnaLou\Vouchers\Domain;
+namespace Vvoleman\Vouchers\Domain;
 
 use DateTimeImmutable;
 
@@ -33,17 +33,5 @@ final readonly class Validity {
 
 	public function until( DateTimeImmutable $from ): DateTimeImmutable {
 		return $from->modify( sprintf( '+%d months', $this->months ) );
-	}
-
-	/**
-	 * Česky s pádem: 1 měsíc, 3 měsíce, 12 měsíců.
-	 */
-	public function label(): string {
-		$word = match ( true ) {
-			1 === $this->months                          => 'měsíc',
-			$this->months >= 2 && $this->months <= 4     => 'měsíce',
-			default                                      => 'měsíců',
-		};
-		return $this->months . ' ' . $word;
 	}
 }

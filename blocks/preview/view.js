@@ -3,14 +3,14 @@
  */
 ( function ( $ ) {
 	$( function () {
-		const preview = document.querySelector( '.annalou-voucher-preview' );
+		const preview = document.querySelector( '.vvoleman-voucher-preview' );
 		if ( ! preview ) {
 			return;
 		}
 		const recipient = preview.querySelector( '[data-voucher="recipient"]' );
 		const duration = preview.querySelector( '[data-voucher="duration"]' );
 		const example = recipient.textContent;
-		const input = document.getElementById( 'annalou-recipient' );
+		const input = document.getElementById( 'vvoleman-recipient' );
 
 		if ( input ) {
 			input.addEventListener( 'input', () => {

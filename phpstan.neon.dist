@@ -1,7 +1,7 @@
 parameters:
 	level: 8
 	paths:
-		- annalou-vouchers.php
+		- vvoleman-vouchers.php
 		- src
 		- views
 	scanFiles:

@@ -5,16 +5,16 @@
  *
  * Objednávku ukáže jen s platným klíčem v URL (stejně jako WooCommerce na stránce „Děkujeme“).
  *
- * @package AnnaLou\Vouchers
+ * @package Vvoleman\Vouchers
  */
 
 declare(strict_types=1);
 
-namespace AnnaLou\Vouchers\Blocks;
+namespace Vvoleman\Vouchers\Blocks;
 
-use AnnaLou\Vouchers\Contracts\Hookable;
-use AnnaLou\Vouchers\Domain\BankAccount;
-use AnnaLou\Vouchers\Domain\PaymentRequest;
+use Vvoleman\Vouchers\Contracts\Hookable;
+use Vvoleman\Vouchers\Domain\BankAccount;
+use Vvoleman\Vouchers\Domain\PaymentRequest;
 use chillerlan\QRCode\QRCode;
 use WC_Order;
 
@@ -43,8 +43,8 @@ final readonly class OrderPayment implements Hookable {
 			return '';
 		}
 
-		$annalou_vouchers_wrapper = get_block_wrapper_attributes( array( 'class' => 'annalou-order-payment' ) );
-		$annalou_vouchers_view    = $this->data( $order );
+		$vvoleman_vouchers_wrapper = get_block_wrapper_attributes( array( 'class' => 'vvoleman-order-payment' ) );
+		$vvoleman_vouchers_view    = $this->data( $order );
 
 		ob_start();
 		require $this->view;
@@ -74,8 +74,8 @@ final readonly class OrderPayment implements Hookable {
 				(float) $order->get_total(),
 				$order->get_currency(),
 				$order->get_order_number(),
-				/* translators: %s: číslo objednávky. */
-				sprintf( __( 'Poukaz %s', 'annalou-vouchers' ), $order->get_order_number() )
+				/* translators: %s: order number. */
+				sprintf( __( 'Voucher %s', 'vvoleman-vouchers' ), $order->get_order_number() )
 			)
 			: null;
 		$spayd = $payment?->spayd();

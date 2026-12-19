@@ -2,12 +2,12 @@
 /**
  * Jméno obdarovaného, které se vytiskne na poukaz.
  *
- * @package AnnaLou\Vouchers
+ * @package Vvoleman\Vouchers
  */
 
 declare(strict_types=1);
 
-namespace AnnaLou\Vouchers\Domain;
+namespace Vvoleman\Vouchers\Domain;
 
 use Stringable;
 

@@ -5,12 +5,12 @@
  * Kódy jsou kryptograficky náhodné (random_int), bez zaměnitelných znaků (0/O, 1/I/L),
  * ve tvaru AL-XXXX-XXXX (~40 bitů entropie). Starý plugin měl 6místné rand() kódy.
  *
- * @package AnnaLou\Vouchers
+ * @package Vvoleman\Vouchers
  */
 
 declare(strict_types=1);
 
-namespace AnnaLou\Vouchers;
+namespace Vvoleman\Vouchers;
 
 final class CodeGenerator {
 

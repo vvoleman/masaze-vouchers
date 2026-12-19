@@ -2,7 +2,7 @@
 /**
  * Závislosti skriptu na webu (bez buildu). jQuery kvůli událostem formuláře variant WooCommerce.
  *
- * @package AnnaLou\Vouchers
+ * @package Vvoleman\Vouchers
  */
 
 return array(

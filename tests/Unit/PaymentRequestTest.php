@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace AnnaLou\Vouchers\Tests\Unit;
+namespace Vvoleman\Vouchers\Tests\Unit;
 
-use AnnaLou\Vouchers\Domain\BankAccount;
-use AnnaLou\Vouchers\Domain\PaymentRequest;
+use Vvoleman\Vouchers\Domain\BankAccount;
+use Vvoleman\Vouchers\Domain\PaymentRequest;
 use PHPUnit\Framework\TestCase;
 
 final class PaymentRequestTest extends TestCase {

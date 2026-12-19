@@ -2,7 +2,7 @@
 /**
  * Závislosti skriptu editoru (bez buildu).
  *
- * @package AnnaLou\Vouchers
+ * @package Vvoleman\Vouchers
  */
 
 return array(

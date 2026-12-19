@@ -11,10 +11,10 @@
 		}
 		try {
 			await navigator.clipboard.writeText( button.dataset.copy );
-			button.textContent = __( 'Zkopírováno', 'annalou-vouchers' );
+			button.textContent = __( 'Copied', 'vvoleman-vouchers' );
 		} catch {
-			button.textContent = __( 'Nelze kopírovat', 'annalou-vouchers' );
+			button.textContent = __( 'Cannot copy', 'vvoleman-vouchers' );
 		}
-		setTimeout( () => ( button.textContent = __( 'Kopírovat', 'annalou-vouchers' ) ), 2000 );
+		setTimeout( () => ( button.textContent = __( 'Copy', 'vvoleman-vouchers' ) ), 2000 );
 	} );
 } )();

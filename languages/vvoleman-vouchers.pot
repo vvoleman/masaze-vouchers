@@ -1,0 +1,250 @@
+# Copyright (C) 2026 Vojtěch Voleman
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-19T18:53:59+00:00\n"
+"Project-Id-Version: Vvoleman Vouchers 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/vvoleman-vouchers\n"
+"X-Domain: vvoleman-vouchers\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: vvoleman-vouchers.php:3
+msgid "Vvoleman Vouchers"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: vvoleman-vouchers.php:4
+msgid "https://github.com/vvoleman/masaze-vouchers"
+msgstr ""
+
+#. Description of the plugin
+#: vvoleman-vouchers.php:5
+msgid "Gift vouchers and multi-entry passes for WooCommerce: issued after payment, rendered as PDF and sent by e-mail."
+msgstr ""
+
+#. Author of the plugin
+#: vvoleman-vouchers.php:11
+msgid "Vojtěch Voleman"
+msgstr ""
+
+#. translators: %s: order number.
+#: src/Blocks/OrderPayment.php:78
+#, php-format
+msgid "Voucher %s"
+msgstr ""
+
+#: src/Blocks/VoucherPreview.php:71
+#, php-format
+msgid "Booking: %s"
+msgstr ""
+
+#: src/Blocks/VoucherPreview.php:80
+msgid "Thai oil massage"
+msgstr ""
+
+#: src/Blocks/VoucherPreview.php:81
+msgid "60 min"
+msgstr ""
+
+#. translators: %s: expiry date.
+#: src/Blocks/VoucherPreview.php:84
+#, php-format
+msgid "Valid until %s"
+msgstr ""
+
+#: src/Cart/RecipientField.php:30
+msgid "Recipient"
+msgstr ""
+
+#: src/Cart/RecipientField.php:37
+msgid "Who is the voucher for"
+msgstr ""
+
+#: src/Cart/RecipientField.php:38
+msgid "(optional, printed on the voucher)"
+msgstr ""
+
+#: src/Cart/RecipientField.php:40
+msgid "e.g. Jane Doe"
+msgstr ""
+
+#. translators: %s: plugin file of the old voucher plugin.
+#: src/Compatibility/LegacyPlugin.php:52
+#, php-format
+msgid "Vvoleman Vouchers is paused: the old voucher plugin (%s) is active. Both use the same text domain and must not run together. Deactivate the old plugin."
+msgstr ""
+
+#. translators: %d: number of months.
+#: src/functions.php:27
+#, php-format
+msgid "%d month"
+msgid_plural "%d months"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Settings/VoucherSettings.php:37
+#: src/Settings/VoucherSettings.php:54
+msgid "Gift vouchers"
+msgstr ""
+
+#: src/Settings/VoucherSettings.php:59
+msgid "Voucher validity (months)"
+msgstr ""
+
+#: src/Settings/VoucherSettings.php:60
+msgid "Counted from payment. Shown in the voucher preview and in the FAQ on the product page."
+msgstr ""
+
+#: views/order-payment.php:22
+msgid "Account number"
+msgstr ""
+
+#: views/order-payment.php:23
+msgid "IBAN"
+msgstr ""
+
+#: views/order-payment.php:24
+msgid "Amount"
+msgstr ""
+
+#: views/order-payment.php:25
+msgid "Variable symbol"
+msgstr ""
+
+#: views/order-payment.php:26
+msgid "Message for recipient"
+msgstr ""
+
+#: views/order-payment.php:31
+msgid "Order received"
+msgstr ""
+
+#: views/order-payment.php:31
+msgid "Just now."
+msgstr ""
+
+#: views/order-payment.php:32
+msgid "Pay by bank transfer"
+msgstr ""
+
+#: views/order-payment.php:32
+msgid "Use the details above or the QR code. We match the payment by the variable symbol."
+msgstr ""
+
+#: views/order-payment.php:33
+msgid "Receive the PDF voucher"
+msgstr ""
+
+#: views/order-payment.php:33
+msgid "By e-mail, usually within 1 business day after the payment arrives."
+msgstr ""
+
+#. translators: %s: order number.
+#: views/order-payment.php:40
+#, php-format
+msgid "Order no. %s has been received"
+msgstr ""
+
+#: views/order-payment.php:46
+msgid "Thank you! Now just <strong>pay</strong>"
+msgstr ""
+
+#: views/order-payment.php:47
+msgid "Thank you for your <strong>order</strong>"
+msgstr ""
+
+#. translators: %s: customer e-mail.
+#: views/order-payment.php:54
+#, php-format
+msgid "We sent the same details to <strong>%s</strong>. We will send the voucher as a PDF once the payment arrives, usually within 1 business day."
+msgstr ""
+
+#. translators: %s: customer e-mail.
+#: views/order-payment.php:57
+#, php-format
+msgid "We sent the confirmation to <strong>%s</strong>."
+msgstr ""
+
+#: views/order-payment.php:71
+#: blocks/order-payment/view.js:18
+msgid "Copy"
+msgstr ""
+
+#: views/order-payment.php:78
+msgid "QR code for bank transfer"
+msgstr ""
+
+#: views/order-payment.php:79
+msgid "QR payment"
+msgstr ""
+
+#: views/order-payment.php:79
+msgid "scan it in your banking app"
+msgstr ""
+
+#: views/voucher-preview.php:21
+msgid "Gift voucher"
+msgstr ""
+
+#: views/voucher-preview.php:23
+msgid "Voucher for"
+msgstr ""
+
+#: views/voucher-preview.php:29
+msgid "for"
+msgstr ""
+
+#: views/voucher-preview.php:30
+msgid "Jane Doe"
+msgstr ""
+
+#: views/voucher-preview.php:39
+msgid "Voucher code"
+msgstr ""
+
+#: views/voucher-preview.php:51
+msgid "This is how the voucher will look. The name and code are filled in automatically."
+msgstr ""
+
+#: vvoleman-vouchers.php:33
+msgid "Vvoleman Vouchers: the vendor/ directory is missing. Run composer install or install the release ZIP."
+msgstr ""
+
+#: blocks/order-payment/editor.js:13
+msgid "Thank-you message, order number and bank transfer details with a QR code. Shown to the customer after placing the order."
+msgstr ""
+
+#: blocks/order-payment/view.js:14
+msgid "Copied"
+msgstr ""
+
+#: blocks/order-payment/view.js:16
+msgid "Cannot copy"
+msgstr ""
+
+#: blocks/order-payment/block.json
+msgctxt "block title"
+msgid "Order thank-you and bank transfer"
+msgstr ""
+
+#: blocks/order-payment/block.json
+msgctxt "block description"
+msgid "For the order confirmation page: order number, bank transfer details with a payment QR code and next steps."
+msgstr ""
+
+#: blocks/preview/block.json
+msgctxt "block title"
+msgid "Gift voucher preview"
+msgstr ""
+
+#: blocks/preview/block.json
+msgctxt "block description"
+msgid "Live voucher preview on the product page: service, duration and recipient name follow the add-to-cart form."
+msgstr ""

@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<ruleset name="AnnaLou Vouchers">
+<ruleset name="Vvoleman Vouchers">
 	<file>.</file>
 	<exclude-pattern>/vendor/*</exclude-pattern>
 	<exclude-pattern>/node_modules/*</exclude-pattern>
@@ -16,10 +16,10 @@
 	<rule ref="WordPress.Security"/>
 	<rule ref="PHPCompatibilityWP"/>
 	<rule ref="WordPress.WP.I18n">
-		<properties><property name="text_domain" type="array"><element value="annalou-vouchers"/></property></properties>
+		<properties><property name="text_domain" type="array"><element value="vvoleman-vouchers"/></property></properties>
 	</rule>
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
-		<properties><property name="prefixes" type="array"><element value="annalou_vouchers"/><element value="AnnaLou\Vouchers"/></property></properties>
+		<properties><property name="prefixes" type="array"><element value="vvoleman_vouchers"/><element value="Vvoleman\Vouchers"/></property></properties>
 	</rule>
 	<!-- Soubory pojmenované podle obsahu, ne podle tříd WP stylu. -->
 	<rule ref="WordPress.Files.FileName"><exclude-pattern>*</exclude-pattern></rule>

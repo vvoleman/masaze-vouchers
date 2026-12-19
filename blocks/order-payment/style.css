@@ -1,8 +1,8 @@
-.annalou-order-payment {
+.vvoleman-order-payment {
 	color: var(--wp--preset--color--ink, #3a3337);
 }
 
-.annalou-order-payment__tag {
+.vvoleman-order-payment__tag {
 	margin: 0 0 10px;
 	color: var(--wp--preset--color--primary, #c2187a);
 	font-family: var(--wp--preset--font-family--heading, inherit);
@@ -12,20 +12,20 @@
 	text-transform: uppercase;
 }
 
-.annalou-order-payment__title {
+.vvoleman-order-payment__title {
 	margin: 0 0 14px;
 	font-size: 44px;
 	font-weight: 300;
 	line-height: 52px;
 }
 
-.annalou-order-payment__lead {
+.vvoleman-order-payment__lead {
 	margin: 0 0 32px;
 	font-size: 18px;
 	line-height: 30px;
 }
 
-.annalou-order-payment__box {
+.vvoleman-order-payment__box {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 24px 28px;
@@ -35,12 +35,12 @@
 	border-radius: 8px;
 }
 
-.annalou-order-payment__details {
+.vvoleman-order-payment__details {
 	flex: 1 1 320px;
 	margin: 0;
 }
 
-.annalou-order-payment__row {
+.vvoleman-order-payment__row {
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: space-between;
@@ -49,11 +49,11 @@
 	border-bottom: 1px solid var(--wp--preset--color--line, #efe6ea);
 }
 
-.annalou-order-payment__row dt {
+.vvoleman-order-payment__row dt {
 	color: var(--wp--preset--color--muted, #6b6168);
 }
 
-.annalou-order-payment__row dd {
+.vvoleman-order-payment__row dd {
 	display: flex;
 	align-items: baseline;
 	gap: 10px;
@@ -61,7 +61,7 @@
 	color: var(--wp--preset--color--dark, #1e1a1c);
 }
 
-.annalou-order-payment__copy {
+.vvoleman-order-payment__copy {
 	padding: 0;
 	border: 0;
 	background: none;
@@ -71,13 +71,13 @@
 	cursor: pointer;
 }
 
-.annalou-order-payment__qr {
+.vvoleman-order-payment__qr {
 	flex: 0 0 auto;
 	margin: 0 auto;
 	text-align: center;
 }
 
-.annalou-order-payment__qr img {
+.vvoleman-order-payment__qr img {
 	display: block;
 	width: 180px;
 	height: 180px;
@@ -86,14 +86,14 @@
 	background: #fff;
 }
 
-.annalou-order-payment__qr figcaption {
+.vvoleman-order-payment__qr figcaption {
 	margin-top: 10px;
 	color: var(--wp--preset--color--muted, #6b6168);
 	font-size: 13px;
 	line-height: 22px;
 }
 
-.annalou-order-payment__steps {
+.vvoleman-order-payment__steps {
 	display: grid;
 	gap: 22px;
 	margin: 36px 0 0;
@@ -101,23 +101,23 @@
 	list-style: none;
 }
 
-.annalou-order-payment__steps li {
+.vvoleman-order-payment__steps li {
 	display: grid;
 	grid-template-columns: 34px 1fr;
 	gap: 2px 14px;
 }
 
-.annalou-order-payment__steps strong {
+.vvoleman-order-payment__steps strong {
 	color: var(--wp--preset--color--dark, #1e1a1c);
 	font-family: var(--wp--preset--font-family--heading, inherit);
 }
 
-.annalou-order-payment__steps li > span:last-child {
+.vvoleman-order-payment__steps li > span:last-child {
 	grid-column: 2;
 	color: var(--wp--preset--color--muted, #6b6168);
 }
 
-.annalou-order-payment__step-number {
+.vvoleman-order-payment__step-number {
 	display: inline-flex;
 	grid-row: span 2;
 	align-items: center;
@@ -130,24 +130,24 @@
 	font-weight: 600;
 }
 
-.annalou-order-payment__steps .is-done .annalou-order-payment__step-number {
+.vvoleman-order-payment__steps .is-done .vvoleman-order-payment__step-number {
 	border-color: var(--wp--preset--color--primary, #c2187a);
 	background: var(--wp--preset--color--primary, #c2187a);
 	color: #fff;
 }
 
-.annalou-order-payment.is-placeholder {
+.vvoleman-order-payment.is-placeholder {
 	padding: 24px;
 	border: 1px dashed currentColor;
 }
 
 @media (max-width: 600px) {
-	.annalou-order-payment__title {
+	.vvoleman-order-payment__title {
 		font-size: 32px;
 		line-height: 40px;
 	}
 
-	.annalou-order-payment__box {
+	.vvoleman-order-payment__box {
 		padding: 18px;
 	}
 }

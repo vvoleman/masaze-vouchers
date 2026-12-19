@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace AnnaLou\Vouchers\Tests\Unit;
+namespace Vvoleman\Vouchers\Tests\Unit;
 
-use AnnaLou\Vouchers\Domain\Validity;
+use Vvoleman\Vouchers\Domain\Validity;
 use DateTimeImmutable;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -26,21 +26,6 @@ final class ValidityTest extends TestCase {
 	#[DataProvider( 'values' )]
 	public function test_from_mixed( mixed $value, int $months ): void {
 		self::assertSame( $months, Validity::from_mixed( $value )->months );
-	}
-
-	/**
-	 * @return iterable<string, array{int, string}>
-	 */
-	public static function labels(): iterable {
-		yield '1' => array( 1, '1 měsíc' );
-		yield '3' => array( 3, '3 měsíce' );
-		yield '6' => array( 6, '6 měsíců' );
-		yield '12' => array( 12, '12 měsíců' );
-	}
-
-	#[DataProvider( 'labels' )]
-	public function test_label( int $months, string $label ): void {
-		self::assertSame( $label, Validity::from_mixed( $months )->label() );
 	}
 
 	public function test_until(): void {

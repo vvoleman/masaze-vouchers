@@ -5,14 +5,14 @@
  * Pole skrývá přes národní nastavení adres WooCommerce (locale), které respektuje klasická
  * i bloková pokladna včetně validace ve Store API. Jen když košík nepotřebuje dopravu.
  *
- * @package AnnaLou\Vouchers
+ * @package Vvoleman\Vouchers
  */
 
 declare(strict_types=1);
 
-namespace AnnaLou\Vouchers\Checkout;
+namespace Vvoleman\Vouchers\Checkout;
 
-use AnnaLou\Vouchers\Contracts\Hookable;
+use Vvoleman\Vouchers\Contracts\Hookable;
 
 final class BillingWithoutAddress implements Hookable {
 

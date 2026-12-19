@@ -1,0 +1,251 @@
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cs_CZ\n"
+"Language-Team: Czech\n"
+"Last-Translator: Vojtěch Voleman\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-19T18:53:59+00:00\n"
+"POT-Creation-Date: 2026-12-19T18:52:03+00:00\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+"Project-Id-Version: Vvoleman Vouchers 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/vvoleman/masaze-vouchers/issues\n"
+"X-Domain: vvoleman-vouchers\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: vvoleman-vouchers.php:3
+msgid "Vvoleman Vouchers"
+msgstr "Vvoleman Vouchers"
+
+#. Plugin URI of the plugin
+#: vvoleman-vouchers.php:4
+msgid "https://github.com/vvoleman/masaze-vouchers"
+msgstr ""
+
+#. Description of the plugin
+#: vvoleman-vouchers.php:5
+msgid "Gift vouchers and multi-entry passes for WooCommerce: issued after payment, rendered as PDF and sent by e-mail."
+msgstr "Dárkové poukazy a permanentky pro WooCommerce: vystaví je po zaplacení, vytvoří PDF a pošle e-mailem."
+
+#. Author of the plugin
+#: vvoleman-vouchers.php:11
+msgid "Vojtěch Voleman"
+msgstr ""
+
+#. translators: %s: order number.
+#: src/Blocks/OrderPayment.php:78
+#, php-format
+msgid "Voucher %s"
+msgstr "Poukaz %s"
+
+#: src/Blocks/VoucherPreview.php:71
+#, php-format
+msgid "Booking: %s"
+msgstr "Rezervace: %s"
+
+#: src/Blocks/VoucherPreview.php:80
+msgid "Thai oil massage"
+msgstr "Thajská olejová masáž"
+
+#: src/Blocks/VoucherPreview.php:81
+msgid "60 min"
+msgstr "60 min"
+
+#. translators: %s: expiry date.
+#: src/Blocks/VoucherPreview.php:84
+#, php-format
+msgid "Valid until %s"
+msgstr "Platí do %s"
+
+#: src/Cart/RecipientField.php:30
+msgid "Recipient"
+msgstr "Pro koho"
+
+#: src/Cart/RecipientField.php:37
+msgid "Who is the voucher for"
+msgstr "Pro koho je poukaz"
+
+#: src/Cart/RecipientField.php:38
+msgid "(optional, printed on the voucher)"
+msgstr "(nepovinné, vytiskneme na poukaz)"
+
+#: src/Cart/RecipientField.php:40
+msgid "e.g. Jane Doe"
+msgstr "např. Jana Nováková"
+
+#. translators: %s: plugin file of the old voucher plugin.
+#: src/Compatibility/LegacyPlugin.php:52
+#, php-format
+msgid "Vvoleman Vouchers is paused: the old voucher plugin (%s) is active. Both use the same text domain and must not run together. Deactivate the old plugin."
+msgstr "Vvoleman Vouchers je pozastavený: je aktivní starý plugin poukazů (%s). Oba používají stejný text domain a nesmí běžet současně. Deaktivujte starý plugin."
+
+#. translators: %d: number of months.
+#: src/functions.php:27
+#, php-format
+msgid "%d month"
+msgid_plural "%d months"
+msgstr[0] "%d měsíc"
+msgstr[1] "%d měsíce"
+msgstr[2] "%d měsíců"
+
+#: src/Settings/VoucherSettings.php:37
+#: src/Settings/VoucherSettings.php:54
+msgid "Gift vouchers"
+msgstr "Dárkové poukazy"
+
+#: src/Settings/VoucherSettings.php:59
+msgid "Voucher validity (months)"
+msgstr "Platnost poukazu (měsíce)"
+
+#: src/Settings/VoucherSettings.php:60
+msgid "Counted from payment. Shown in the voucher preview and in the FAQ on the product page."
+msgstr "Od zaplacení. Ukazuje se v náhledu poukazu a v častých dotazech na detailu produktu."
+
+#: views/order-payment.php:22
+msgid "Account number"
+msgstr "Číslo účtu"
+
+#: views/order-payment.php:23
+msgid "IBAN"
+msgstr "IBAN"
+
+#: views/order-payment.php:24
+msgid "Amount"
+msgstr "Částka"
+
+#: views/order-payment.php:25
+msgid "Variable symbol"
+msgstr "Variabilní symbol"
+
+#: views/order-payment.php:26
+msgid "Message for recipient"
+msgstr "Zpráva pro příjemce"
+
+#: views/order-payment.php:31
+msgid "Order received"
+msgstr "Objednávka přijata"
+
+#: views/order-payment.php:31
+msgid "Just now."
+msgstr "Právě teď."
+
+#: views/order-payment.php:32
+msgid "Pay by bank transfer"
+msgstr "Zaplaťte převodem"
+
+#: views/order-payment.php:32
+msgid "Use the details above or the QR code. We match the payment by the variable symbol."
+msgstr "Údaje výše nebo QR kód. Platbu spárujeme podle variabilního symbolu."
+
+#: views/order-payment.php:33
+msgid "Receive the PDF voucher"
+msgstr "Přijde PDF poukaz"
+
+#: views/order-payment.php:33
+msgid "By e-mail, usually within 1 business day after the payment arrives."
+msgstr "Na váš e-mail, obvykle do 1 pracovního dne od připsání platby."
+
+#. translators: %s: order number.
+#: views/order-payment.php:40
+#, php-format
+msgid "Order no. %s has been received"
+msgstr "Objednávka č. %s je přijata"
+
+#: views/order-payment.php:46
+msgid "Thank you! Now just <strong>pay</strong>"
+msgstr "Děkujeme! Teď už jen <strong>zaplatit</strong>"
+
+#: views/order-payment.php:47
+msgid "Thank you for your <strong>order</strong>"
+msgstr "Děkujeme za <strong>objednávku</strong>"
+
+#. translators: %s: customer e-mail.
+#: views/order-payment.php:54
+#, php-format
+msgid "We sent the same details to <strong>%s</strong>. We will send the voucher as a PDF once the payment arrives, usually within 1 business day."
+msgstr "Stejné údaje jsme poslali na <strong>%s</strong>. Poukaz vám pošleme jako PDF, jakmile platba dorazí, obvykle do 1 pracovního dne."
+
+#. translators: %s: customer e-mail.
+#: views/order-payment.php:57
+#, php-format
+msgid "We sent the confirmation to <strong>%s</strong>."
+msgstr "Potvrzení jsme poslali na <strong>%s</strong>."
+
+#: views/order-payment.php:71
+#: blocks/order-payment/view.js:18
+msgid "Copy"
+msgstr "Kopírovat"
+
+#: views/order-payment.php:78
+msgid "QR code for bank transfer"
+msgstr "QR kód pro platbu převodem"
+
+#: views/order-payment.php:79
+msgid "QR payment"
+msgstr "QR platba"
+
+#: views/order-payment.php:79
+msgid "scan it in your banking app"
+msgstr "naskenujte v bance"
+
+#: views/voucher-preview.php:21
+msgid "Gift voucher"
+msgstr "Dárkový poukaz"
+
+#: views/voucher-preview.php:23
+msgid "Voucher for"
+msgstr "Poukaz na"
+
+#: views/voucher-preview.php:29
+msgid "for"
+msgstr "pro"
+
+#: views/voucher-preview.php:30
+msgid "Jane Doe"
+msgstr "Jana Nováková"
+
+#: views/voucher-preview.php:39
+msgid "Voucher code"
+msgstr "Kód poukazu"
+
+#: views/voucher-preview.php:51
+msgid "This is how the voucher will look. The name and code are filled in automatically."
+msgstr "Takhle bude poukaz vypadat. Jméno a kód se doplní automaticky."
+
+#: vvoleman-vouchers.php:33
+msgid "Vvoleman Vouchers: the vendor/ directory is missing. Run composer install or install the release ZIP."
+msgstr "Anna Lou – poukazy: chybí vendor/. Spusť composer install, nebo nainstaluj release ZIP."
+
+#: blocks/order-payment/editor.js:13
+msgid "Thank-you message, order number and bank transfer details with a QR code. Shown to the customer after placing the order."
+msgstr "Poděkování, číslo objednávky a údaje k převodu s QR kódem. Zobrazí se zákazníkovi po odeslání objednávky."
+
+#: blocks/order-payment/view.js:14
+msgid "Copied"
+msgstr "Zkopírováno"
+
+#: blocks/order-payment/view.js:16
+msgid "Cannot copy"
+msgstr "Nelze kopírovat"
+
+#: blocks/order-payment/block.json
+msgctxt "block title"
+msgid "Order thank-you and bank transfer"
+msgstr "Poděkování a platba převodem"
+
+#: blocks/order-payment/block.json
+msgctxt "block description"
+msgid "For the order confirmation page: order number, bank transfer details with a payment QR code and next steps."
+msgstr "Na stránce potvrzení objednávky: číslo objednávky, údaje k převodu s QR Platbou a další kroky."
+
+#: blocks/preview/block.json
+msgctxt "block title"
+msgid "Gift voucher preview"
+msgstr "Náhled dárkového poukazu"
+
+#: blocks/preview/block.json
+msgctxt "block description"
+msgid "Live voucher preview on the product page: service, duration and recipient name follow the add-to-cart form."
+msgstr "Živý náhled poukazu na detailu produktu: masáž, délka a jméno obdarovaného se mění podle formuláře."

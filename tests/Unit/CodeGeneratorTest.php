@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace AnnaLou\Vouchers\Tests\Unit;
+namespace Vvoleman\Vouchers\Tests\Unit;
 
-use AnnaLou\Vouchers\CodeGenerator;
+use Vvoleman\Vouchers\CodeGenerator;
 use PHPUnit\Framework\TestCase;
 
 final class CodeGeneratorTest extends TestCase {

@@ -2,12 +2,12 @@
 /**
  * Bankovní účet salonu pro platbu převodem (z nastavení platby „Bankovní převod“ ve WooCommerce).
  *
- * @package AnnaLou\Vouchers
+ * @package Vvoleman\Vouchers
  */
 
 declare(strict_types=1);
 
-namespace AnnaLou\Vouchers\Domain;
+namespace Vvoleman\Vouchers\Domain;
 
 final readonly class BankAccount {
 

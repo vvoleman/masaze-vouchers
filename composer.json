@@ -1,6 +1,6 @@
 {
-	"name": "vvoleman/annalou-vouchers",
-	"description": "Anna Lou – dárkové poukazy pro WooCommerce",
+	"name": "vvoleman/vvoleman-vouchers",
+	"description": "Gift vouchers and multi-entry passes for WooCommerce",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",
 	"require": {
@@ -17,8 +17,8 @@
 		"phpstan/extension-installer": "^1.4",
 		"php-stubs/woocommerce-stubs": "*"
 	},
-	"autoload": { "psr-4": { "AnnaLou\\Vouchers\\": "src/" }, "files": [ "src/functions.php" ] },
-	"autoload-dev": { "psr-4": { "AnnaLou\\Vouchers\\Tests\\": "tests/" } },
+	"autoload": { "psr-4": { "Vvoleman\\Vouchers\\": "src/" }, "files": [ "src/functions.php" ] },
+	"autoload-dev": { "psr-4": { "Vvoleman\\Vouchers\\Tests\\": "tests/" } },
 	"config": {
 		"allow-plugins": {
 			"dealerdirect/phpcodesniffer-composer-installer": true,

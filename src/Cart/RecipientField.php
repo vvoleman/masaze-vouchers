@@ -2,21 +2,21 @@
 /**
  * Nepovinné pole „Pro koho je poukaz“: formulář produktu → položka košíku → položka objednávky.
  *
- * @package AnnaLou\Vouchers
+ * @package Vvoleman\Vouchers
  */
 
 declare(strict_types=1);
 
-namespace AnnaLou\Vouchers\Cart;
+namespace Vvoleman\Vouchers\Cart;
 
-use AnnaLou\Vouchers\Contracts\Hookable;
-use AnnaLou\Vouchers\Domain\Recipient;
+use Vvoleman\Vouchers\Contracts\Hookable;
+use Vvoleman\Vouchers\Domain\Recipient;
 use WC_Order_Item_Product;
 
 final class RecipientField implements Hookable {
 
-	public const FIELD    = 'annalou_recipient';
-	public const META_KEY = 'annalou_recipient';
+	public const FIELD    = 'vvoleman_recipient';
+	public const META_KEY = 'vvoleman_recipient';
 
 	public function register(): void {
 		add_action( 'woocommerce_before_add_to_cart_button', $this->render( ... ) );
@@ -27,17 +27,17 @@ final class RecipientField implements Hookable {
 	}
 
 	public static function label(): string {
-		return __( 'Pro koho', 'annalou-vouchers' );
+		return __( 'Recipient', 'vvoleman-vouchers' );
 	}
 
 	private function render(): void {
 		?>
-		<p class="annalou-recipient">
-			<label for="annalou-recipient">
-				<?php esc_html_e( 'Pro koho je poukaz', 'annalou-vouchers' ); ?>
-				<span class="annalou-recipient__hint"><?php esc_html_e( '(nepovinné, vytiskneme na poukaz)', 'annalou-vouchers' ); ?></span>
+		<p class="vvoleman-recipient">
+			<label for="vvoleman-recipient">
+				<?php esc_html_e( 'Who is the voucher for', 'vvoleman-vouchers' ); ?>
+				<span class="vvoleman-recipient__hint"><?php esc_html_e( '(optional, printed on the voucher)', 'vvoleman-vouchers' ); ?></span>
 			</label>
-			<input type="text" id="annalou-recipient" name="<?php echo esc_attr( self::FIELD ); ?>" maxlength="<?php echo esc_attr( (string) Recipient::MAX_LENGTH ); ?>" placeholder="<?php esc_attr_e( 'např. Jana Nováková', 'annalou-vouchers' ); ?>" autocomplete="off">
+			<input type="text" id="vvoleman-recipient" name="<?php echo esc_attr( self::FIELD ); ?>" maxlength="<?php echo esc_attr( (string) Recipient::MAX_LENGTH ); ?>" placeholder="<?php esc_attr_e( 'e.g. Jane Doe', 'vvoleman-vouchers' ); ?>" autocomplete="off">
 		</p>
 		<?php
 	}

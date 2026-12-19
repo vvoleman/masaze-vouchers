@@ -4,7 +4,7 @@
 ( function ( wp ) {
 	const el = wp.element.createElement;
 
-	wp.blocks.registerBlockType( 'annalou-vouchers/preview', {
+	wp.blocks.registerBlockType( 'vvoleman-vouchers/preview', {
 		edit: function Edit( props ) {
 			return el(
 				'div',

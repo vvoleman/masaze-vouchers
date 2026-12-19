@@ -4,20 +4,20 @@
  *
  * Používá Settings API WooCommerce (oprávnění, nonce a uložení řeší WooCommerce).
  *
- * @package AnnaLou\Vouchers
+ * @package Vvoleman\Vouchers
  */
 
 declare(strict_types=1);
 
-namespace AnnaLou\Vouchers\Settings;
+namespace Vvoleman\Vouchers\Settings;
 
-use AnnaLou\Vouchers\Contracts\Hookable;
-use AnnaLou\Vouchers\Domain\Validity;
+use Vvoleman\Vouchers\Contracts\Hookable;
+use Vvoleman\Vouchers\Domain\Validity;
 
 final class VoucherSettings implements Hookable {
 
-	public const SECTION         = 'annalou_vouchers';
-	public const OPTION_VALIDITY = 'annalou_vouchers_validity_months';
+	public const SECTION         = 'vvoleman_vouchers';
+	public const OPTION_VALIDITY = 'vvoleman_vouchers_validity_months';
 
 	public function register(): void {
 		add_filter( 'woocommerce_get_sections_products', $this->add_section( ... ) );
@@ -34,7 +34,7 @@ final class VoucherSettings implements Hookable {
 	 * @return array<string, string>
 	 */
 	private function add_section( array $sections ): array {
-		$sections[ self::SECTION ] = __( 'Dárkové poukazy', 'annalou-vouchers' );
+		$sections[ self::SECTION ] = __( 'Gift vouchers', 'vvoleman-vouchers' );
 		return $sections;
 	}
 
@@ -51,13 +51,13 @@ final class VoucherSettings implements Hookable {
 			array(
 				'id'    => self::SECTION,
 				'type'  => 'title',
-				'title' => __( 'Dárkové poukazy', 'annalou-vouchers' ),
+				'title' => __( 'Gift vouchers', 'vvoleman-vouchers' ),
 			),
 			array(
 				'id'                => self::OPTION_VALIDITY,
 				'type'              => 'number',
-				'title'             => __( 'Platnost poukazu (měsíce)', 'annalou-vouchers' ),
-				'desc'              => __( 'Od zaplacení. Ukazuje se v náhledu poukazu a v častých dotazech na detailu produktu.', 'annalou-vouchers' ),
+				'title'             => __( 'Voucher validity (months)', 'vvoleman-vouchers' ),
+				'desc'              => __( 'Counted from payment. Shown in the voucher preview and in the FAQ on the product page.', 'vvoleman-vouchers' ),
 				'default'           => (string) Validity::DEFAULT_MONTHS,
 				'custom_attributes' => array(
 					'min'  => (string) Validity::MIN_MONTHS,

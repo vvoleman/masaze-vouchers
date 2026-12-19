@@ -2,15 +2,15 @@
 /**
  * Blok „Náhled dárkového poukazu“ pro detail produktu.
  *
- * @package AnnaLou\Vouchers
+ * @package Vvoleman\Vouchers
  */
 
 declare(strict_types=1);
 
-namespace AnnaLou\Vouchers\Blocks;
+namespace Vvoleman\Vouchers\Blocks;
 
-use AnnaLou\Vouchers\Contracts\Hookable;
-use AnnaLou\Vouchers\Settings\VoucherSettings;
+use Vvoleman\Vouchers\Contracts\Hookable;
+use Vvoleman\Vouchers\Settings\VoucherSettings;
 use DateTimeImmutable;
 use WC_Product;
 use WC_Product_Variable;
@@ -49,8 +49,8 @@ final readonly class VoucherPreview implements Hookable {
 	private function render( array $attributes, string $content, WP_Block $block ): string {
 		$product = wc_get_product( (int) ( $block->context['postId'] ?? get_the_ID() ) );
 
-		$annalou_vouchers_wrapper = get_block_wrapper_attributes( array( 'class' => 'annalou-voucher-preview' ) );
-		$annalou_vouchers_view    = $this->data( $product instanceof WC_Product ? $product : null );
+		$vvoleman_vouchers_wrapper = get_block_wrapper_attributes( array( 'class' => 'vvoleman-voucher-preview' ) );
+		$vvoleman_vouchers_view    = $this->data( $product instanceof WC_Product ? $product : null );
 
 		ob_start();
 		require $this->view;
@@ -62,13 +62,13 @@ final readonly class VoucherPreview implements Hookable {
 	 */
 	private function data( ?WC_Product $product ): array {
 		/** @var array<string, string> $site */
-		$site = (array) apply_filters( 'annalou_vouchers/site_info', array() ); // phpcs:ignore WordPress.NamingConventions.ValidHookName.UseUnderscores -- název filtru používá masaze-core.
+		$site = (array) apply_filters( 'vvoleman_vouchers/site_info', array() ); // phpcs:ignore WordPress.NamingConventions.ValidHookName.UseUnderscores -- název filtru používá masaze-core.
 
 		$contact = array_filter(
 			array(
 				isset( $site['phone'] ) && '' !== $site['phone']
-					/* translators: %s: telefon salonu. */
-					? sprintf( __( 'Rezervace: %s', 'annalou-vouchers' ), $site['phone'] )
+					/* translators: %s: shop phone number. */
+					? sprintf( __( 'Booking: %s', 'vvoleman-vouchers' ), $site['phone'] )
 					: '',
 				$site['address'] ?? '',
 				(string) wp_parse_url( home_url(), PHP_URL_HOST ),
@@ -77,11 +77,11 @@ final readonly class VoucherPreview implements Hookable {
 
 		return array(
 			'logo'        => (string) wp_get_attachment_image( (int) get_theme_mod( 'custom_logo' ), 'medium', false, array( 'alt' => '' ) ),
-			'name'        => $product ? $product->get_name() : __( 'Thajská olejová masáž', 'annalou-vouchers' ),
-			'duration'    => $product ? $this->default_duration( $product ) : __( '60 min', 'annalou-vouchers' ),
+			'name'        => $product ? $product->get_name() : __( 'Thai oil massage', 'vvoleman-vouchers' ),
+			'duration'    => $product ? $this->default_duration( $product ) : __( '60 min', 'vvoleman-vouchers' ),
 			'code'        => self::SAMPLE_CODE,
-			/* translators: %s: datum konce platnosti. */
-			'valid_until' => sprintf( __( 'Platí do %s', 'annalou-vouchers' ), wp_date( 'j. n. Y', $this->settings->validity()->until( new DateTimeImmutable() )->getTimestamp() ) ),
+			/* translators: %s: expiry date. */
+			'valid_until' => sprintf( __( 'Valid until %s', 'vvoleman-vouchers' ), wp_date( (string) get_option( 'date_format' ), $this->settings->validity()->until( new DateTimeImmutable() )->getTimestamp() ) ),
 			'contact'     => array_values( $contact ),
 		);
 	}

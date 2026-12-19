@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace AnnaLou\Vouchers\Tests\Unit;
+namespace Vvoleman\Vouchers\Tests\Unit;
 
-use AnnaLou\Vouchers\Domain\Recipient;
+use Vvoleman\Vouchers\Domain\Recipient;
 use PHPUnit\Framework\TestCase;
 
 final class RecipientTest extends TestCase {

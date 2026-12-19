@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace AnnaLou\Vouchers\Tests\Unit;
+namespace Vvoleman\Vouchers\Tests\Unit;
 
-use AnnaLou\Vouchers\Checkout\BillingWithoutAddress;
+use Vvoleman\Vouchers\Checkout\BillingWithoutAddress;
 use PHPUnit\Framework\TestCase;
 
 final class BillingWithoutAddressTest extends TestCase {
