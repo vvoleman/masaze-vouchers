@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Czech\n"
 "Last-Translator: Vojtěch Voleman\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-22T14:16:36+00:00\n"
+"PO-Revision-Date: 2026-12-22T15:00:24+00:00\n"
 "POT-Creation-Date: 2026-12-19T18:52:03+00:00\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 "Project-Id-Version: Vvoleman Vouchers 0.1.0\n"
@@ -39,8 +39,11 @@ msgid "Check a voucher"
 msgstr "Ověřit poukaz"
 
 #: src/Admin/Dashboard/CheckVoucherWidget.php:39
-#: src/Plugin.php:194
+#: src/Plugin.php:196
 #: views/voucher-preview.php:39
+#: build/template-editor/index.js:1
+#: src-js/template-editor/model.js:121
+#: src-js/template-editor/model.js:122
 msgid "Voucher code"
 msgstr "Kód poukazu"
 
@@ -65,7 +68,7 @@ msgstr "Na velikosti písmen a pomlčkách nezáleží."
 #: src/Admin/VouchersPage.php:203
 #: src/Admin/VoucherTable.php:84
 #: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:31
+#: src-js/template-editor/model.js:94
 msgid "Service"
 msgstr "Služba"
 
@@ -89,8 +92,6 @@ msgstr "kdokoli s kódem"
 #: src/Admin/VouchersPage.php:171
 #: src/Admin/VouchersPage.php:233
 #: src/Admin/VouchersPage.php:281
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:34
 msgid "Entries"
 msgstr "Vstupy"
 
@@ -102,7 +103,8 @@ msgstr "Vstupy"
 #: src/Admin/VoucherTable.php:89
 #: templates/emails/vvoleman-vouchers.php:39
 #: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:35
+#: src-js/template-editor/model.js:135
+#: src-js/template-editor/model.js:136
 msgid "Valid until"
 msgstr "Platí do"
 
@@ -167,17 +169,17 @@ msgstr "%1$d z %2$d zbývá"
 msgid "Order no. %d"
 msgstr "Objednávka č. %d"
 
-#: src/Admin/Dashboard/Dashboard.php:43
+#: src/Admin/Dashboard/Dashboard.php:44
 #: src/Admin/Dashboard/IssueVoucherWidget.php:63
 msgid "Issue voucher"
 msgstr "Vystavit poukaz"
 
-#: src/Admin/Dashboard/Dashboard.php:82
+#: src/Admin/Dashboard/Dashboard.php:99
 #: src/Admin/Labels.php:121
 msgid "Something went wrong. Please try again."
 msgstr "Něco se pokazilo. Zkuste to prosím znovu."
 
-#: src/Admin/Dashboard/Dashboard.php:95
+#: src/Admin/Dashboard/Dashboard.php:112
 #: src/Admin/Labels.php:69
 msgid "Reception"
 msgstr "Recepce"
@@ -298,7 +300,7 @@ msgstr "Vystavit další"
 
 #: src/Admin/ExportPage.php:35
 #: src/Admin/ExportPage.php:44
-#: src/Admin/TemplatesPage.php:154
+#: src/Admin/TemplatesPage.php:168
 msgid "Export"
 msgstr "Exportovat"
 
@@ -325,6 +327,8 @@ msgstr "Od"
 
 #: src/Admin/ExportPage.php:59
 #: src/Admin/VoucherTable.php:158
+#: build/template-editor/index.js:12
+#: src-js/template-editor/Sidebar.js:407
 msgid "to"
 msgstr "do"
 
@@ -344,8 +348,6 @@ msgstr "Zvolte platné období."
 #: src/Admin/ExportPage.php:112
 #: src/Admin/VoucherTable.php:82
 #: templates/emails/vvoleman-vouchers.php:38
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:30
 msgid "Code"
 msgstr "Kód"
 
@@ -361,8 +363,6 @@ msgstr "Typ"
 #: src/Admin/Labels.php:99
 #: src/Admin/VouchersPage.php:169
 #: src/Admin/VouchersPage.php:204
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:32
 msgid "Variant"
 msgstr "Varianta"
 
@@ -377,13 +377,13 @@ msgid "Reserved"
 msgstr "Rezervováno"
 
 #: src/Admin/ExportPage.php:97
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:363
+#: build/template-editor/index.js:9
+#: src-js/template-editor/Sidebar.js:16
 msgid "Left"
 msgstr "Vlevo"
 
 #: src/Admin/ExportPage.php:97
-#: src/Admin/TemplatesPage.php:110
+#: src/Admin/TemplatesPage.php:124
 #: src/Admin/VouchersPage.php:281
 #: src/Admin/VoucherTable.php:87
 msgid "Status"
@@ -422,8 +422,10 @@ msgid "Pass"
 msgstr "Permanentka"
 
 #: src/Admin/Labels.php:34
-#: src/Plugin.php:189
+#: src/Plugin.php:191
 #: views/voucher-preview.php:21
+#: build/template-editor/index.js:1
+#: src-js/template-editor/model.js:89
 msgid "Gift voucher"
 msgstr "Dárkový poukaz"
 
@@ -475,7 +477,7 @@ msgid "Booking"
 msgstr "Rezervace"
 
 #: src/Admin/Labels.php:71
-#: src/Admin/TemplatesPage.php:125
+#: src/Admin/TemplatesPage.php:139
 msgid "Import"
 msgstr "Importovat"
 
@@ -613,234 +615,242 @@ msgstr "Objednávka nemá žádné platné poukazy k odeslání."
 msgid "Vouchers sent to the customer."
 msgstr "Poukazy odeslány zákazníkovi."
 
-#: src/Admin/SampleVoucher.php:39
+#: src/Admin/SampleVoucher.php:31
 #: src/Blocks/VoucherPreview.php:80
 msgid "Thai oil massage"
 msgstr "Thajská olejová masáž"
 
-#: src/Admin/SampleVoucher.php:39
+#: src/Admin/SampleVoucher.php:31
 #: src/Blocks/VoucherPreview.php:81
 msgid "60 min"
 msgstr "60 min"
 
-#: src/Admin/SampleVoucher.php:40
+#: src/Admin/SampleVoucher.php:31
 #: views/voucher-preview.php:30
 msgid "Jane Doe"
 msgstr "Jana Nováková"
 
-#: src/Admin/TemplatesPage.php:50
-#: src/Admin/TemplatesPage.php:105
+#: src/Admin/SampleVoucher.php:45
+msgid "Thai aromatherapy full body massage with hot herbal compresses"
+msgstr "Thajská aromaterapeutická masáž celého těla s horkými bylinnými měšci"
+
+#: src/Admin/SampleVoucher.php:45
+msgid "90 minutes"
+msgstr "90 minut"
+
+#: src/Admin/SampleVoucher.php:46
+msgid "For dear Jane Doe for her 30th birthday, from Petra"
+msgstr "Pro milou Janu Novákovou k třicátinám od Petry"
+
+#: src/Admin/TemplatesPage.php:64
+#: src/Admin/TemplatesPage.php:119
 msgid "Voucher templates"
 msgstr "Šablony poukazů"
 
-#: src/Admin/TemplatesPage.php:51
-#: build/template-editor/index.js:1
-#: src-js/template-editor/App.js:351
+#: src/Admin/TemplatesPage.php:65
+#: build/template-editor/index.js:14
+#: build/template-editor/index.js:15
+#: src-js/template-editor/App.js:389
+#: src-js/template-editor/Start.js:239
 msgid "Templates"
 msgstr "Šablony"
 
-#: src/Admin/TemplatesPage.php:69
-#: src/Admin/TemplatesPage.php:218
+#: src/Admin/TemplatesPage.php:83
+#: src/Admin/TemplatesPage.php:232
 msgid "You are not allowed to manage voucher templates."
 msgstr "Nemáte oprávnění spravovat šablony poukazů."
 
-#: src/Admin/TemplatesPage.php:74
+#: src/Admin/TemplatesPage.php:88
 msgid "Loading the editor…"
 msgstr "Načítám editor…"
 
-#: src/Admin/TemplatesPage.php:107
+#: src/Admin/TemplatesPage.php:121
 msgid "Add template"
 msgstr "Přidat šablonu"
 
-#: src/Admin/TemplatesPage.php:110
+#: src/Admin/TemplatesPage.php:124
 msgid "Name"
 msgstr "Název"
 
-#: src/Admin/TemplatesPage.php:110
+#: src/Admin/TemplatesPage.php:124
 msgid "Last change"
 msgstr "Poslední změna"
 
-#: src/Admin/TemplatesPage.php:110
+#: src/Admin/TemplatesPage.php:124
 #: src/Admin/VouchersPage.php:242
 msgid "Actions"
 msgstr "Akce"
 
-#: src/Admin/TemplatesPage.php:115
+#: src/Admin/TemplatesPage.php:129
 msgid "No templates yet. Vouchers use the built-in template until you add one."
 msgstr "Zatím tu není žádná šablona. Dokud nějakou nepřidáte, poukazy používají vestavěnou."
 
-#: src/Admin/TemplatesPage.php:122
+#: src/Admin/TemplatesPage.php:136
 msgid "Import template"
 msgstr "Import šablony"
 
-#: src/Admin/TemplatesPage.php:126
+#: src/Admin/TemplatesPage.php:140
 msgid "Images are not part of the export; choose them again after the import."
 msgstr "Obrázky nejsou součástí exportu, po importu je vyberte znovu."
 
-#: src/Admin/TemplatesPage.php:141
+#: src/Admin/TemplatesPage.php:155
 msgid "Enabled"
 msgstr "Zapnutá"
 
-#: src/Admin/TemplatesPage.php:141
+#: src/Admin/TemplatesPage.php:155
 msgid "Disabled"
 msgstr "Vypnutá"
 
-#: src/Admin/TemplatesPage.php:143
+#: src/Admin/TemplatesPage.php:157
 msgid "default"
 msgstr "výchozí"
 
-#: src/Admin/TemplatesPage.php:148
+#: src/Admin/TemplatesPage.php:162
 msgid "Edit"
 msgstr "Upravit"
 
-#: src/Admin/TemplatesPage.php:149
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:546
+#: src/Admin/TemplatesPage.php:163
 msgid "Duplicate"
 msgstr "Duplikovat"
 
-#: src/Admin/TemplatesPage.php:150
+#: src/Admin/TemplatesPage.php:164
 msgid "Disable"
 msgstr "Vypnout"
 
-#: src/Admin/TemplatesPage.php:150
+#: src/Admin/TemplatesPage.php:164
 msgid "Enable"
 msgstr "Zapnout"
 
-#: src/Admin/TemplatesPage.php:152
+#: src/Admin/TemplatesPage.php:166
 msgid "Make default"
 msgstr "Nastavit jako výchozí"
 
-#: src/Admin/TemplatesPage.php:155
-#: src/Admin/TemplatesPage.php:173
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:555
+#: src/Admin/TemplatesPage.php:169
+#: src/Admin/TemplatesPage.php:187
 msgid "Delete"
 msgstr "Smazat"
 
-#: src/Admin/TemplatesPage.php:160
+#: src/Admin/TemplatesPage.php:174
 msgid "Fonts"
 msgstr "Fonty"
 
-#: src/Admin/TemplatesPage.php:161
+#: src/Admin/TemplatesPage.php:175
 msgid "Bundled fonts support Czech. Upload your own TTF (or OTF with TrueType outlines) for each weight you need."
 msgstr "Přibalené fonty umí češtinu. Vlastní font nahrajte jako TTF (nebo OTF s obrysy TrueType), každou tloušťku zvlášť."
 
-#: src/Admin/TemplatesPage.php:162
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:297
+#: src/Admin/TemplatesPage.php:176
+#: build/template-editor/index.js:12
+#: src-js/template-editor/Sidebar.js:324
 msgid "Font"
 msgstr "Font"
 
-#: src/Admin/TemplatesPage.php:162
-#: src/Admin/TemplatesPage.php:186
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:323
+#: src/Admin/TemplatesPage.php:176
+#: src/Admin/TemplatesPage.php:200
+#: build/template-editor/index.js:12
+#: src-js/template-editor/Sidebar.js:364
 msgid "Weight"
 msgstr "Tloušťka"
 
-#: src/Admin/TemplatesPage.php:164
+#: src/Admin/TemplatesPage.php:178
 msgid "(italic)"
 msgstr "(kurzíva)"
 
-#: src/Admin/TemplatesPage.php:176
+#: src/Admin/TemplatesPage.php:190
 msgid "bundled"
 msgstr "přibalený"
 
-#: src/Admin/TemplatesPage.php:182
-#: src/Admin/TemplatesPage.php:191
+#: src/Admin/TemplatesPage.php:196
+#: src/Admin/TemplatesPage.php:205
 msgid "Upload font"
 msgstr "Nahrát font"
 
-#: src/Admin/TemplatesPage.php:185
+#: src/Admin/TemplatesPage.php:199
 msgid "Family name"
 msgstr "Název rodiny"
 
-#: src/Admin/TemplatesPage.php:185
-#: src/Admin/TemplatesPage.php:186
+#: src/Admin/TemplatesPage.php:199
+#: src/Admin/TemplatesPage.php:200
 msgid "From the file"
 msgstr "Ze souboru"
 
-#: src/Admin/TemplatesPage.php:190
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:383
+#: src/Admin/TemplatesPage.php:204
 msgid "Italic"
 msgstr "Kurzíva"
 
-#: src/Admin/TemplatesPage.php:208
+#: src/Admin/TemplatesPage.php:222
 msgid "Delete this template?"
 msgstr "Smazat tuto šablonu?"
 
-#: src/Admin/TemplatesPage.php:232
+#: src/Admin/TemplatesPage.php:246
 #: src/Admin/VouchersPage.php:376
 msgid "Unknown action."
 msgstr "Neznámá akce."
 
 #. translators: %s: comma-separated places where the template is used.
-#: src/Admin/TemplatesPage.php:236
+#: src/Admin/TemplatesPage.php:250
 #, php-format
 msgid "The template is in use and cannot be deleted: %s. Disable it instead."
 msgstr "Šablona se používá a nejde smazat: %s. Místo toho ji vypněte."
 
 #. translators: %s: template name.
-#: src/Admin/TemplatesPage.php:247
+#: src/Admin/TemplatesPage.php:261
 #, php-format
 msgid "%s (copy)"
 msgstr "%s (kopie)"
 
-#: src/Admin/TemplatesPage.php:248
+#: src/Admin/TemplatesPage.php:262
 msgid "Template duplicated."
 msgstr "Šablona zduplikována."
 
-#: src/Admin/TemplatesPage.php:255
+#: src/Admin/TemplatesPage.php:269
 msgid "Template disabled."
 msgstr "Šablona vypnuta."
 
-#: src/Admin/TemplatesPage.php:255
+#: src/Admin/TemplatesPage.php:269
 msgid "Template enabled."
 msgstr "Šablona zapnuta."
 
-#: src/Admin/TemplatesPage.php:262
+#: src/Admin/TemplatesPage.php:276
 msgid "Default template changed."
 msgstr "Výchozí šablona změněna."
 
-#: src/Admin/TemplatesPage.php:268
+#: src/Admin/TemplatesPage.php:282
 msgid "Template deleted."
 msgstr "Šablona smazána."
 
-#: src/Admin/TemplatesPage.php:286
+#: src/Admin/TemplatesPage.php:300
 msgid "Choose an exported template file (JSON, up to 1 MB)."
 msgstr "Vyberte exportovaný soubor šablony (JSON, nejvýše 1 MB)."
 
 #. translators: %s: template name.
-#: src/Admin/TemplatesPage.php:291
+#: src/Admin/TemplatesPage.php:305
 #, php-format
 msgid "Template \"%s\" imported."
 msgstr "Šablona „%s“ naimportována."
 
-#: src/Admin/TemplatesPage.php:297
+#: src/Admin/TemplatesPage.php:311
 msgid "Choose a font file."
 msgstr "Vyberte soubor fontu."
 
 #. translators: 1: font family, 2: weight.
-#: src/Admin/TemplatesPage.php:307
+#: src/Admin/TemplatesPage.php:321
 #, php-format
 msgid "Font %1$s %2$d uploaded."
 msgstr "Font %1$s %2$d nahrán."
 
-#: src/Admin/TemplatesPage.php:317
+#: src/Admin/TemplatesPage.php:331
 msgid "Font deleted. Texts using it fall back to DejaVu Sans."
 msgstr "Font smazán. Texty, které ho používaly, se vykreslí písmem DejaVu Sans."
 
-#: src/Admin/TemplatesPage.php:381
+#: src/Admin/TemplatesPage.php:395
 msgid "New template"
 msgstr "Nová šablona"
 
-#: src/Admin/TemplatesRest.php:114
+#: src/Admin/TemplatesRest.php:119
 msgid "Template not found."
 msgstr "Šablona neexistuje."
 
-#: src/Admin/TemplatesRest.php:160
+#: src/Admin/TemplatesRest.php:167
 msgid "Font not found."
 msgstr "Font neexistuje."
 
@@ -872,8 +882,9 @@ msgid "%1$d of %2$d left (%3$d used, %4$d reserved)"
 msgstr "zbývá %1$d z %2$d (načerpáno %3$d, rezervováno %4$d)"
 
 #: src/Admin/VouchersPage.php:183
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:37
+#: build/template-editor/index.js:5
+#: src-js/template-editor/model.js:152
+#: src-js/template-editor/model.js:153
 msgid "Price"
 msgstr "Cena"
 
@@ -1033,8 +1044,6 @@ msgid "Valid until %s"
 msgstr "Platí do %s"
 
 #: src/Cart/RecipientField.php:30
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:33
 msgid "Recipient"
 msgstr "Pro koho"
 
@@ -1066,16 +1075,19 @@ msgstr[1] "%d měsíce"
 msgstr[2] "%d měsíců"
 
 #. translators: {recipient} is a placeholder, keep it.
-#: src/Plugin.php:191
+#: src/Plugin.php:193
 msgid "for {recipient}"
 msgstr "pro {recipient}"
 
 #. translators: {valid_until} is a placeholder, keep it.
-#: src/Plugin.php:193
+#. translators: keep {valid_until}, it is replaced by the date.
+#: src/Plugin.php:195
+#: build/template-editor/index.js:3
+#: src-js/template-editor/model.js:138
 msgid "Valid until {valid_until}"
 msgstr "Platí do {valid_until}"
 
-#: src/Plugin.php:196
+#: src/Plugin.php:198
 msgctxt "PDF file name"
 msgid "voucher"
 msgstr "poukaz"
@@ -1155,8 +1167,6 @@ msgid "For these payment methods the PDF goes to the shop to print instead of to
 msgstr "U těchto platebních metod jde PDF obchodu k tisku místo zákazníkovi."
 
 #: src/Settings/SettingsPage.php:177
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:39
 msgid "Shop name"
 msgstr "Název obchodu"
 
@@ -1569,358 +1579,642 @@ msgid "Cannot copy"
 msgstr "Nelze kopírovat"
 
 #: build/template-editor/index.js:1
-#: src-js/template-editor/App.js:504
-#: src-js/template-editor/Canvas.js:51
-#: src-js/template-editor/Inspector.js:442
-msgid "Image"
-msgstr "Obrázek"
+#: src-js/template-editor/model.js:87
+#: src-js/template-editor/model.js:88
+msgid "Title"
+msgstr "Nadpis"
 
 #: build/template-editor/index.js:1
-#: src-js/template-editor/App.js:478
-#: src-js/template-editor/Inspector.js:124
-msgid "Choose image"
-msgstr "Vybrat obrázek"
+#: src-js/template-editor/model.js:95
+msgid "Service (product name)"
+msgstr "Služba (název produktu)"
 
 #: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:145
-msgid "Format"
-msgstr "Formát"
+#: src-js/template-editor/model.js:107
+#: src-js/template-editor/model.js:108
+msgid "Dedication"
+msgstr "Věnování"
 
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:147
-msgid "Page size"
-msgstr "Velikost stránky"
+#: build/template-editor/index.js:3
+#: src-js/template-editor/model.js:143
+#: src-js/template-editor/model.js:144
+msgid "Number of entries"
+msgstr "Počet vstupů"
 
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:157
-msgid "Orientation"
-msgstr "Orientace"
+#. translators: keep {entries}, it is replaced by the number.
+#: build/template-editor/index.js:5
+#: src-js/template-editor/model.js:146
+msgid "Entries: {entries}"
+msgstr "Vstupů: {entries}"
 
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:162
-msgid "Portrait"
-msgstr "Na výšku"
-
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:166
-msgid "Landscape"
-msgstr "Na šířku"
-
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:177
-msgid "Front side"
-msgstr "Přední strana"
-
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:178
-msgid "Back side"
-msgstr "Zadní strana"
-
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:182
-msgid "Background color"
-msgstr "Barva pozadí"
-
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:190
-msgid "Background image"
-msgstr "Obrázek pozadí"
-
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:191
-msgid "PNG or JPEG covering the whole page, e.g. exported from your design."
-msgstr "PNG nebo JPEG přes celou stránku, třeba export z vašeho návrhu."
-
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:208
-msgid "Replace"
-msgstr "Nahradit"
-
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:209
-msgid "Choose"
-msgstr "Vybrat"
-
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:219
-msgid "Remove"
-msgstr "Odebrat"
-
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:36
-msgid "Issued on"
-msgstr "Vystaveno"
-
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:38
-msgid "Order number"
-msgstr "Číslo objednávky"
-
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:40
-msgid "Shop phone"
-msgstr "Telefon"
-
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:41
-msgid "Shop email"
-msgstr "E-mail"
-
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:42
-msgid "Shop address"
-msgstr "Adresa"
-
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:43
-msgid "Shop web"
-msgstr "Web"
-
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:44
-msgid "Booking link"
-msgstr "Odkaz na rezervace"
-
-#: build/template-editor/index.js:1
-#: src-js/template-editor/App.js:470
-#: src-js/template-editor/Inspector.js:251
-msgid "Text"
-msgstr "Text"
-
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:253
-#: src-js/template-editor/Inspector.js:428
-msgid "Content"
-msgstr "Obsah"
-
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:254
-msgid "Placeholders in braces are replaced with voucher data."
-msgstr "Symboly ve složených závorkách se nahradí údaji poukazu."
-
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:278
-msgid "Hide when a placeholder is empty"
-msgstr "Skrýt, když je symbol prázdný"
-
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:282
-msgid "For example \"for {recipient}\" when the customer left the name empty."
-msgstr "Například „pro {recipient}“, když zákazník jméno nevyplnil."
-
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:295
-msgid "Typography"
-msgstr "Písmo"
-
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:315
-msgid "Size"
-msgstr "Velikost"
-
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:335
-msgid "Letter spacing"
-msgstr "Prostrkání"
-
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:349
-msgid "Line height"
-msgstr "Výška řádku"
-
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:358
-msgid "Alignment"
-msgstr "Zarovnání"
-
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:367
-msgid "Center"
-msgstr "Na střed"
-
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:371
-msgid "Right"
-msgstr "Vpravo"
-
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:377
-msgid "Uppercase"
-msgstr "Velká písmena"
-
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:389
-#: src-js/template-editor/Inspector.js:435
-msgid "Color"
-msgstr "Barva"
-
-#: build/template-editor/index.js:1
-#: src-js/template-editor/App.js:512
-#: src-js/template-editor/Inspector.js:396
+#: build/template-editor/index.js:5
+#: src-js/template-editor/model.js:160
 msgid "QR code"
 msgstr "QR kód"
 
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:398
-msgid "QR code leads to"
-msgstr "QR kód vede na"
+#: build/template-editor/index.js:5
+#: src-js/template-editor/model.js:161
+msgid "Booking QR code"
+msgstr "QR kód na rezervaci"
 
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:416
+#: build/template-editor/index.js:5
+#: src-js/template-editor/model.js:166
+#: src-js/template-editor/model.js:167
 msgid "Custom text"
 msgstr "Vlastní text"
 
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:452
-msgid "Replace image"
-msgstr "Nahradit obrázek"
+#: build/template-editor/index.js:5
+#: src-js/template-editor/model.js:168
+msgid "Your text"
+msgstr "Váš text"
 
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:456
-msgid "Position and size"
-msgstr "Pozice a velikost"
+#: build/template-editor/index.js:5
+#: build/template-editor/index.js:9
+#: src-js/template-editor/labels.js:47
+#: src-js/template-editor/model.js:177
+#: src-js/template-editor/model.js:178
+msgid "Image"
+msgstr "Obrázek"
 
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:475
+#: build/template-editor/index.js:5
+#: src-js/template-editor/Canvas.js:324
+msgid "Voucher page"
+msgstr "Strana poukazu"
+
+#: build/template-editor/index.js:5
+#: src-js/template-editor/Canvas.js:405
+msgid "What should this region print?"
+msgstr "Co má tato oblast tisknout?"
+
+#: build/template-editor/index.js:5
+#: src-js/template-editor/Canvas.js:424
+msgid "Cancel"
+msgstr "Zrušit"
+
+#: build/template-editor/index.js:5
+#: src-js/template-editor/labels.js:16
+msgid "A5 landscape"
+msgstr "A5 na šířku"
+
+#: build/template-editor/index.js:5
+#: src-js/template-editor/labels.js:17
+msgid "DL envelope"
+msgstr "DL obálka"
+
+#: build/template-editor/index.js:5
+#: src-js/template-editor/labels.js:18
+msgid "A4 portrait"
+msgstr "A4 na výšku"
+
+#. translators: 1: paper size such as A6, 2: orientation.
+#: build/template-editor/index.js:6
+#: src-js/template-editor/labels.js:24
+#, js-format
+msgid "%1$s %2$s"
+msgstr "%1$s %2$s"
+
+#: build/template-editor/index.js:6
+#: src-js/template-editor/labels.js:27
+msgid "landscape"
+msgstr "na šířku"
+
+#: build/template-editor/index.js:6
+#: src-js/template-editor/labels.js:28
+msgid "portrait"
+msgstr "na výšku"
+
+#: build/template-editor/index.js:6
+#: src-js/template-editor/labels.js:88
+msgid "The sample has no value here, so the region stays empty."
+msgstr "Ukázka tu nemá žádnou hodnotu, oblast proto zůstane prázdná."
+
+#. translators: %s: smallest font size in points.
+#: build/template-editor/index.js:7
+#: src-js/template-editor/labels.js:96
+#, js-format
+msgid "The text does not fit even at %s pt and is cut. Make the region bigger or lower the smallest size."
+msgstr "Text se nevejde ani při %s pt a je zkrácený. Zvětšete oblast nebo snižte nejmenší velikost."
+
+#. translators: 1: largest size, 2: used size, 3: number of lines.
+#: build/template-editor/index.js:8
+#: src-js/template-editor/labels.js:107
+#, js-format
+msgid "The text is longer, so it shrank from %1$s to %2$s pt on %3$d line. It still fits."
+msgid_plural "The text is longer, so it shrank from %1$s to %2$s pt and wraps to %3$d lines. It still fits."
+msgstr[0] "Text je delší, proto se zmenšil z %1$s na %2$s pt na %3$d řádek. Pořád se vejde."
+msgstr[1] "Text je delší, proto se zmenšil z %1$s na %2$s pt a zalomí se na %3$d řádky. Pořád se vejde."
+msgstr[2] "Text je delší, proto se zmenšil z %1$s na %2$s pt a zalomí se na %3$d řádků. Pořád se vejde."
+
+#. translators: 1: font size, 2: number of lines.
+#: build/template-editor/index.js:9
+#: src-js/template-editor/labels.js:120
+#, js-format
+msgid "The text fits at the full size of %1$s pt on %2$d line."
+msgid_plural "The text fits at the full size of %1$s pt on %2$d lines."
+msgstr[0] "Text se vejde v plné velikosti %1$s pt na %2$d řádek."
+msgstr[1] "Text se vejde v plné velikosti %1$s pt na %2$d řádky."
+msgstr[2] "Text se vejde v plné velikosti %1$s pt na %2$d řádků."
+
+#: build/template-editor/index.js:9
+#: src-js/template-editor/media.js:11
+msgid "Choose a JPG or PNG photo."
+msgstr "Vyberte fotku ve formátu JPG nebo PNG."
+
+#: build/template-editor/index.js:9
+#: src-js/template-editor/media.js:42
+msgid "Voucher photo"
+msgstr "Fotka poukazu"
+
+#: build/template-editor/index.js:9
+#: src-js/template-editor/media.js:43
+msgid "Use this photo"
+msgstr "Použít tuto fotku"
+
+#: build/template-editor/index.js:9
+#: src-js/template-editor/Sidebar.js:19
+msgid "Center"
+msgstr "Na střed"
+
+#: build/template-editor/index.js:9
+#: src-js/template-editor/Sidebar.js:22
+msgid "Right"
+msgstr "Vpravo"
+
+#: build/template-editor/index.js:9
+#: src-js/template-editor/Sidebar.js:25
+msgid "Top"
+msgstr "Nahoru"
+
+#: build/template-editor/index.js:9
+#: src-js/template-editor/Sidebar.js:26
+msgid "Middle"
+msgstr "Na střed"
+
+#: build/template-editor/index.js:9
+#: src-js/template-editor/Sidebar.js:27
+msgid "Bottom"
+msgstr "Dolů"
+
+#: build/template-editor/index.js:9
+#: src-js/template-editor/Sidebar.js:114
+msgid "Black"
+msgstr "Černá"
+
+#: build/template-editor/index.js:9
+#: src-js/template-editor/Sidebar.js:115
+msgid "Magenta"
+msgstr "Purpurová"
+
+#: build/template-editor/index.js:9
+#: src-js/template-editor/Sidebar.js:116
+msgid "Dark grey"
+msgstr "Tmavě šedá"
+
+#: build/template-editor/index.js:9
+#: src-js/template-editor/Sidebar.js:117
+msgid "White"
+msgstr "Bílá"
+
+#: build/template-editor/index.js:9
+#: src-js/template-editor/Sidebar.js:122
+msgid "Colour"
+msgstr "Barva"
+
+#: build/template-editor/index.js:9
+#: src-js/template-editor/Sidebar.js:143
+#: src-js/template-editor/Sidebar.js:144
+msgid "Custom colour"
+msgstr "Vlastní barva"
+
+#: build/template-editor/index.js:9
+#: src-js/template-editor/Sidebar.js:161
+msgid "Regions"
+msgstr "Oblasti"
+
+#: build/template-editor/index.js:9
+#: src-js/template-editor/Sidebar.js:163
+msgid "+ Add"
+msgstr "+ Přidat"
+
+#: build/template-editor/index.js:9
+#: src-js/template-editor/Sidebar.js:168
+msgid "No regions yet. Drag over the photo to draw one."
+msgstr "Zatím tu nejsou žádné oblasti. Novou nakreslíte tažením přes fotku."
+
+#: build/template-editor/index.js:9
+#: src-js/template-editor/labels.js:44
+msgid "QR"
+msgstr "QR"
+
+#: build/template-editor/index.js:9
+#: src-js/template-editor/labels.js:51
+msgid "hidden, no value"
+msgstr "skrytá, bez hodnoty"
+
+#: build/template-editor/index.js:9
+#: src-js/template-editor/labels.js:57
+msgid "does not fit"
+msgstr "nevejde se"
+
+#. translators: %s: font size in points.
+#: build/template-editor/index.js:10
+#: src-js/template-editor/labels.js:65
+#, js-format
+msgid "shrunk to %s pt"
+msgstr "zmenšeno na %s pt"
+
+#. translators: %s: font size in points.
+#: build/template-editor/index.js:12
+#: src-js/template-editor/labels.js:73
+#, js-format
+msgid "%s pt"
+msgstr "%s pt"
+
+#: build/template-editor/index.js:12
+#: src-js/template-editor/Sidebar.js:235
+#: src-js/template-editor/Sidebar.js:236
+msgid "Delete region"
+msgstr "Smazat oblast"
+
+#: build/template-editor/index.js:12
+#: src-js/template-editor/Sidebar.js:245
+msgid "What it prints"
+msgstr "Co tiskne"
+
+#: build/template-editor/index.js:12
+#: src-js/template-editor/Sidebar.js:268
+msgid "Text"
+msgstr "Text"
+
+#: build/template-editor/index.js:12
+#: src-js/template-editor/Sidebar.js:280
+msgid "Values in braces such as {code} are filled in from the voucher."
+msgstr "Hodnoty ve složených závorkách, například {code}, se doplní z poukazu."
+
+#: build/template-editor/index.js:12
+#: src-js/template-editor/Sidebar.js:291
+msgid "X mm"
+msgstr "X mm"
+
+#: build/template-editor/index.js:12
+#: src-js/template-editor/Sidebar.js:297
+msgid "Y mm"
+msgstr "Y mm"
+
+#: build/template-editor/index.js:12
+#: src-js/template-editor/Sidebar.js:303
 msgid "Width"
 msgstr "Šířka"
 
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:483
+#: build/template-editor/index.js:12
+#: src-js/template-editor/Sidebar.js:311
 msgid "Height"
 msgstr "Výška"
 
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:499
-msgid "Center horizontally"
-msgstr "Na střed vodorovně"
+#: build/template-editor/index.js:12
+#: src-js/template-editor/Sidebar.js:343
+msgid "Missing font"
+msgstr "Chybějící font"
 
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:508
-msgid "Center vertically"
-msgstr "Na střed svisle"
+#: build/template-editor/index.js:12
+#: src-js/template-editor/Sidebar.js:355
+msgid "Upload your own…"
+msgstr "Nahrát vlastní…"
 
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:512
-msgid "Quick width"
-msgstr "Rychlá šířka"
+#: build/template-editor/index.js:12
+#: src-js/template-editor/Sidebar.js:376
+msgid "Regular"
+msgstr "Normální"
 
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:522
-msgid "Element"
-msgstr "Prvek"
+#: build/template-editor/index.js:12
+#: src-js/template-editor/Sidebar.js:379
+msgid "Bold"
+msgstr "Tučné"
 
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:530
-msgid "Forward"
-msgstr "Dopředu"
+#: build/template-editor/index.js:12
+#: src-js/template-editor/Sidebar.js:387
+msgid "Font size"
+msgstr "Velikost písma"
 
-#: build/template-editor/index.js:1
-#: src-js/template-editor/Inspector.js:538
-msgid "Backward"
-msgstr "Dozadu"
+#: build/template-editor/index.js:12
+#: src-js/template-editor/Sidebar.js:392
+msgid "from"
+msgstr "od"
 
-#: build/template-editor/index.js:1
-#: src-js/template-editor/App.js:240
+#: build/template-editor/index.js:12
+#: src-js/template-editor/Sidebar.js:422
+msgid "pt"
+msgstr "pt"
+
+#: build/template-editor/index.js:12
+#: src-js/template-editor/Sidebar.js:438
+msgid "Horizontal"
+msgstr "Vodorovně"
+
+#: build/template-editor/index.js:12
+#: src-js/template-editor/Sidebar.js:444
+msgid "Vertical"
+msgstr "Svisle"
+
+#: build/template-editor/index.js:12
+#: src-js/template-editor/Sidebar.js:458
+msgid "More text settings"
+msgstr "Další nastavení textu"
+
+#: build/template-editor/index.js:12
+#: src-js/template-editor/Sidebar.js:463
+msgid "Letter spacing (pt)"
+msgstr "Prostrkání (pt)"
+
+#: build/template-editor/index.js:12
+#: src-js/template-editor/Sidebar.js:477
+msgid "Line height"
+msgstr "Výška řádku"
+
+#: build/template-editor/index.js:12
+#: src-js/template-editor/Sidebar.js:501
+msgid "Capital letters"
+msgstr "Velká písmena"
+
+#: build/template-editor/index.js:12
+#: src-js/template-editor/Sidebar.js:514
+msgid "Leave empty when a value is missing"
+msgstr "Když hodnota chybí, nechat prázdné"
+
+#: build/template-editor/index.js:12
+#: src-js/template-editor/Sidebar.js:530
+msgid "The QR code leads to the short /rezervace address of the website, set in WooCommerce on the Vouchers tab. It keeps a 1 : 1 ratio and prints at least 18 mm."
+msgstr "QR kód vede na krátkou adresu webu /rezervace, nastavenou ve WooCommerce na záložce Poukazy. Drží poměr 1 : 1 a tiskne se nejméně 18 mm."
+
+#: build/template-editor/index.js:12
+#: src-js/template-editor/Sidebar.js:540
+msgid "Image from an older template. You can move it, resize it or delete it."
+msgstr "Obrázek ze starší šablony. Můžete ho posunout, změnit jeho velikost nebo ho smazat."
+
+#: build/template-editor/index.js:12
+#: src-js/template-editor/Sidebar.js:548
+msgid "Arrows move by 1 mm, with Shift by 5 mm. Delete removes the region."
+msgstr "Šipky posouvají o 1 mm, se Shiftem o 5 mm. Delete oblast smaže."
+
+#: build/template-editor/index.js:12
+#: src-js/template-editor/Sidebar.js:566
+msgid "Select a region on the photo or in the list. Drag over an empty spot of the photo to draw a new one."
+msgstr "Vyberte oblast na fotce nebo v seznamu. Novou nakreslíte tažením přes prázdné místo fotky."
+
+#: build/template-editor/index.js:12
+#: src-js/template-editor/Sidebar.js:575
+msgid "Crop horizontally"
+msgstr "Ořez vodorovně"
+
+#: build/template-editor/index.js:12
+#: src-js/template-editor/Sidebar.js:593
+msgid "Crop vertically"
+msgstr "Ořez svisle"
+
+#: build/template-editor/index.js:12
+#: src-js/template-editor/PhotoCrop.js:53
+msgid "Drag to move the crop"
+msgstr "Tažením posunete ořez"
+
+#: build/template-editor/index.js:12
+#: src-js/template-editor/Start.js:36
+msgid "The photo could not be uploaded."
+msgstr "Fotku se nepodařilo nahrát."
+
+#. translators: 1: width in px, 2: height in px, 3: resolution in DPI.
+#: build/template-editor/index.js:13
+#: src-js/template-editor/Start.js:81
+#, js-format
+msgid "Photo %1$d × %2$d px, %3$d DPI"
+msgstr "Fotka %1$d × %2$d px, %3$d DPI"
+
+#. translators: 1: width in px, 2: height in px.
+#: build/template-editor/index.js:14
+#: src-js/template-editor/Start.js:94
+#, js-format
+msgid "The photo is small and will look blurry in print. Use at least %1$d × %2$d px."
+msgstr "Fotka je malá a v tisku bude rozmazaná. Použijte alespoň %1$d × %2$d px."
+
+#: build/template-editor/index.js:14
+#: src-js/template-editor/Start.js:124
+msgid "Drop the voucher photo here"
+msgstr "Sem přetáhněte fotku poukazu"
+
+#: build/template-editor/index.js:14
+#: src-js/template-editor/Start.js:130
+msgid "A finished voucher design without the texts that change (name, code, validity). You then click those in as regions."
+msgstr "Hotový návrh poukazu bez textů, které se mění (jméno, kód, platnost). Ty pak naklikáte jako oblasti."
+
+#: build/template-editor/index.js:14
+#: src-js/template-editor/Start.js:148
+msgid "Choose another photo"
+msgstr "Vybrat jinou fotku"
+
+#: build/template-editor/index.js:14
+#: src-js/template-editor/Start.js:149
+msgid "Choose from computer"
+msgstr "Vybrat z počítače"
+
+#: build/template-editor/index.js:14
+#: src-js/template-editor/Start.js:157
+msgid "or choose from the media library"
+msgstr "nebo vybrat z knihovny médií"
+
+#: build/template-editor/index.js:14
+#: src-js/template-editor/Start.js:178
+msgid "JPG or PNG, ideally 300 DPI. We will warn you if a smaller photo would be blurry in print."
+msgstr "JPG nebo PNG, ideálně 300 DPI. Když bude menší fotka v tisku rozmazaná, upozorníme vás."
+
+#: build/template-editor/index.js:14
+#: src-js/template-editor/Start.js:186
+msgid "Uploading…"
+msgstr "Nahrávám…"
+
+#: build/template-editor/index.js:14
+#: src-js/template-editor/Start.js:243
+msgid "New voucher template"
+msgstr "Nová šablona poukazu"
+
+#: build/template-editor/index.js:14
+#: src-js/template-editor/Start.js:262
+msgid "Format"
+msgstr "Formát"
+
+#. translators: 1: width in mm, 2: height in mm, 3: width in px, 4: height in px.
+#: build/template-editor/index.js:15
+#: src-js/template-editor/Start.js:286
+#, js-format
+msgid "%1$s × %2$s mm, %3$d × %4$d px"
+msgstr "%1$s × %2$s mm, %3$d × %4$d px"
+
+#: build/template-editor/index.js:15
+#: src-js/template-editor/Start.js:300
+msgid "If the photo does not have the exact proportions, we show the crop and you can move it."
+msgstr "Když fotka nemá přesně tento poměr stran, ukážeme ořez a můžete ho posunout."
+
+#: build/template-editor/index.js:15
+#: src-js/template-editor/Start.js:307
+msgid "Back side"
+msgstr "Zadní strana"
+
+#: build/template-editor/index.js:15
+#: src-js/template-editor/Start.js:309
+msgid "Optionally a second photo, for example with the terms. You can draw regions on it too."
+msgstr "Volitelně druhá fotka, třeba s podmínkami. I na ni můžete kreslit oblasti."
+
+#: build/template-editor/index.js:15
+#: src-js/template-editor/Start.js:329
+msgid "Remove the back side"
+msgstr "Odebrat zadní stranu"
+
+#: build/template-editor/index.js:15
+#: src-js/template-editor/Start.js:342
+msgid "Continue to regions"
+msgstr "Pokračovat na oblasti"
+
+#: build/template-editor/index.js:15
+#: src-js/template-editor/App.js:218
 msgid "Template saved. New vouchers will use this version, issued ones keep theirs."
 msgstr "Šablona uložena. Nové poukazy použijí tuto verzi, vystavené si nechají svou."
 
-#: build/template-editor/index.js:1
-#: src-js/template-editor/App.js:258
+#: build/template-editor/index.js:15
+#: src-js/template-editor/App.js:236
 msgid "Saving failed."
 msgstr "Uložení selhalo."
 
-#: build/template-editor/index.js:1
-#: src-js/template-editor/App.js:337
-msgid "Front"
-msgstr "Přední"
-
-#: build/template-editor/index.js:1
-#: src-js/template-editor/App.js:338
-msgid "Back"
-msgstr "Zadní"
-
-#: build/template-editor/index.js:1
-#: src-js/template-editor/App.js:355
+#: build/template-editor/index.js:15
+#: src-js/template-editor/App.js:393
 msgid "Template name"
 msgstr "Název šablony"
 
-#: build/template-editor/index.js:1
-#: src-js/template-editor/App.js:365
-msgid "Undo"
-msgstr "Zpět"
+#: build/template-editor/index.js:15
+#: src-js/template-editor/App.js:403
+msgid "Unsaved changes"
+msgstr "Neuložené změny"
 
-#: build/template-editor/index.js:1
-#: src-js/template-editor/App.js:371
-msgid "Redo"
-msgstr "Znovu"
-
-#: build/template-editor/index.js:1
-#: src-js/template-editor/App.js:281
+#: build/template-editor/index.js:15
+#: src-js/template-editor/App.js:259
 msgid "Preview failed."
 msgstr "Náhled selhal."
 
-#: build/template-editor/index.js:1
-#: src-js/template-editor/App.js:381
-msgid "Preview PDF"
+#: build/template-editor/index.js:15
+#: build/template-editor/index.js:16
+#: src-js/template-editor/App.js:415
+#: src-js/template-editor/App.js:711
+msgid "PDF preview"
 msgstr "Náhled PDF"
 
-#: build/template-editor/index.js:1
-#: src-js/template-editor/App.js:390
-msgid "Save"
-msgstr "Uložit"
+#: build/template-editor/index.js:15
+#: src-js/template-editor/App.js:424
+msgid "Save template"
+msgstr "Uložit šablonu"
 
-#: build/template-editor/index.js:1
-#: src-js/template-editor/App.js:391
-msgid "Saved"
-msgstr "Uloženo"
+#: build/template-editor/index.js:15
+#: src-js/template-editor/App.js:439
+msgid "Close"
+msgstr "Zavřít"
 
-#: build/template-editor/index.js:1
-#: src-js/template-editor/App.js:438
-msgid "Add back side"
-msgstr "Přidat zadní stranu"
+#: build/template-editor/index.js:15
+#: src-js/template-editor/App.js:447
+#: src-js/template-editor/App.js:451
+msgid "Replace photo"
+msgstr "Vyměnit fotku"
 
-#: build/template-editor/index.js:1
-#: src-js/template-editor/App.js:456
-msgid "Remove back side"
-msgstr "Odebrat zadní stranu"
+#: build/template-editor/index.js:15
+#: src-js/template-editor/App.js:454
+#: src-js/template-editor/App.js:459
+msgid "Draw a region"
+msgstr "Nakreslit oblast"
 
-#: build/template-editor/index.js:1
-#: src-js/template-editor/App.js:517
+#: build/template-editor/index.js:15
+#: src-js/template-editor/App.js:463
+msgid "Undo"
+msgstr "Zpět"
+
+#: build/template-editor/index.js:15
+#: src-js/template-editor/App.js:469
+msgid "Redo"
+msgstr "Znovu"
+
+#: build/template-editor/index.js:15
+#: src-js/template-editor/App.js:476
+#: src-js/template-editor/App.js:481
 msgid "Sample data"
 msgstr "Ukázková data"
 
-#: build/template-editor/index.js:1
-#: src-js/template-editor/App.js:528
+#: build/template-editor/index.js:15
+#: src-js/template-editor/App.js:487
+msgid "Short"
+msgstr "Krátká"
+
+#: build/template-editor/index.js:15
+#: src-js/template-editor/App.js:488
+msgid "Long"
+msgstr "Dlouhá"
+
+#: build/template-editor/index.js:15
+#: src-js/template-editor/App.js:505
+msgid "Page"
+msgstr "Strana"
+
+#: build/template-editor/index.js:15
+#: src-js/template-editor/App.js:519
+msgid "Front"
+msgstr "Přední"
+
+#: build/template-editor/index.js:15
+#: src-js/template-editor/App.js:520
+msgid "Back"
+msgstr "Zadní"
+
+#: build/template-editor/index.js:15
+#: src-js/template-editor/App.js:540
+msgid "Show regions"
+msgstr "Zobrazit oblasti"
+
+#: build/template-editor/index.js:15
+#: src-js/template-editor/App.js:546
 msgid "Zoom out"
 msgstr "Oddálit"
 
-#: build/template-editor/index.js:1
-#: src-js/template-editor/App.js:539
+#: build/template-editor/index.js:15
+#: src-js/template-editor/App.js:563
 msgid "Zoom in"
 msgstr "Přiblížit"
 
-#: build/template-editor/index.js:1
-#: src-js/template-editor/App.js:563
-msgid "Drag to move, handles resize. Arrows nudge by 0.5 mm, with Shift by 5 mm. Hold Alt to move without snapping."
-msgstr "Prvky přesouvejte tažením, úchyty mění velikost. Šipky posouvají o 0,5 mm, se Shiftem o 5 mm. S klávesou Alt se nepřichytávají."
+#. translators: 1: width in px, 2: height in px, 3: resolution in DPI.
+#: build/template-editor/index.js:16
+#: src-js/template-editor/App.js:605
+#, js-format
+msgid "photo %1$d × %2$d px, %3$d DPI"
+msgstr "fotka %1$d × %2$d px, %3$d DPI"
+
+#: build/template-editor/index.js:16
+#: src-js/template-editor/App.js:614
+msgid "(blurry in print)"
+msgstr "(v tisku rozmazaná)"
+
+#: build/template-editor/index.js:16
+#: src-js/template-editor/App.js:640
+msgid "Click a region to edit it. Drag over an empty spot of the photo to draw a new one."
+msgstr "Kliknutím oblast upravíte. Novou nakreslíte tažením přes prázdné místo fotky."
 
 #. translators: %s: template name.
-#: build/template-editor/index.js:1
-#: src-js/template-editor/App.js:615
+#: build/template-editor/index.js:16
+#: src-js/template-editor/App.js:686
 #, js-format
 msgid "Preview of %s"
 msgstr "Náhled šablony %s"
 
-#: build/template-editor/index.js:1
-#: src-js/template-editor/App.js:626
-msgid "Real PDF with sample data, exactly as customers will get it."
-msgstr "Skutečné PDF s ukázkovými údaji, přesně jak ho dostanou zákazníci."
+#: build/template-editor/index.js:16
+#: src-js/template-editor/App.js:701
+msgid "Real PDF with the long sample data, exactly as customers will get it."
+msgstr "Skutečné PDF s dlouhými ukázkovými údaji, přesně jak ho dostanou zákazníci."
 
-#: build/template-editor/index.js:1
-#: src-js/template-editor/App.js:632
-msgid "PDF preview"
-msgstr "Náhled PDF"
+#: build/template-editor/index.js:16
+#: src-js/template-editor/App.js:705
+msgid "Real PDF with the short sample data, exactly as customers will get it."
+msgstr "Skutečné PDF s krátkými ukázkovými údaji, přesně jak ho dostanou zákazníci."
 
 #: blocks/order-payment/block.json
 msgctxt "block title"

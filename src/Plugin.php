@@ -51,6 +51,7 @@ use Vvoleman\Vouchers\Infrastructure\WordPress\CustomFonts;
 use Vvoleman\Vouchers\Infrastructure\WordPress\Storage;
 use Vvoleman\Vouchers\Infrastructure\WordPress\WpFormats;
 use Vvoleman\Vouchers\Infrastructure\WordPress\WpImageSource;
+use Vvoleman\Vouchers\Infrastructure\Pdf\TtfGlyphMetrics;
 use Vvoleman\Vouchers\Infrastructure\WordPress\WpShopProfile;
 use Vvoleman\Vouchers\Settings\IssuanceOptions;
 use Vvoleman\Vouchers\Settings\SiteOptions;
@@ -134,7 +135,7 @@ final class Plugin {
 			$search     = new DbVoucherSearch( new WpdbDatabase( self::wpdb() ) );
 			$services[] = new VouchersPage( $container, $search, FILE );
 			$services[] = new ExportPage( $search, $container->ports->clock );
-			$services[] = new TemplatesPage( $container, $fonts, new CustomFonts(), FILE );
+			$services[] = new TemplatesPage( $container, $fonts, new CustomFonts(), new TtfGlyphMetrics( $fonts ), FILE );
 		}
 
 		foreach ( $services as $service ) {
@@ -181,7 +182,7 @@ final class Plugin {
 				$options,
 				new DbTemplateRepository( $db ),
 				new WcTemplateUsage( $options ),
-				new LazyRenderer( static fn(): DompdfRenderer => new DompdfRenderer( $fonts, new WpImageSource(), Storage::dir( 'cache' ) ) ),
+				new LazyRenderer( static fn(): DompdfRenderer => new DompdfRenderer( $fonts, new WpImageSource(), new TtfGlyphMetrics( $fonts ), Storage::dir( 'cache' ) ) ),
 				new WpShopProfile( $site ),
 				$formats,
 				new WcVoucherMailer( $formats ),

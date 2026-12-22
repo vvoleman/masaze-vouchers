@@ -19,12 +19,16 @@ final readonly class Page {
 	 * @param list<Element> $elements         Prvky v pořadí vykreslení (pozdější jsou nahoře).
 	 * @param string        $background_color Barva pozadí #rrggbb.
 	 * @param int|null      $background_image Obrázek pozadí z knihovny médií.
+	 * @param float         $focus_x          Ořez fotky s jiným poměrem stran: 0 = levý okraj, 0,5 = střed, 1 = pravý okraj.
+	 * @param float         $focus_y          Totéž svisle (0 = horní okraj).
 	 * @throws InvalidValue Když je prvků příliš mnoho.
 	 */
 	public function __construct(
 		public array $elements = array(),
 		public string $background_color = '#ffffff',
 		public ?int $background_image = null,
+		public float $focus_x = 0.5,
+		public float $focus_y = 0.5,
 	) {
 		Input::assert_color( $background_color );
 		if ( count( $elements ) > self::MAX_ELEMENTS ) {
@@ -43,7 +47,13 @@ final readonly class Page {
 			}
 			$elements[] = Element::from_array( $element );
 		}
-		return new self( $elements, Input::color( $data, 'background_color', '#ffffff' ), Input::id( $data, 'background_image' ) );
+		return new self(
+			$elements,
+			Input::color( $data, 'background_color', '#ffffff' ),
+			Input::id( $data, 'background_image' ),
+			Input::number( $data, 'focus_x', 0, 1, 0.5 ),
+			Input::number( $data, 'focus_y', 0, 1, 0.5 ),
+		);
 	}
 
 	/**
@@ -53,6 +63,8 @@ final readonly class Page {
 		return array(
 			'background_color' => $this->background_color,
 			'background_image' => $this->background_image,
+			'focus_x'          => $this->focus_x,
+			'focus_y'          => $this->focus_y,
 			'elements'         => array_map( static fn( Element $e ): array => $e->to_array(), $this->elements ),
 		);
 	}

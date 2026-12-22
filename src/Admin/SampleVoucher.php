@@ -28,6 +28,26 @@ final class SampleVoucher {
 	 * @param bool             $pass     Permanentka (ukáže počet vstupů).
 	 */
 	public static function create( IssuanceSettings $settings, Clock $clock, bool $pass = false ): Voucher {
+		return self::build( $settings, $clock, $pass, ServiceSnapshot::of( __( 'Thai oil massage', 'vvoleman-vouchers' ), __( '60 min', 'vvoleman-vouchers' ) ), __( 'Jane Doe', 'vvoleman-vouchers' ) );
+	}
+
+	/**
+	 * Permanentka s nejdelšími texty, jaké se v praxi objeví (kontrola, že se text vejde).
+	 *
+	 * @param IssuanceSettings $settings Formát kódu a platnost.
+	 * @param Clock            $clock    Čas.
+	 */
+	public static function long( IssuanceSettings $settings, Clock $clock ): Voucher {
+		return self::build(
+			$settings,
+			$clock,
+			true,
+			ServiceSnapshot::of( __( 'Thai aromatherapy full body massage with hot herbal compresses', 'vvoleman-vouchers' ), __( '90 minutes', 'vvoleman-vouchers' ) ),
+			__( 'For dear Jane Doe for her 30th birthday, from Petra', 'vvoleman-vouchers' )
+		);
+	}
+
+	private static function build( IssuanceSettings $settings, Clock $clock, bool $pass, ServiceSnapshot $service, string $recipient ): Voucher {
 		return new Voucher(
 			null,
 			( new CodeGenerator( $settings->code_format() ) )->generate(),
@@ -36,8 +56,8 @@ final class SampleVoucher {
 			VoucherStatus::Active,
 			$clock->now(),
 			$settings->default_validity()->expires_on( $clock->today() ),
-			ServiceSnapshot::of( __( 'Thai oil massage', 'vvoleman-vouchers' ), __( '60 min', 'vvoleman-vouchers' ) ),
-			Recipient::from_input( __( 'Jane Doe', 'vvoleman-vouchers' ) ),
+			$service,
+			Recipient::from_input( $recipient ),
 			Money::of( 129000, get_woocommerce_currency() ),
 			VoucherSource::Manual,
 		);

@@ -3,6 +3,9 @@
  * Definice vzhledu poukazu: formát, orientace a jedna nebo dvě strany.
  * Ukládá se jako JSON v neměnné revizi šablony.
  *
+ * Schéma 2 přidalo druh oblasti (kind), nejmenší velikost písma (min_size) a svislé zarovnání (valign).
+ * Definice ve schématu 1 se načtou s výchozími hodnotami: text se nezmenšuje a je nahoře.
+ *
  * @package Vvoleman\Vouchers
  */
 
@@ -15,7 +18,7 @@ use Vvoleman\Vouchers\Domain\Exception\InvalidValue;
 
 final readonly class TemplateDefinition {
 
-	public const SCHEMA = 1;
+	public const SCHEMA = 2;
 
 	/**
 	 * @param PageSize    $size        Formát.

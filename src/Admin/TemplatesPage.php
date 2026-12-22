@@ -15,9 +15,14 @@ use Vvoleman\Vouchers\Container;
 use Vvoleman\Vouchers\Contracts\Hookable;
 use Vvoleman\Vouchers\Domain\Exception\TemplateInUse;
 use Vvoleman\Vouchers\Domain\Exception\VoucherException;
+use Vvoleman\Vouchers\Domain\Template\Orientation;
+use Vvoleman\Vouchers\Domain\Template\PageSize;
 use Vvoleman\Vouchers\Domain\Template\Placeholders;
 use Vvoleman\Vouchers\Domain\Template\Template;
 use Vvoleman\Vouchers\Domain\Template\TemplateDefinition;
+use Vvoleman\Vouchers\Domain\Template\Text\FaceChooser;
+use Vvoleman\Vouchers\Infrastructure\Pdf\HtmlLayout;
+use Vvoleman\Vouchers\Infrastructure\Pdf\TtfGlyphMetrics;
 use Vvoleman\Vouchers\Infrastructure\WordPress\CustomFonts;
 use Vvoleman\Vouchers\Settings\IssuanceOptions;
 
@@ -26,16 +31,25 @@ final readonly class TemplatesPage implements Hookable {
 	public const SLUG   = 'vvoleman-vouchers-templates';
 	public const ACTION = 'vvoleman_vouchers_templates';
 
+	/** Formáty nabízené při zakládání šablony. */
+	private const FORMATS = array(
+		'a5' => array( PageSize::A5, Orientation::Landscape ),
+		'dl' => array( PageSize::DL, Orientation::Landscape ),
+		'a4' => array( PageSize::A4, Orientation::Portrait ),
+	);
+
 	/**
 	 * @param Container    $container Služby.
 	 * @param FontLibrary  $fonts     Všechny fonty (přibalené i nahrané).
-	 * @param CustomFonts  $custom    Nahrané fonty.
-	 * @param string       $plugin_file Hlavní soubor pluginu (kvůli URL).
+	 * @param CustomFonts     $custom      Nahrané fonty.
+	 * @param TtfGlyphMetrics $metrics     Šířky znaků pro editor.
+	 * @param string          $plugin_file Hlavní soubor pluginu (kvůli URL).
 	 */
 	public function __construct(
 		private Container $container,
 		private FontLibrary $fonts,
 		private CustomFonts $custom,
+		private TtfGlyphMetrics $metrics,
 		private string $plugin_file,
 	) {}
 
@@ -157,7 +171,7 @@ final readonly class TemplatesPage implements Hookable {
 	}
 
 	private function render_fonts(): void {
-		echo '<h2>' . esc_html__( 'Fonts', 'vvoleman-vouchers' ) . '</h2>';
+		echo '<h2 id="vv-fonts">' . esc_html__( 'Fonts', 'vvoleman-vouchers' ) . '</h2>';
 		echo '<p class="description">' . esc_html__( 'Bundled fonts support Czech. Upload your own TTF (or OTF with TrueType outlines) for each weight you need.', 'vvoleman-vouchers' ) . '</p>';
 		echo '<table class="widefat striped" style="max-width:720px"><thead><tr><th>' . esc_html__( 'Font', 'vvoleman-vouchers' ) . '</th><th>' . esc_html__( 'Weight', 'vvoleman-vouchers' ) . '</th><th></th></tr></thead><tbody>';
 		foreach ( $this->fonts->faces() as $face ) {
@@ -355,34 +369,41 @@ final readonly class TemplatesPage implements Hookable {
 	}
 
 	/**
+	 * Data editoru: šablona (u nové null, editor začne výběrem fotky), formáty, ukázková data
+	 * a fonty i se šířkami znaků, aby editor sázel text stejně jako PDF.
+	 *
 	 * @return array<string, mixed>
 	 */
 	private function editor_data(): array {
-		$id           = (int) $this->editing();
-		$template     = $id > 0 ? $this->container->ports->templates->find( $id ) : null;
-		$definition   = null !== $template ? $this->container->manage_templates->definition_of( $template ) : null;
-		$definition ??= $this->container->template_resolver->definition( null );
-		$c            = $this->container;
-		$sample       = $c->documents->placeholders( SampleVoucher::create( $c->ports->issuance, $c->ports->clock ) );
-
-		$fonts = array();
-		foreach ( $this->fonts->faces() as $index => $face ) {
-			$fonts[] = array(
-				'index'  => $index,
-				'family' => $face->family,
-				'label'  => $face->label,
-				'weight' => $face->weight,
-				'italic' => $face->italic,
-				'url'    => $face->custom ? '' : $this->font_url( $face->path ),
+		$id         = (int) $this->editing();
+		$template   = $id > 0 ? $this->container->ports->templates->find( $id ) : null;
+		$definition = null !== $template ? $this->container->manage_templates->definition_of( $template ) : null;
+		$c          = $this->container;
+		$formats    = array();
+		foreach ( self::FORMATS as $key => [ $size, $orientation ] ) {
+			[ $width, $height ] = $size->dimensions( $orientation );
+			$formats[]          = array(
+				'id'          => $key,
+				'size'        => $size->value,
+				'orientation' => $orientation->value,
+				'width'       => $width,
+				'height'      => $height,
 			);
 		}
 		return array(
 			'id'           => null !== $template ? $template->id : null,
 			'name'         => null !== $template ? $template->name : __( 'New template', 'vvoleman-vouchers' ),
-			'definition'   => $definition->to_array(),
-			'images'       => $this->image_urls( $definition ),
-			'fonts'        => $fonts,
-			'placeholders' => array_combine( Placeholders::NAMES, array_map( static fn( string $name ): string => $sample->values[ $name ] ?? '', Placeholders::NAMES ) ),
+			'definition'   => $definition?->to_array(),
+			'images'       => null !== $definition ? $this->images( $definition ) : (object) array(),
+			'formats'      => $formats,
+			'samples'      => array(
+				'short' => $c->documents->placeholders( SampleVoucher::create( $c->ports->issuance, $c->ports->clock ) )->values,
+				'long'  => $c->documents->placeholders( SampleVoucher::long( $c->ports->issuance, $c->ports->clock ) )->values,
+			),
+			'placeholders' => Placeholders::NAMES,
+			'fallbackFont' => HtmlLayout::FALLBACK_FONT,
+			'boldFrom'     => FaceChooser::BOLD_FROM,
+			'canUpload'    => current_user_can( 'upload_files' ),
 			'listUrl'      => add_query_arg( 'page', self::SLUG, admin_url( 'admin.php' ) ),
 			'editUrl'      => add_query_arg(
 				array(
@@ -391,6 +412,47 @@ final readonly class TemplatesPage implements Hookable {
 				),
 				admin_url( 'admin.php' )
 			),
+		) + $this->font_data();
+	}
+
+	/**
+	 * Rodiny fontů, soubor pro každé místo rodiny (normal, bold, italic, bold_italic) podle
+	 * FaceChooser a šířky znaků těchto souborů.
+	 *
+	 * @return array{fonts: list<array{family: string, label: string}>, slots: array<string, array<string, int>>, faces: array<int, array<string, mixed>>}
+	 */
+	private function font_data(): array {
+		$all      = $this->fonts->faces();
+		$families = array();
+		$slots    = array();
+		$faces    = array();
+		foreach ( $all as $face ) {
+			$families[ $face->family ] ??= array(
+				'family' => $face->family,
+				'label'  => $face->label,
+			);
+		}
+		foreach ( array_keys( $families ) as $family ) {
+			foreach ( array( false, true ) as $bold ) {
+				foreach ( array( false, true ) as $italic ) {
+					$face  = FaceChooser::pick( $all, $family, $bold, $italic );
+					$index = null === $face ? false : array_search( $face, $all, true );
+					if ( null === $face || false === $index || ! is_readable( $face->path ) ) {
+						continue;
+					}
+					$slots[ $family ][ FaceChooser::slot( $bold, $italic ) ] = (int) $index;
+
+					$faces[ (int) $index ] ??= array(
+						'url'    => $face->custom ? '' : $this->font_url( $face->path ),
+						'widths' => $this->metrics->of_face( $face )->to_array(),
+					);
+				}
+			}
+		}
+		return array(
+			'fonts' => array_values( $families ),
+			'slots' => $slots,
+			'faces' => $faces,
 		);
 	}
 
@@ -400,18 +462,24 @@ final readonly class TemplatesPage implements Hookable {
 	}
 
 	/**
-	 * @return array<int, string>
+	 * Adresy a rozměry obrázků šablony (editor podle nich ořízne fotku stejně jako PDF).
+	 *
+	 * @return array<int, array{url: string, width: int, height: int}>
 	 */
-	private function image_urls( TemplateDefinition $definition ): array {
-		$urls = array();
+	private function images( TemplateDefinition $definition ): array {
+		$images = array();
 		foreach ( $definition->pages as $page ) {
 			foreach ( $page->image_ids() as $image_id ) {
-				$url = wp_get_attachment_image_url( $image_id, 'full' );
-				if ( false !== $url ) {
-					$urls[ $image_id ] = $url;
+				$source = wp_get_attachment_image_src( $image_id, 'full' );
+				if ( false !== $source ) {
+					$images[ $image_id ] = array(
+						'url'    => (string) $source[0],
+						'width'  => (int) $source[1],
+						'height' => (int) $source[2],
+					);
 				}
 			}
 		}
-		return $urls;
+		return $images;
 	}
 }

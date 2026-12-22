@@ -16,6 +16,7 @@ final readonly class Placeholders {
 		'code',
 		'service',
 		'variant',
+		'service_line',
 		'recipient',
 		'entries',
 		'valid_until',

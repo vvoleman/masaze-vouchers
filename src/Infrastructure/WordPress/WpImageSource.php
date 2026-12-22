@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Vvoleman\Vouchers\Infrastructure\WordPress;
 
+use Vvoleman\Vouchers\Infrastructure\Pdf\EmbeddedImage;
 use Vvoleman\Vouchers\Infrastructure\Pdf\ImageSource;
 
 final class WpImageSource implements ImageSource {
@@ -17,17 +18,17 @@ final class WpImageSource implements ImageSource {
 
 	private const TYPES = array( 'image/png', 'image/jpeg' );
 
-	/** @var array<int, string|null> */
+	/** @var array<int, EmbeddedImage|null> */
 	private array $cache = array();
 
-	public function data_uri( int $image_id ): ?string {
+	public function image( int $image_id ): ?EmbeddedImage {
 		if ( ! array_key_exists( $image_id, $this->cache ) ) {
 			$this->cache[ $image_id ] = $this->load( $image_id );
 		}
 		return $this->cache[ $image_id ];
 	}
 
-	private function load( int $image_id ): ?string {
+	private function load( int $image_id ): ?EmbeddedImage {
 		if ( 'attachment' !== get_post_type( $image_id ) ) {
 			return null;
 		}
@@ -41,6 +42,6 @@ final class WpImageSource implements ImageSource {
 			return null;
 		}
 		$content = file_get_contents( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- lokální soubor z knihovny médií.
-		return false === $content ? null : 'data:' . $type . ';base64,' . base64_encode( $content ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- data URI obrázku pro PDF.
+		return false === $content ? null : new EmbeddedImage( 'data:' . $type . ';base64,' . base64_encode( $content ), (int) $info[0], (int) $info[1] ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- data URI obrázku pro PDF.
 	}
 }

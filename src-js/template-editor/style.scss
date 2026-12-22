@@ -1,214 +1,1014 @@
-.vv-editor {
-	margin: 12px 20px 0 0;
+// Editor šablon poukazů podle schváleného návrhu: magenta #C2187A, rohy 6 px, Montserrat a Open Sans.
+$accent: #c2187a;
+$accent-dark: #8f1159;
+$accent-pale: #fdf3f8;
+$border: #dcdcde;
+$field: #8c8f94;
+$muted: #50575e;
+$text: #1d2327;
+$error: #b32d2e;
+$radius: 6px;
+$heading: "vv-montserrat", "Montserrat", sans-serif;
 
-	.components-notice { margin: 0 0 12px; }
+@mixin heading {
+	font-family: $heading;
+	font-weight: 700;
 }
 
-.vv-topbar {
+#vvoleman-vouchers-editor {
+	margin: 0 0 0 -20px;
+	color: $text;
+	font-size: 14px;
+
+	button,
+	input,
+	select,
+	textarea {
+		font: inherit;
+	}
+
+	button:focus-visible,
+	input:focus,
+	select:focus,
+	textarea:focus {
+		outline: 2px solid $accent;
+		outline-offset: 1px;
+		box-shadow: none;
+	}
+
+	select,
+	textarea,
+	input[type="number"] {
+		border: 1px solid $field;
+		border-radius: $radius;
+		color: $text;
+		max-width: none;
+	}
+
+	select {
+		height: 38px;
+	}
+}
+
+.vv-muted {
+	color: $muted;
+	margin: 0;
+}
+
+.vv-small {
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.vv-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	height: 40px;
+	padding: 0 18px;
+	border: 1px solid $accent;
+	border-radius: $radius;
+	background: $accent;
+	color: #fff;
+	font-weight: 600;
+	cursor: pointer;
+
+	&:hover:not(:disabled) {
+		background: $accent-dark;
+		border-color: $accent-dark;
+	}
+
+	&:disabled {
+		opacity: 0.5;
+		cursor: default;
+	}
+
+	&--outline {
+		background: #fff;
+		color: $accent;
+
+		&:hover:not(:disabled) {
+			background: $accent-pale;
+			color: $accent-dark;
+		}
+	}
+
+	&--large {
+		height: 46px;
+	}
+
+	.components-spinner {
+		margin: 0;
+	}
+}
+
+.vv-link {
+	padding: 4px 0;
+	border: 0;
+	background: none;
+	color: $accent;
+	font-weight: 600;
+	cursor: pointer;
+
+	&:hover {
+		color: $accent-dark;
+		text-decoration: underline;
+	}
+
+	&:disabled {
+		color: $muted;
+		cursor: default;
+		text-decoration: none;
+	}
+
+	&--danger {
+		color: $error;
+	}
+}
+
+.vv-alert,
+.vv-warning {
+	margin: 0;
+	padding: 10px 12px;
+	border-left: 4px solid #d63638;
+	background: #fcf0f1;
+	color: #8a2424;
+}
+
+.vv-warning {
+	border-color: #dba617;
+	background: #fcf9e8;
+	color: #614a00;
+}
+
+.vv-warning-text {
+	color: #8a6100;
+	font-weight: 600;
+}
+
+// Krok 1: nová šablona.
+.vv-start {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	padding: 32px 40px;
+
+	&__title {
+
+		@include heading;
+		margin: 2px 0 0;
+		font-size: 26px;
+	}
+
+	&__body {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 24px;
+		align-items: flex-start;
+	}
+
+	&__side {
+		flex: 0 1 340px;
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	}
+}
+
+.vv-drop {
+	flex: 1 1 520px;
+	min-height: 420px;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 14px;
+	padding: 32px;
+	border: 2px dashed $accent;
+	background: #fff;
+	text-align: center;
+
+	&.is-over {
+		background: $accent-pale;
+	}
+
+	&.is-compact {
+		min-height: 0;
+		padding: 14px;
+		border-width: 1px;
+	}
+
+	&__icon {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 72px;
+		height: 72px;
+		border-radius: 36px;
+		background: $accent-pale;
+		color: $accent;
+	}
+
+	h2 {
+
+		@include heading;
+		margin: 0;
+		font-size: 20px;
+		font-weight: 600;
+	}
+
+	&__lead {
+		max-width: 420px;
+		line-height: 1.55;
+	}
+
+	&__actions {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 6px;
+	}
+}
+
+.vv-crop {
+	position: relative;
+	overflow: hidden;
+	max-width: 100%;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(29, 35, 39, 0.14);
+	touch-action: none;
+
+	&.is-movable {
+		cursor: grab;
+	}
+
+	img {
+		position: absolute;
+		max-width: none;
+		user-select: none;
+	}
+}
+
+.vv-panel {
+	margin: 0;
+	padding: 18px;
+	border: 1px solid $border;
+	background: #fff;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+
+	legend,
+	h2 {
+
+		@include heading;
+		margin: 0;
+		padding: 0 4px;
+		font-size: 15px;
+		font-weight: 600;
+	}
+}
+
+.vv-choice {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	padding: 10px 12px;
+	border: 1px solid $border;
+	cursor: pointer;
+
+	&.is-checked {
+		border: 2px solid $accent;
+		background: $accent-pale;
+	}
+
+	input {
+		accent-color: $accent;
+		margin: 0;
+	}
+}
+
+// Krok 2: editor.
+.vv-editor {
+	display: flex;
+	flex-direction: column;
+	min-height: calc(100vh - 32px);
+	background: #f0f0f1;
+
+	&__header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 12px 20px;
+		padding: 12px 24px;
+		border-bottom: 1px solid $border;
+		background: #fff;
+	}
+
+	&__name {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+
+		input {
+
+			@include heading;
+			width: 280px;
+			padding: 4px 8px;
+			border: 1px solid transparent;
+			border-radius: $radius;
+			font-size: 20px;
+			font-weight: 600;
+
+			&:hover {
+				border-color: $border;
+			}
+		}
+	}
+
+	&__actions {
+		display: flex;
+		gap: 10px;
+		margin-left: auto;
+	}
+
+	&__body {
+		display: flex;
+		flex-wrap: wrap;
+		flex: 1 1 auto;
+	}
+
+	&__main {
+		flex: 999 1 640px;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+	}
+}
+
+.vv-back {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: $accent;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.vv-badge-unsaved {
+	padding: 3px 10px;
+	border-radius: $radius;
+	background: $accent-pale;
+	color: $accent-dark;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.vv-notice {
 	display: flex;
 	align-items: center;
-	gap: 8px;
-	padding: 8px 12px;
-	background: #fff;
-	border: 1px solid #dcdcde;
-	margin-bottom: 12px;
+	gap: 16px;
+	padding: 10px 24px;
+	border-bottom: 1px solid $border;
+	background: #edfaef;
 
-	.vv-name { min-width: 280px; }
-	.vv-spacer { flex: 1; }
-}
+	&--error {
+		background: #fcf0f1;
+		color: #8a2424;
+	}
 
-.vv-body {
-	display: flex;
-	gap: 12px;
-	align-items: flex-start;
-}
-
-.vv-stage {
-	flex: 1;
-	min-width: 0;
-	background: #f0f0f1;
-	border: 1px solid #dcdcde;
+	.vv-link {
+		margin-left: auto;
+	}
 }
 
 .vv-toolbar {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	justify-content: space-between;
 	gap: 8px;
-	padding: 8px 12px;
+	padding: 10px 24px;
+	border-bottom: 1px solid $border;
 	background: #fff;
-	border-bottom: 1px solid #dcdcde;
 
-	.vv-tabs, .vv-add, .vv-view { display: flex; align-items: center; gap: 6px; }
-	.vv-zoom { min-width: 44px; text-align: center; font-variant-numeric: tabular-nums; }
-}
-
-.vv-canvas-wrap {
-	display: flex;
-	justify-content: center;
-	padding: 32px;
-	overflow: auto;
-	max-height: calc(100vh - 230px);
-}
-
-.vv-hint {
-	margin: 0;
-	padding: 6px 12px 10px;
-	color: #646970;
-	font-size: 12px;
-}
-
-.vv-page {
-	position: relative;
-	flex: none;
-	box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
-	overflow: hidden;
-	user-select: none;
-	touch-action: none;
-}
-
-.vv-page-bg {
-	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-	pointer-events: none;
-}
-
-.vv-el {
-	position: absolute;
-	cursor: move;
-	outline: 1px dashed transparent;
-
-	&:hover { outline-color: rgba(56, 88, 233, 0.5); }
-
-	&.is-selected {
-		outline: 1px solid #3858e9;
-		overflow: visible;
-		z-index: 5;
+	&__sep {
+		width: 1px;
+		height: 24px;
+		margin: 0 4px;
+		background: $border;
 	}
 
-	&.is-hidden { opacity: 0.25; }
+	&__frames {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		margin-left: auto;
 
-	img {
+		input {
+			accent-color: $accent;
+			margin: 0;
+		}
+	}
+}
+
+.vv-tool {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	height: 36px;
+	padding: 0 12px;
+	border: 1px solid #c3c4c7;
+	border-radius: $radius;
+	background: #fff;
+	color: $text;
+	cursor: pointer;
+
+	&--icon {
+		width: 36px;
+		padding: 0;
+		justify-content: center;
+	}
+
+	&.is-pressed {
+		border-color: $accent;
+		background: $accent-pale;
+		color: $accent-dark;
+		font-weight: 600;
+	}
+
+	&:disabled {
+		color: #a7aaad;
+		cursor: default;
+	}
+}
+
+.vv-toggle {
+	display: inline-flex;
+	overflow: hidden;
+	border: 1px solid #c3c4c7;
+	border-radius: $radius;
+
+	button {
+		height: 34px;
+		padding: 0 12px;
+		border: 0;
+		background: #fff;
+		color: $muted;
+		font-weight: 600;
+		cursor: pointer;
+
+		& + button {
+			border-left: 1px solid #c3c4c7;
+		}
+
+		&[aria-checked="true"] {
+			background: $accent;
+			color: #fff;
+		}
+	}
+}
+
+.vv-zoom {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: $muted;
+
+	.vv-link {
+		width: 24px;
+		font-size: 18px;
+	}
+}
+
+.vv-stage {
+	flex: 1 1 auto;
+	overflow: auto;
+	padding: 40px 24px;
+	background-color: #ececee;
+	background-image: radial-gradient(#d4d4d8 1px, transparent 1px);
+	background-size: 16px 16px;
+
+	&__inner {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		width: max-content;
+		margin: 0 auto;
+	}
+
+	&__meta {
+		display: flex;
+		justify-content: space-between;
+		gap: 24px;
+		color: $muted;
+		font-size: 12px;
+	}
+}
+
+.vv-canvas {
+	position: relative;
+	flex: none;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 12px 32px rgba(29, 35, 39, 0.14);
+	touch-action: none;
+	user-select: none;
+	cursor: crosshair;
+
+	&__photo {
+		position: absolute;
+		max-width: none;
+		pointer-events: none;
+	}
+
+	&-wrap {
+		overflow: hidden;
+	}
+}
+
+// Text jako v PDF: žádné vyrovnávání párů, ligatury ani dopočítané řezy.
+.vv-line {
+	position: absolute;
+	white-space: pre;
+	font-kerning: none;
+	font-variant-ligatures: none;
+	font-feature-settings: "kern" 0, "liga" 0, "clig" 0, "calt" 0;
+	font-synthesis: none;
+	text-rendering: geometricprecision;
+}
+
+.vv-region {
+	position: absolute;
+	box-sizing: border-box;
+	cursor: move;
+
+	&.has-frame {
+		outline: 1px dashed rgba(194, 24, 122, 0.75);
+	}
+
+	&.has-frame.is-overflow {
+		outline-color: $error;
+	}
+
+	&.is-selected.has-frame {
+		outline: 2px solid $accent;
+	}
+
+	&__clip {
+		position: absolute;
+		inset: 0;
+		overflow: hidden;
+
+		// Řádky se do oblasti vejdou vždy, jen dotahy (g, y, p) smí přesahovat jako v PDF.
+		&.is-text {
+			overflow: visible;
+		}
+	}
+
+	&__image {
 		display: block;
 		width: 100%;
 		height: 100%;
-		pointer-events: none;
+		object-fit: fill;
 	}
-}
 
-.vv-text {
-	width: 100%;
-	height: 100%;
-	overflow: hidden;
-	white-space: pre-wrap;
-	word-wrap: break-word;
-}
+	&__badge {
+		position: absolute;
+		top: 0;
+		left: -24px;
+		width: 18px;
+		height: 18px;
+		background: #8c3b67;
+		color: #fff;
+		font-family: "Open Sans", sans-serif;
+		font-size: 11px;
+		font-weight: 700;
+		line-height: 18px;
+		text-align: center;
+	}
 
-.vv-qr {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-	width: 100%;
-	height: 100%;
-	border: 1px solid currentColor;
-	background: #fff;
-	overflow: hidden;
-
-	.dashicons { width: 50%; height: 50%; font-size: 40px; }
-	small { font-size: 10px; color: #646970; }
-}
-
-.vv-missing {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 100%;
-	height: 100%;
-	background: repeating-linear-gradient(45deg, #f6f7f7, #f6f7f7 6px, #e0e0e0 6px, #e0e0e0 12px);
-	color: #646970;
+	&.is-selected &__badge {
+		background: $accent;
+	}
 }
 
 .vv-handle {
 	position: absolute;
-	width: 10px;
-	height: 10px;
+	width: 8px;
+	height: 8px;
+	border: 2px solid $accent;
 	background: #fff;
-	border: 1px solid #3858e9;
 
-	&-nw { left: -5px; top: -5px; cursor: nwse-resize; }
-	&-n { left: calc(50% - 5px); top: -5px; cursor: ns-resize; }
-	&-ne { right: -5px; top: -5px; cursor: nesw-resize; }
-	&-e { right: -5px; top: calc(50% - 5px); cursor: ew-resize; }
-	&-se { right: -5px; bottom: -5px; cursor: nwse-resize; }
-	&-s { left: calc(50% - 5px); bottom: -5px; cursor: ns-resize; }
-	&-sw { left: -5px; bottom: -5px; cursor: nesw-resize; }
-	&-w { left: -5px; top: calc(50% - 5px); cursor: ew-resize; }
+	&--nw {
+		top: -6px;
+		left: -6px;
+		cursor: nwse-resize;
+	}
+
+	&--ne {
+		top: -6px;
+		right: -6px;
+		cursor: nesw-resize;
+	}
+
+	&--sw {
+		bottom: -6px;
+		left: -6px;
+		cursor: nesw-resize;
+	}
+
+	&--se {
+		right: -6px;
+		bottom: -6px;
+		cursor: nwse-resize;
+	}
 }
 
-.vv-size {
+.vv-rubber {
 	position: absolute;
-	left: 0;
-	top: 100%;
-	margin-top: 6px;
-	padding: 2px 6px;
-	background: #1e1e1e;
-	color: #fff;
-	font-size: 11px;
-	white-space: nowrap;
-}
-
-.vv-guide {
-	position: absolute;
-	background: #d63638;
+	box-sizing: border-box;
+	border: 2px dashed $accent;
+	background: rgba(194, 24, 122, 0.08);
 	pointer-events: none;
-	z-index: 10;
-
-	&-x { top: 0; bottom: 0; width: 1px; }
-	&-y { left: 0; right: 0; height: 1px; }
 }
 
-.vv-sidebar {
-	flex: 0 0 320px;
+.vv-picker {
+	position: absolute;
+	z-index: 10;
+	width: 240px;
+	padding: 8px;
+	border: 1px solid $border;
+	border-radius: $radius;
 	background: #fff;
-	max-height: calc(100vh - 150px);
-	overflow: auto;
+	box-shadow: 0 8px 24px rgba(29, 35, 39, 0.18);
+	display: flex;
+	flex-direction: column;
+	cursor: default;
 
-	.components-panel__body > * + * { margin-top: 12px; }
+	&.is-above {
+		transform: translateY(-100%);
+	}
+
+	&__title {
+		margin: 2px 6px 6px;
+		font-weight: 600;
+	}
+
+	button:not(.vv-link) {
+		padding: 7px 8px;
+		border: 0;
+		border-radius: $radius;
+		background: none;
+		color: $text;
+		text-align: left;
+		cursor: pointer;
+
+		&:hover,
+		&:focus-visible {
+			background: $accent-pale;
+		}
+	}
+
+	.vv-link {
+		align-self: flex-start;
+		margin: 4px 8px 0;
+	}
+}
+
+// Pravý panel.
+.vv-sidebar {
+	flex: 1 1 340px;
+	max-width: 400px;
+	display: flex;
+	flex-direction: column;
+	border-left: 1px solid $border;
+	background: #fff;
+
+	&__head {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		padding: 18px 20px 8px;
+
+		h2 {
+
+			@include heading;
+			margin: 0;
+			font-size: 15px;
+			font-weight: 600;
+		}
+	}
+}
+
+.vv-regions {
+
+	ul {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		margin: 0;
+		padding: 0 12px 14px;
+		list-style: none;
+	}
+
+	li {
+		margin: 0;
+	}
+
+	li button {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		width: 100%;
+		min-height: 40px;
+		padding: 0 10px;
+		border: 0;
+		border-radius: $radius;
+		background: transparent;
+		text-align: left;
+		cursor: pointer;
+
+		&:hover,
+		&.is-selected {
+			background: $accent-pale;
+		}
+	}
+
+	&__name {
+		flex: 1 1 auto;
+		font-weight: 600;
+	}
+
+	&__empty {
+		padding: 0 20px 14px;
+	}
+}
+
+.vv-chip {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 22px;
+	height: 22px;
+	border-radius: $radius;
+	background: #8c3b67;
+	color: #fff;
+	font-size: 12px;
+	font-weight: 700;
+
+	.is-selected & {
+		background: $accent;
+	}
+
+	&--big {
+		width: 26px;
+		height: 26px;
+		background: $accent;
+	}
+}
+
+.vv-status {
+	font-size: 12px;
+	white-space: nowrap;
+
+	&--ok,
+	&--muted {
+		color: $muted;
+	}
+
+	&--shrunk {
+		color: $accent-dark;
+	}
+
+	&--error {
+		color: $error;
+		font-weight: 600;
+	}
+}
+
+.vv-inspector {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	padding: 18px 20px 28px;
+	border-top: 1px solid $border;
+
+	&__head {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+
+		h2 {
+
+			@include heading;
+			flex: 1 1 auto;
+			margin: 0;
+			font-size: 15px;
+			font-weight: 600;
+		}
+	}
+}
+
+.vv-icon-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	border: 1px solid #c3c4c7;
+	border-radius: $radius;
+	background: #fff;
+	color: $error;
+	cursor: pointer;
+}
+
+.vv-field {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+
+	&__label {
+		font-weight: 600;
+	}
+
+	&--small &__label {
+		color: $muted;
+		font-size: 12px;
+		font-weight: 400;
+	}
+
+	textarea {
+		width: 100%;
+		padding: 6px 8px;
+	}
+}
+
+.vv-number {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+
+	input {
+		width: 100%;
+		min-width: 0;
+		height: 34px;
+		padding: 0 6px;
+		-moz-appearance: textfield;
+
+		// Šipky by v úzkých polích zakryly číslo, hodnota se mění šipkami na klávesnici.
+		&::-webkit-inner-spin-button,
+		&::-webkit-outer-spin-button {
+			-webkit-appearance: none;
+			margin: 0;
+		}
+	}
 }
 
 .vv-grid {
 	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 12px;
+	gap: 8px;
+
+	&--2 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	&--4 {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
 }
 
-.vv-row {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 6px;
+.vv-size {
+
+	&__row {
+		display: flex;
+		align-items: flex-end;
+		gap: 8px;
+
+		.vv-field {
+			flex: 1 1 0;
+		}
+
+		> .vv-muted {
+			padding-bottom: 8px;
+		}
+	}
 }
 
-.vv-chips {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 4px;
-}
+.vv-fit {
+	margin: 6px 0 0;
+	padding: 10px 12px;
+	border: 1px solid #f3c6de;
+	border-radius: $radius;
+	background: $accent-pale;
+	color: #5b1038;
+	line-height: 1.5;
 
-.vv-preview {
-	iframe {
-		width: 100%;
-		height: 70vh;
-		border: 1px solid #dcdcde;
+	&.is-error {
+		border-color: #d63638;
+		background: #fcf0f1;
+		color: #8a2424;
 	}
 }
 
 .vv-segmented {
-	display: flex;
-	gap: 4px;
+	display: inline-flex;
+	overflow: hidden;
+	border: 1px solid #c3c4c7;
+	border-radius: $radius;
 
-	.components-button { flex: 1; justify-content: center; }
+	button {
+		display: inline-flex;
+		flex: 1 1 0;
+		align-items: center;
+		justify-content: center;
+		height: 34px;
+		border: 0;
+		background: #fff;
+		color: $muted;
+		cursor: pointer;
+
+		& + button {
+			border-left: 1px solid #c3c4c7;
+		}
+
+		&[aria-checked="true"] {
+			background: $accent-pale;
+			color: $accent;
+		}
+	}
+}
+
+.vv-swatches {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+
+	code {
+		background: none;
+		color: $muted;
+	}
+}
+
+.vv-swatch {
+	position: relative;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border: 1px solid #c3c4c7;
+	border-radius: $radius;
+	cursor: pointer;
+
+	&[aria-pressed="true"] {
+		box-shadow: 0 0 0 2px #fff, 0 0 0 4px $accent;
+	}
+
+	&--custom {
+		overflow: hidden;
+		background: conic-gradient(#f33, #fd3, #3c3, #3cf, #33f, #f3f, #f33);
+
+		input {
+			position: absolute;
+			inset: 0;
+			opacity: 0;
+			cursor: pointer;
+		}
+	}
+}
+
+.vv-more {
+
+	summary {
+		color: $accent;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	> * + * {
+		margin-top: 10px;
+	}
+}
+
+.vv-check {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+
+	input {
+		accent-color: $accent;
+		margin: 0;
+	}
+}
+
+.vv-preview {
+
+	iframe {
+		width: 100%;
+		height: 70vh;
+		border: 1px solid $border;
+	}
 }

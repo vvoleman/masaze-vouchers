@@ -12,7 +12,7 @@ namespace Vvoleman\Vouchers\Infrastructure\Pdf;
 interface ImageSource {
 
 	/**
-	 * Data URI obrázku PNG nebo JPEG; null, když neexistuje nebo není povolený.
+	 * Obrázek PNG nebo JPEG; null, když neexistuje nebo není povolený.
 	 */
-	public function data_uri( int $image_id ): ?string;
+	public function image( int $image_id ): ?EmbeddedImage;
 }

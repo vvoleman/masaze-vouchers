@@ -15,8 +15,10 @@ use Dompdf\Options;
 use RuntimeException;
 use Vvoleman\Vouchers\Application\Port\DocumentRenderer;
 use Vvoleman\Vouchers\Application\Port\FontLibrary;
+use Vvoleman\Vouchers\Application\Port\GlyphMetrics;
 use Vvoleman\Vouchers\Domain\Template\Placeholders;
 use Vvoleman\Vouchers\Domain\Template\TemplateDefinition;
+use Vvoleman\Vouchers\Domain\Template\Text\FaceChooser;
 
 final readonly class DompdfRenderer implements DocumentRenderer {
 
@@ -24,12 +26,14 @@ final readonly class DompdfRenderer implements DocumentRenderer {
 
 	/**
 	 * @param FontLibrary $fonts     Fonty.
-	 * @param ImageSource $images    Obrázky.
-	 * @param string      $cache_dir Zapisovatelná složka pro metriky fontů Dompdf (ne veřejná data).
+	 * @param ImageSource  $images    Obrázky.
+	 * @param GlyphMetrics $metrics   Šířky znaků pro sazbu textu.
+	 * @param string       $cache_dir Zapisovatelná složka pro metriky fontů Dompdf (ne veřejná data).
 	 */
 	public function __construct(
 		private FontLibrary $fonts,
 		private ImageSource $images,
+		private GlyphMetrics $metrics,
 		private string $cache_dir,
 	) {}
 
@@ -39,15 +43,26 @@ final readonly class DompdfRenderer implements DocumentRenderer {
 
 	public function html( TemplateDefinition $definition, Placeholders $values ): string {
 		$families = array_values( array_unique( array_map( static fn( $face ): string => $face->family, $this->fonts->faces() ) ) );
-		return ( new HtmlLayout( $this->images, $families ) )->html( $definition, $values );
+		return ( new HtmlLayout( $this->images, $this->metrics, $families ) )->html( $definition, $values );
 	}
 
 	private function pdf( TemplateDefinition $definition, string $html ): string {
 		if ( ! is_dir( $this->cache_dir ) && ! mkdir( $this->cache_dir, 0755, true ) && ! is_dir( $this->cache_dir ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_mkdir -- složku cache vytváří i testy bez WordPressu.
 			throw new RuntimeException( 'Cannot create the PDF font cache directory.' );
 		}
-		$wanted = array_merge( $definition->font_ids(), array( HtmlLayout::FALLBACK_FONT ) );
-		$faces  = array_values( array_filter( $this->fonts->faces(), static fn( $face ): bool => in_array( $face->family, $wanted, true ) && is_readable( $face->path ) ) );
+		$faces  = $this->fonts->faces();
+		$wanted = array_unique( array_merge( $definition->font_ids(), array( HtmlLayout::FALLBACK_FONT ) ) );
+		$slots  = array();
+		foreach ( $wanted as $family ) {
+			foreach ( array( false, true ) as $bold ) {
+				foreach ( array( false, true ) as $italic ) {
+					$face = FaceChooser::pick( $faces, $family, $bold, $italic );
+					if ( null !== $face && is_readable( $face->path ) ) {
+						$slots[] = array( $family, $bold, $italic, $face->path );
+					}
+				}
+			}
+		}
 
 		$options = new Options();
 		$options->setIsRemoteEnabled( false );
@@ -59,19 +74,20 @@ final readonly class DompdfRenderer implements DocumentRenderer {
 		$options->setFontDir( $this->cache_dir );
 		$options->setFontCache( $this->cache_dir );
 		$options->setTempDir( $this->cache_dir );
-		$options->setChroot( array_values( array_unique( array_merge( array( $this->cache_dir ), array_map( static fn( $face ): string => dirname( $face->path ), $faces ) ) ) ) );
+		$options->setChroot( array_values( array_unique( array_merge( array( $this->cache_dir ), array_map( static fn( array $slot ): string => dirname( $slot[3] ), $slots ) ) ) ) );
 		$options->setDpi( 96 );
 
 		$dompdf  = new Dompdf( $options );
 		$metrics = $dompdf->getFontMetrics();
-		foreach ( $faces as $face ) {
+		// Každé místo rodiny (normal, bold, italic, bold_italic) dostane soubor podle FaceChooser, stejný jako při měření textu.
+		foreach ( $slots as [ $family, $bold, $italic, $path ] ) {
 			$metrics->registerFont(
 				array(
-					'family' => $face->family,
-					'weight' => (string) $face->weight,
-					'style'  => $face->italic ? 'italic' : 'normal',
+					'family' => $family,
+					'weight' => $bold ? 'bold' : 'normal',
+					'style'  => $italic ? 'italic' : 'normal',
 				),
-				'file://' . $face->path
+				'file://' . $path
 			);
 		}
 

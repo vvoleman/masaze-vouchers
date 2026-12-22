@@ -15,6 +15,8 @@ final readonly class TextStyle {
 
 	public const DEFAULT_FONT = 'dejavu-sans';
 
+	public float $min_size;
+
 	/**
 	 * @param string    $font           ID rodiny fontu.
 	 * @param float     $size           Velikost v bodech.
@@ -24,7 +26,9 @@ final readonly class TextStyle {
 	 * @param TextAlign $align          Zarovnání.
 	 * @param float     $letter_spacing Prostrkání v bodech.
 	 * @param float     $line_height    Výška řádku (násobek velikosti).
-	 * @param bool      $uppercase      Velká písmena.
+	 * @param bool          $uppercase      Velká písmena.
+	 * @param float|null    $min_size       Nejmenší velikost, na kterou se smí dlouhý text zmenšit (výchozí = $size).
+	 * @param VerticalAlign $valign         Svislé zarovnání v oblasti.
 	 * @throws InvalidValue Když ID fontu nebo tloušťka nedává smysl.
 	 */
 	public function __construct(
@@ -37,7 +41,10 @@ final readonly class TextStyle {
 		public float $letter_spacing = 0.0,
 		public float $line_height = 1.2,
 		public bool $uppercase = false,
+		?float $min_size = null,
+		public VerticalAlign $valign = VerticalAlign::Top,
 	) {
+		$this->min_size = min( $size, $min_size ?? $size );
 		if ( 1 !== preg_match( FontFamilyId::PATTERN, $font ) ) {
 			throw InvalidValue::because( 'Unknown font id.' );
 		}
@@ -61,6 +68,8 @@ final readonly class TextStyle {
 			Input::number( $data, 'letter_spacing', -5, 50, 0 ),
 			Input::number( $data, 'line_height', 0.5, 4, 1.2 ),
 			Input::flag( $data, 'uppercase' ),
+			array_key_exists( 'min_size', $data ) ? Input::number( $data, 'min_size', 4, 200 ) : null,
+			Input::choice( $data, 'valign', VerticalAlign::class, VerticalAlign::Top ),
 		);
 	}
 
@@ -78,6 +87,8 @@ final readonly class TextStyle {
 			'letter_spacing' => $this->letter_spacing,
 			'line_height'    => $this->line_height,
 			'uppercase'      => $this->uppercase,
+			'min_size'       => $this->min_size,
+			'valign'         => $this->valign->value,
 		);
 	}
 }

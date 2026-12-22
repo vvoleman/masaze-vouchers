@@ -49,6 +49,7 @@ final readonly class VoucherDocuments {
 				'code'         => $voucher->code->value,
 				'service'      => $voucher->service->name,
 				'variant'      => $voucher->service->variant,
+				'service_line' => trim( $voucher->service->name . ', ' . $voucher->service->variant, ', ' ),
 				'recipient'    => $voucher->recipient->name,
 				'entries'      => VoucherType::Pass === $voucher->type ? (string) $voucher->entries_total : '',
 				'valid_until'  => $this->formats->date( $voucher->expires_on ),

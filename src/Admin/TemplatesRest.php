@@ -94,6 +94,11 @@ final readonly class TemplatesRest implements Hookable {
 						'type'    => 'boolean',
 						'default' => false,
 					),
+					'sample'     => array(
+						'type'    => 'string',
+						'enum'    => array( 'short', 'long' ),
+						'default' => 'short',
+					),
 				),
 			)
 		);
@@ -134,7 +139,7 @@ final readonly class TemplatesRest implements Hookable {
 	}
 
 	/**
-	 * Náhled: skutečné PDF s ukázkovými údaji (base64, editor z něj udělá blob).
+	 * Náhled: skutečné PDF s krátkými nebo dlouhými ukázkovými údaji (base64, editor z něj udělá blob).
 	 *
 	 * @param WP_REST_Request $request Požadavek.
 	 */
@@ -142,7 +147,9 @@ final readonly class TemplatesRest implements Hookable {
 		return $this->guard(
 			function () use ( $request ): WP_REST_Response {
 				$c       = $this->container;
-				$voucher = SampleVoucher::create( $c->ports->issuance, $c->ports->clock, (bool) $request['pass'] );
+				$voucher = 'long' === $request['sample']
+					? SampleVoucher::long( $c->ports->issuance, $c->ports->clock )
+					: SampleVoucher::create( $c->ports->issuance, $c->ports->clock, (bool) $request['pass'] );
 				$pdf     = $c->ports->renderer->render( self::definition( $request ), $c->documents->placeholders( $voucher ) );
 				return new WP_REST_Response( array( 'pdf' => base64_encode( $pdf ) ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- PDF v JSON odpovědi.
 			}
