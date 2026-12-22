@@ -196,7 +196,7 @@ final readonly class VouchersPage implements Hookable {
 	private function render_edit( VoucherDetail $detail ): void {
 		$v = $detail->voucher;
 		echo '<details class="postbox vvoleman-edit"><summary class="hndle">' . esc_html__( 'Edit details', 'vvoleman-vouchers' ) . '</summary><div class="inside">';
-		$this->form_open( 'edit', $v->id );
+		self::form_open( 'edit', $v->id );
 		$fields = array(
 			'recipient'       => array( __( 'For', 'vvoleman-vouchers' ), 'text', $v->recipient, 'maxlength="60"' ),
 			'expires_on'      => array( __( 'Valid until', 'vvoleman-vouchers' ), 'date', $v->expires_on, 'required' ),
@@ -225,7 +225,7 @@ final readonly class VouchersPage implements Hookable {
 
 		if ( current_user_can( Capabilities::REDEEM ) && VoucherState::Valid->value === $v->state ) {
 			echo '<div class="postbox"><h2 class="hndle">' . esc_html__( 'Redeem', 'vvoleman-vouchers' ) . '</h2><div class="inside">';
-			$this->form_open( 'redeem', $v->id );
+			self::form_open( 'redeem', $v->id );
 			printf( '<input type="hidden" name="request_key" value="%s">', esc_attr( wp_generate_uuid4() ) );
 			if ( VoucherType::Pass->value === $v->type ) {
 				printf(
@@ -240,11 +240,11 @@ final readonly class VouchersPage implements Hookable {
 		}
 
 		echo '<div class="postbox"><h2 class="hndle">' . esc_html__( 'Actions', 'vvoleman-vouchers' ) . '</h2><div class="inside vvoleman-actions">';
-		$this->form_open( 'pdf', $v->id );
+		self::form_open( 'pdf', $v->id );
 		submit_button( __( 'Download PDF', 'vvoleman-vouchers' ), 'secondary', 'submit', false );
 		echo '</form>';
 		if ( current_user_can( Capabilities::MANAGE ) && $active && $v->order_id > 0 ) {
-			$this->form_open( 'resend', $v->id );
+			self::form_open( 'resend', $v->id );
 			submit_button( __( 'Send to customer again', 'vvoleman-vouchers' ), 'secondary', 'submit', false );
 			echo '</form>';
 		}
@@ -262,7 +262,7 @@ final readonly class VouchersPage implements Hookable {
 
 		if ( current_user_can( Capabilities::MANAGE ) && $active ) {
 			echo '<details class="postbox vvoleman-danger"><summary class="hndle">' . esc_html__( 'Cancel voucher', 'vvoleman-vouchers' ) . '</summary><div class="inside">';
-			$this->form_open( 'cancel', $v->id );
+			self::form_open( 'cancel', $v->id );
 			printf( '<p><label>%s<br><input type="text" name="reason" required maxlength="255" class="widefat"></label></p>', esc_html__( 'Reason', 'vvoleman-vouchers' ) );
 			echo '<p class="description">' . esc_html__( 'A cancelled voucher cannot be redeemed. Reservations are released, past redemptions stay in the history.', 'vvoleman-vouchers' ) . '</p>';
 			submit_button( __( 'Cancel voucher', 'vvoleman-vouchers' ), 'delete', 'submit', false );
@@ -291,7 +291,7 @@ final readonly class VouchersPage implements Hookable {
 			echo '<tr><td>' . esc_html( self::datetime( $redemption->created_at ) ) . '</td><td>' . (int) $redemption->entries . '</td><td>' . esc_html( $status ) . '</td><td>' . esc_html( Labels::channel( $redemption->channel ) ) . ' ' . self::reference( $redemption ) . '</td><td>' . esc_html( self::user( $redemption->user_id ) ) . '</td><td>' . esc_html( $redemption->note ) . '</td><td>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- reference() escapuje.
 			if ( $can_revert && RedemptionState::Consumed->value === $redemption->state ) {
 				echo '<details><summary class="button button-small">' . esc_html__( 'Revert', 'vvoleman-vouchers' ) . '</summary>';
-				$this->form_open( 'revert', $detail->voucher->id, $redemption->id );
+				self::form_open( 'revert', $detail->voucher->id, $redemption->id );
 				printf( '<input type="text" name="reason" required maxlength="255" placeholder="%s"> ', esc_attr__( 'Reason', 'vvoleman-vouchers' ) );
 				submit_button( __( 'Revert redemption', 'vvoleman-vouchers' ), 'small', 'submit', false );
 				echo '</form></details>';
@@ -337,7 +337,14 @@ final readonly class VouchersPage implements Hookable {
 		echo '</tbody></table>';
 	}
 
-	private function form_open( string $operation, int $voucher_id, int $redemption_id = 0 ): void {
+	/**
+	 * Začátek formuláře akce nad poukazem (s nonce). Používá ho i nástěnka (stažení PDF).
+	 *
+	 * @param string $operation     Akce (pdf, redeem, …).
+	 * @param int    $voucher_id    Poukaz.
+	 * @param int    $redemption_id Čerpání.
+	 */
+	public static function form_open( string $operation, int $voucher_id, int $redemption_id = 0 ): void {
 		printf( '<form method="post" action="%s">', esc_url( admin_url( 'admin-post.php' ) ) );
 		printf(
 			'<input type="hidden" name="action" value="%s"><input type="hidden" name="operation" value="%s"><input type="hidden" name="voucher" value="%d"><input type="hidden" name="redemption" value="%d">',
@@ -471,8 +478,11 @@ final readonly class VouchersPage implements Hookable {
 		if ( $order_id < 1 ) {
 			return '';
 		}
-		$url = class_exists( OrderUtil::class ) ? OrderUtil::get_order_admin_edit_url( $order_id ) : admin_url( 'post.php?post=' . $order_id . '&action=edit' );
-		return sprintf( '<a href="%s">#%d</a>', esc_url( $url ), (int) $order_id );
+		return sprintf( '<a href="%s">#%d</a>', esc_url( self::order_url( $order_id ) ), (int) $order_id );
+	}
+
+	public static function order_url( int $order_id ): string {
+		return class_exists( OrderUtil::class ) ? OrderUtil::get_order_admin_edit_url( $order_id ) : admin_url( 'post.php?post=' . $order_id . '&action=edit' );
 	}
 
 	public static function date( string $iso ): string {
@@ -483,6 +493,15 @@ final readonly class VouchersPage implements Hookable {
 	public static function datetime( string $atom, bool $with_time = true ): string {
 		$format = (string) get_option( 'date_format' ) . ( $with_time ? ' ' . (string) get_option( 'time_format' ) : '' );
 		return (string) wp_date( $format, ( new DateTimeImmutable( $atom ) )->getTimestamp() );
+	}
+
+	/**
+	 * Čas (bez data) v časovém pásmu a formátu webu.
+	 *
+	 * @param string $atom Okamžik (ISO 8601).
+	 */
+	public static function time( string $atom ): string {
+		return (string) wp_date( (string) get_option( 'time_format' ), ( new DateTimeImmutable( $atom ) )->getTimestamp() );
 	}
 
 	private static function user( ?int $user_id ): string {

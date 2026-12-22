@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-19T22:52:07+00:00\n"
+"POT-Creation-Date: 2026-12-22T14:16:36+00:00\n"
 "Project-Id-Version: Vvoleman Vouchers 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/vvoleman-vouchers\n"
 "X-Domain: vvoleman-vouchers\n"
@@ -32,6 +32,267 @@ msgstr ""
 #. Author of the plugin
 #: vvoleman-vouchers.php:11
 msgid "Vojtěch Voleman"
+msgstr ""
+
+#: src/Admin/Dashboard/CheckVoucherWidget.php:33
+msgid "Check a voucher"
+msgstr ""
+
+#: src/Admin/Dashboard/CheckVoucherWidget.php:39
+#: src/Plugin.php:194
+#: views/voucher-preview.php:39
+msgid "Voucher code"
+msgstr ""
+
+#. translators: example voucher code in the placeholder.
+#: src/Admin/Dashboard/CheckVoucherWidget.php:44
+msgid "e.g. AL-T6G8-MTJM"
+msgstr ""
+
+#: src/Admin/Dashboard/CheckVoucherWidget.php:46
+msgid "Check"
+msgstr ""
+
+#: src/Admin/Dashboard/CheckVoucherWidget.php:48
+msgid "Letter case and dashes do not matter."
+msgstr ""
+
+#: src/Admin/Dashboard/CheckVoucherWidget.php:70
+#: src/Admin/ExportPage.php:97
+#: src/Admin/ExportPage.php:112
+#: src/Admin/Labels.php:98
+#: src/Admin/VouchersPage.php:168
+#: src/Admin/VouchersPage.php:203
+#: src/Admin/VoucherTable.php:84
+#: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:31
+msgid "Service"
+msgstr ""
+
+#: src/Admin/Dashboard/CheckVoucherWidget.php:71
+#: src/Admin/ExportPage.php:97
+#: src/Admin/ExportPage.php:112
+#: src/Admin/Labels.php:96
+#: src/Admin/VouchersPage.php:170
+#: src/Admin/VouchersPage.php:201
+#: src/Admin/VoucherTable.php:85
+msgid "For"
+msgstr ""
+
+#: src/Admin/Dashboard/CheckVoucherWidget.php:71
+msgid "Anyone with the code"
+msgstr ""
+
+#: src/Admin/Dashboard/CheckVoucherWidget.php:72
+#: src/Admin/ExportPage.php:97
+#: src/Admin/ExportPage.php:112
+#: src/Admin/VouchersPage.php:171
+#: src/Admin/VouchersPage.php:233
+#: src/Admin/VouchersPage.php:281
+#: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:34
+msgid "Entries"
+msgstr ""
+
+#: src/Admin/Dashboard/CheckVoucherWidget.php:73
+#: src/Admin/ExportPage.php:97
+#: src/Admin/Labels.php:97
+#: src/Admin/VouchersPage.php:182
+#: src/Admin/VouchersPage.php:202
+#: src/Admin/VoucherTable.php:89
+#: templates/emails/vvoleman-vouchers.php:39
+#: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:35
+msgid "Valid until"
+msgstr ""
+
+#: src/Admin/Dashboard/CheckVoucherWidget.php:75
+#: src/Admin/ExportPage.php:97
+#: src/Admin/VouchersPage.php:184
+#: src/Admin/VoucherTable.php:90
+msgid "Order"
+msgstr ""
+
+#. translators: 1: number of entries, 2: reference such as a booking ID.
+#: src/Admin/Dashboard/CheckVoucherWidget.php:82
+#, php-format
+msgid "%1$d entry reserved (%2$s)"
+msgid_plural "%1$d entries reserved (%2$s)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/Dashboard/CheckVoucherWidget.php:96
+msgid "Redeem 1 entry"
+msgstr ""
+
+#: src/Admin/Dashboard/CheckVoucherWidget.php:96
+#: src/Admin/VouchersPage.php:238
+msgid "Redeem voucher"
+msgstr ""
+
+#: src/Admin/Dashboard/CheckVoucherWidget.php:99
+msgid "Voucher detail"
+msgstr ""
+
+#: src/Admin/Dashboard/CheckVoucherWidget.php:115
+msgid "Check the code on the voucher, especially 0 and O."
+msgstr ""
+
+#. translators: 1: time, 2: name of the staff member.
+#: src/Admin/Dashboard/CheckVoucherWidget.php:123
+#, php-format
+msgid "today at %1$s, recorded by %2$s."
+msgstr ""
+
+#: src/Admin/Dashboard/CheckVoucherWidget.php:129
+msgctxt "dashboard status"
+msgid "Redeemed"
+msgstr ""
+
+#: src/Admin/Dashboard/CheckVoucherWidget.php:135
+msgctxt "revert a redemption"
+msgid "Undo"
+msgstr ""
+
+#. translators: 1: remaining entries, 2: all entries.
+#: src/Admin/Dashboard/CheckVoucherWidget.php:151
+#, php-format
+msgid "%1$d of %2$d left"
+msgstr ""
+
+#. translators: %d: order number.
+#: src/Admin/Dashboard/CheckVoucherWidget.php:164
+#, php-format
+msgid "Order no. %d"
+msgstr ""
+
+#: src/Admin/Dashboard/Dashboard.php:43
+#: src/Admin/Dashboard/IssueVoucherWidget.php:63
+msgid "Issue voucher"
+msgstr ""
+
+#: src/Admin/Dashboard/Dashboard.php:82
+#: src/Admin/Labels.php:121
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: src/Admin/Dashboard/Dashboard.php:95
+#: src/Admin/Labels.php:69
+msgid "Reception"
+msgstr ""
+
+#: src/Admin/Dashboard/DashboardRest.php:73
+msgid "Too many checks in a short time. Wait a few minutes and try again."
+msgstr ""
+
+#: src/Admin/Dashboard/DashboardRest.php:80
+#: src/Admin/Labels.php:111
+msgid "No voucher with this code exists."
+msgstr ""
+
+#: src/Admin/Dashboard/DashboardRest.php:108
+msgid "Undone at the reception right after redeeming."
+msgstr ""
+
+#: src/Admin/Dashboard/DashboardRest.php:110
+msgid "Redemption undone."
+msgstr ""
+
+#: src/Admin/Dashboard/DashboardRest.php:122
+msgid "The order was created, but no voucher was issued. Check the product settings."
+msgstr ""
+
+#: src/Admin/Dashboard/IssueVoucherWidget.php:26
+msgid "Issue a voucher"
+msgstr ""
+
+#: src/Admin/Dashboard/IssueVoucherWidget.php:33
+msgid "No product is set up as a voucher yet. Choose the voucher type in the product's Voucher tab."
+msgstr ""
+
+#: src/Admin/Dashboard/IssueVoucherWidget.php:38
+msgid "Customer"
+msgstr ""
+
+#: src/Admin/Dashboard/IssueVoucherWidget.php:39
+msgid "First name"
+msgstr ""
+
+#: src/Admin/Dashboard/IssueVoucherWidget.php:40
+msgid "Last name"
+msgstr ""
+
+#: src/Admin/Dashboard/IssueVoucherWidget.php:41
+#: src/Settings/SettingsPage.php:179
+msgid "Email"
+msgstr ""
+
+#: src/Admin/Dashboard/IssueVoucherWidget.php:42
+#: src/Settings/SettingsPage.php:178
+msgid "Phone"
+msgstr ""
+
+#: src/Admin/Dashboard/IssueVoucherWidget.php:45
+#: src/WooCommerce/ProductVoucherFields.php:41
+#: templates/emails/vvoleman-vouchers.php:37
+msgid "Voucher"
+msgstr ""
+
+#: src/Admin/Dashboard/IssueVoucherWidget.php:46
+msgid "Product"
+msgstr ""
+
+#: src/Admin/Dashboard/IssueVoucherWidget.php:46
+msgid "Choose…"
+msgstr ""
+
+#: src/Admin/Dashboard/IssueVoucherWidget.php:47
+msgid "Dedication on the voucher"
+msgstr ""
+
+#: src/Admin/Dashboard/IssueVoucherWidget.php:52
+msgid "Payment"
+msgstr ""
+
+#: src/Admin/Dashboard/IssueVoucherWidget.php:53
+msgid "Sold by"
+msgstr ""
+
+#: src/Admin/Dashboard/IssueVoucherWidget.php:56
+#: src/Admin/ExportPage.php:112
+#: src/Admin/VouchersPage.php:281
+msgid "Note"
+msgstr ""
+
+#: src/Admin/Dashboard/IssueVoucherWidget.php:60
+msgid "Email the PDF to the customer"
+msgstr ""
+
+#: src/Admin/Dashboard/IssueVoucherWidget.php:64
+msgid "Creates a regular paid WooCommerce order."
+msgstr ""
+
+#: src/Admin/Dashboard/IssueVoucherWidget.php:78
+msgid "Voucher issued"
+msgstr ""
+
+#: src/Admin/Dashboard/IssueVoucherWidget.php:80
+#, php-format
+msgid "Voucher issued and sent to %s"
+msgstr ""
+
+#. translators: 1: service, 2: date.
+#: src/Admin/Dashboard/IssueVoucherWidget.php:83
+#, php-format
+msgid "%1$s, valid until %2$s"
+msgstr ""
+
+#: src/Admin/Dashboard/IssueVoucherWidget.php:92
+msgid "Download PDF to print"
+msgstr ""
+
+#: src/Admin/Dashboard/IssueVoucherWidget.php:93
+msgid "Issue another"
 msgstr ""
 
 #: src/Admin/ExportPage.php:35
@@ -83,6 +344,7 @@ msgstr ""
 #: src/Admin/VoucherTable.php:82
 #: templates/emails/vvoleman-vouchers.php:38
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:30
 msgid "Code"
 msgstr ""
 
@@ -95,42 +357,12 @@ msgstr ""
 
 #: src/Admin/ExportPage.php:97
 #: src/Admin/ExportPage.php:112
-#: src/Admin/Labels.php:90
-#: src/Admin/ReceptionPage.php:137
-#: src/Admin/VouchersPage.php:168
-#: src/Admin/VouchersPage.php:203
-#: src/Admin/VoucherTable.php:84
-#: build/template-editor/index.js:1
-msgid "Service"
-msgstr ""
-
-#: src/Admin/ExportPage.php:97
-#: src/Admin/ExportPage.php:112
-#: src/Admin/Labels.php:91
+#: src/Admin/Labels.php:99
 #: src/Admin/VouchersPage.php:169
 #: src/Admin/VouchersPage.php:204
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:32
 msgid "Variant"
-msgstr ""
-
-#: src/Admin/ExportPage.php:97
-#: src/Admin/ExportPage.php:112
-#: src/Admin/IssuePage.php:66
-#: src/Admin/Labels.php:88
-#: src/Admin/ReceptionPage.php:138
-#: src/Admin/VouchersPage.php:170
-#: src/Admin/VouchersPage.php:201
-#: src/Admin/VoucherTable.php:85
-msgid "For"
-msgstr ""
-
-#: src/Admin/ExportPage.php:97
-#: src/Admin/ExportPage.php:112
-#: src/Admin/VouchersPage.php:171
-#: src/Admin/VouchersPage.php:233
-#: src/Admin/VouchersPage.php:281
-#: build/template-editor/index.js:1
-msgid "Entries"
 msgstr ""
 
 #: src/Admin/ExportPage.php:97
@@ -138,13 +370,14 @@ msgid "Used"
 msgstr ""
 
 #: src/Admin/ExportPage.php:97
-#: src/Admin/Labels.php:52
-#: src/Admin/Labels.php:76
+#: src/Admin/Labels.php:60
+#: src/Admin/Labels.php:84
 msgid "Reserved"
 msgstr ""
 
 #: src/Admin/ExportPage.php:97
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:363
 msgid "Left"
 msgstr ""
 
@@ -156,27 +389,10 @@ msgid "Status"
 msgstr ""
 
 #: src/Admin/ExportPage.php:97
-#: src/Admin/Labels.php:72
+#: src/Admin/Labels.php:80
 #: src/Admin/VouchersPage.php:181
 #: src/Admin/VoucherTable.php:88
 msgid "Issued"
-msgstr ""
-
-#: src/Admin/ExportPage.php:97
-#: src/Admin/Labels.php:89
-#: src/Admin/ReceptionPage.php:140
-#: src/Admin/VouchersPage.php:182
-#: src/Admin/VouchersPage.php:202
-#: src/Admin/VoucherTable.php:89
-#: templates/emails/vvoleman-vouchers.php:39
-#: build/template-editor/index.js:1
-msgid "Valid until"
-msgstr ""
-
-#: src/Admin/ExportPage.php:97
-#: src/Admin/VouchersPage.php:184
-#: src/Admin/VoucherTable.php:90
-msgid "Order"
 msgstr ""
 
 #: src/Admin/ExportPage.php:112
@@ -200,97 +416,12 @@ msgstr ""
 msgid "By"
 msgstr ""
 
-#: src/Admin/ExportPage.php:112
-#: src/Admin/IssuePage.php:73
-#: src/Admin/VouchersPage.php:281
-msgid "Note"
-msgstr ""
-
-#: src/Admin/IssuePage.php:31
-#: src/Admin/IssuePage.php:40
-#: src/Admin/IssuePage.php:49
-#: src/Admin/IssuePage.php:76
-msgid "Issue voucher"
-msgstr ""
-
-#: src/Admin/IssuePage.php:47
-#: src/Admin/IssuePage.php:107
-msgid "You are not allowed to issue vouchers."
-msgstr ""
-
-#: src/Admin/IssuePage.php:51
-msgid "For sales at the counter, gifts and complaints. Creates a completed order with the voucher, so it shows up in the shop reports."
-msgstr ""
-
-#: src/Admin/IssuePage.php:55
-msgid "No product is set up as a voucher yet. Choose the voucher type in the product's Voucher tab."
-msgstr ""
-
-#: src/Admin/IssuePage.php:63
-msgid "Product"
-msgstr ""
-
-#: src/Admin/IssuePage.php:64
-msgid "Quantity"
-msgstr ""
-
-#: src/Admin/IssuePage.php:65
-msgid "Price per piece"
-msgstr ""
-
-#: src/Admin/IssuePage.php:65
-msgid "Empty = product price. Enter 0 for a gift or a complaint."
-msgstr ""
-
-#: src/Admin/IssuePage.php:67
-msgid "Customer first name"
-msgstr ""
-
-#: src/Admin/IssuePage.php:68
-msgid "Customer last name"
-msgstr ""
-
-#: src/Admin/IssuePage.php:69
-msgid "Customer email"
-msgstr ""
-
-#: src/Admin/IssuePage.php:70
-msgid "Customer phone"
-msgstr ""
-
-#: src/Admin/IssuePage.php:71
-msgid "Payment"
-msgstr ""
-
-#: src/Admin/IssuePage.php:71
-msgid "Not paid (gift, complaint)"
-msgstr ""
-
-#: src/Admin/IssuePage.php:72
-#: src/Settings/SettingsPage.php:179
-msgid "Email"
-msgstr ""
-
-#: src/Admin/IssuePage.php:72
-msgid "Send the PDF to the customer"
-msgstr ""
-
-#: src/Admin/IssuePage.php:97
-msgid "Choose…"
-msgstr ""
-
-#: src/Admin/IssuePage.php:114
-msgid "Voucher issued."
-msgid_plural "Vouchers issued."
-msgstr[0] ""
-msgstr[1] ""
-
 #: src/Admin/Labels.php:33
 msgid "Pass"
 msgstr ""
 
 #: src/Admin/Labels.php:34
-#: src/Plugin.php:176
+#: src/Plugin.php:189
 #: views/voucher-preview.php:21
 msgid "Gift voucher"
 msgstr ""
@@ -308,114 +439,111 @@ msgid "Expired"
 msgstr ""
 
 #: src/Admin/Labels.php:44
-#: src/Admin/Labels.php:79
+#: src/Admin/Labels.php:87
 #: src/Admin/VouchersPage.php:187
 msgid "Cancelled"
 msgstr ""
 
 #: src/Admin/Labels.php:51
-#: src/Admin/Labels.php:74
-msgid "Redeemed"
+msgid "Cash"
+msgstr ""
+
+#: src/Admin/Labels.php:52
+msgid "Card"
 msgstr ""
 
 #: src/Admin/Labels.php:53
-msgid "Released"
+msgid "Bank transfer"
 msgstr ""
 
-#: src/Admin/Labels.php:54
-msgid "Reverted"
+#: src/Admin/Labels.php:59
+#: src/Admin/Labels.php:82
+msgid "Redeemed"
 msgstr ""
 
 #: src/Admin/Labels.php:61
-#: src/Admin/ReceptionPage.php:61
-#: src/Admin/ReceptionPage.php:78
-#: src/Admin/ReceptionPage.php:85
-msgid "Reception"
+msgid "Released"
 msgstr ""
 
 #: src/Admin/Labels.php:62
+msgid "Reverted"
+msgstr ""
+
+#: src/Admin/Labels.php:70
 msgid "Booking"
 msgstr ""
 
-#: src/Admin/Labels.php:63
+#: src/Admin/Labels.php:71
 #: src/Admin/TemplatesPage.php:125
 msgid "Import"
 msgstr ""
 
-#: src/Admin/Labels.php:64
+#: src/Admin/Labels.php:72
 msgid "System"
 msgstr ""
 
-#: src/Admin/Labels.php:65
+#: src/Admin/Labels.php:73
 msgid "Administration"
 msgstr ""
 
-#: src/Admin/Labels.php:73
+#: src/Admin/Labels.php:81
 msgid "Emailed"
 msgstr ""
 
-#: src/Admin/Labels.php:75
+#: src/Admin/Labels.php:83
 msgid "Redemption reverted"
 msgstr ""
 
-#: src/Admin/Labels.php:77
+#: src/Admin/Labels.php:85
 msgid "Reservation moved"
 msgstr ""
 
-#: src/Admin/Labels.php:78
+#: src/Admin/Labels.php:86
 msgid "Reservation released"
 msgstr ""
 
-#: src/Admin/Labels.php:80
+#: src/Admin/Labels.php:88
 msgid "Edited"
 msgstr ""
 
-#: src/Admin/Labels.php:81
+#: src/Admin/Labels.php:89
 msgid "PDF downloaded"
 msgstr ""
 
-#: src/Admin/Labels.php:82
+#: src/Admin/Labels.php:90
 msgid "Imported"
 msgstr ""
 
-#: src/Admin/Labels.php:103
-msgid "No voucher with this code exists."
-msgstr ""
-
-#: src/Admin/Labels.php:104
+#: src/Admin/Labels.php:112
 msgid "This is not a valid voucher code."
 msgstr ""
 
-#: src/Admin/Labels.php:105
+#: src/Admin/Labels.php:113
 msgid "The voucher has expired."
 msgstr ""
 
-#: src/Admin/Labels.php:106
+#: src/Admin/Labels.php:114
 msgid "The voucher is cancelled."
 msgstr ""
 
 #. translators: %d: number of remaining entries.
-#: src/Admin/Labels.php:108
+#: src/Admin/Labels.php:116
 #, php-format
 msgid "Only %d entry remains."
 msgid_plural "Only %d entries remain."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/Labels.php:109
+#: src/Admin/Labels.php:117
 msgid "This form was already submitted with different values. Reload the page and try again."
 msgstr ""
 
-#: src/Admin/Labels.php:110
+#: src/Admin/Labels.php:118
 msgid "The redemption does not exist."
 msgstr ""
 
-#: src/Admin/Labels.php:111
+#: src/Admin/Labels.php:119
 msgid "This change is not possible in the current state."
-msgstr ""
-
-#: src/Admin/Labels.php:113
-msgid "Something went wrong. Please try again."
 msgstr ""
 
 #: src/Admin/OrderBox.php:50
@@ -450,8 +578,7 @@ msgid "Download PDF"
 msgstr ""
 
 #: src/Admin/OrderBox.php:140
-#: src/Admin/ReceptionPage.php:175
-#: src/Admin/VouchersPage.php:372
+#: src/Admin/VouchersPage.php:379
 msgid "You are not allowed to do this."
 msgstr ""
 
@@ -471,7 +598,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: src/Admin/OrderBox.php:174
-#: src/Admin/VouchersPage.php:445
+#: src/Admin/VouchersPage.php:452
 msgid "The email could not be sent. Check the email settings."
 msgstr ""
 
@@ -481,54 +608,6 @@ msgstr ""
 
 #: src/Admin/OrderBox.php:176
 msgid "Vouchers sent to the customer."
-msgstr ""
-
-#: src/Admin/ReceptionPage.php:66
-msgid "Check a voucher"
-msgstr ""
-
-#: src/Admin/ReceptionPage.php:83
-#: src/Admin/VouchersPage.php:86
-msgid "You are not allowed to view vouchers."
-msgstr ""
-
-#: src/Admin/ReceptionPage.php:94
-msgid "Too many checks in a short time. Wait a few minutes and try again."
-msgstr ""
-
-#: src/Admin/ReceptionPage.php:125
-#: src/Plugin.php:181
-#: views/voucher-preview.php:39
-msgid "Voucher code"
-msgstr ""
-
-#: src/Admin/ReceptionPage.php:127
-msgid "Check"
-msgstr ""
-
-#: src/Admin/ReceptionPage.php:139
-#: src/Admin/VoucherTable.php:86
-msgid "Entries left"
-msgstr ""
-
-#. translators: 1: number of entries, 2: reference such as a booking ID.
-#: src/Admin/ReceptionPage.php:150
-#, php-format
-msgid "%1$d entry reserved (%2$s)"
-msgid_plural "%1$d entries reserved (%2$s)"
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/Admin/ReceptionPage.php:158
-msgid "Redeem 1 entry"
-msgstr ""
-
-#: src/Admin/ReceptionPage.php:161
-msgid "Voucher detail"
-msgstr ""
-
-#: src/Admin/ReceptionPage.php:181
-msgid "Entry redeemed."
 msgstr ""
 
 #: src/Admin/SampleVoucher.php:39
@@ -553,6 +632,7 @@ msgstr ""
 
 #: src/Admin/TemplatesPage.php:51
 #: build/template-editor/index.js:1
+#: src-js/template-editor/App.js:351
 msgid "Templates"
 msgstr ""
 
@@ -612,6 +692,7 @@ msgstr ""
 
 #: src/Admin/TemplatesPage.php:149
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:546
 msgid "Duplicate"
 msgstr ""
 
@@ -630,6 +711,7 @@ msgstr ""
 #: src/Admin/TemplatesPage.php:155
 #: src/Admin/TemplatesPage.php:173
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:555
 msgid "Delete"
 msgstr ""
 
@@ -643,12 +725,14 @@ msgstr ""
 
 #: src/Admin/TemplatesPage.php:162
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:297
 msgid "Font"
 msgstr ""
 
 #: src/Admin/TemplatesPage.php:162
 #: src/Admin/TemplatesPage.php:186
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:323
 msgid "Weight"
 msgstr ""
 
@@ -676,6 +760,7 @@ msgstr ""
 
 #: src/Admin/TemplatesPage.php:190
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:383
 msgid "Italic"
 msgstr ""
 
@@ -684,7 +769,7 @@ msgid "Delete this template?"
 msgstr ""
 
 #: src/Admin/TemplatesPage.php:232
-#: src/Admin/VouchersPage.php:369
+#: src/Admin/VouchersPage.php:376
 msgid "Unknown action."
 msgstr ""
 
@@ -761,6 +846,10 @@ msgstr ""
 msgid "All vouchers"
 msgstr ""
 
+#: src/Admin/VouchersPage.php:86
+msgid "You are not allowed to view vouchers."
+msgstr ""
+
 #: src/Admin/VouchersPage.php:123
 msgid "Search vouchers"
 msgstr ""
@@ -781,6 +870,7 @@ msgstr ""
 
 #: src/Admin/VouchersPage.php:183
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:37
 msgid "Price"
 msgstr ""
 
@@ -806,10 +896,6 @@ msgstr ""
 
 #: src/Admin/VouchersPage.php:238
 msgid "Redeem entries"
-msgstr ""
-
-#: src/Admin/VouchersPage.php:238
-msgid "Redeem voucher"
 msgstr ""
 
 #: src/Admin/VouchersPage.php:248
@@ -873,31 +959,35 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of entries.
-#: src/Admin/VouchersPage.php:404
+#: src/Admin/VouchersPage.php:411
 #, php-format
 msgid "%d entry redeemed."
 msgid_plural "%d entries redeemed."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/VouchersPage.php:414
+#: src/Admin/VouchersPage.php:421
 msgid "Voucher saved."
 msgstr ""
 
-#: src/Admin/VouchersPage.php:424
+#: src/Admin/VouchersPage.php:431
 msgid "Voucher cancelled."
 msgstr ""
 
-#: src/Admin/VouchersPage.php:439
+#: src/Admin/VouchersPage.php:446
 msgid "Redemption reverted."
 msgstr ""
 
-#: src/Admin/VouchersPage.php:446
+#: src/Admin/VouchersPage.php:453
 msgid "This voucher cannot be sent."
 msgstr ""
 
-#: src/Admin/VouchersPage.php:447
+#: src/Admin/VouchersPage.php:454
 msgid "Voucher sent to the customer."
+msgstr ""
+
+#: src/Admin/VoucherTable.php:86
+msgid "Entries left"
 msgstr ""
 
 #: src/Admin/VoucherTable.php:106
@@ -939,6 +1029,7 @@ msgstr ""
 
 #: src/Cart/RecipientField.php:30
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:33
 msgid "Recipient"
 msgstr ""
 
@@ -969,16 +1060,16 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: {recipient} is a placeholder, keep it.
-#: src/Plugin.php:178
+#: src/Plugin.php:191
 msgid "for {recipient}"
 msgstr ""
 
 #. translators: {valid_until} is a placeholder, keep it.
-#: src/Plugin.php:180
+#: src/Plugin.php:193
 msgid "Valid until {valid_until}"
 msgstr ""
 
-#: src/Plugin.php:183
+#: src/Plugin.php:196
 msgctxt "PDF file name"
 msgid "voucher"
 msgstr ""
@@ -1059,11 +1150,8 @@ msgstr ""
 
 #: src/Settings/SettingsPage.php:177
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:39
 msgid "Shop name"
-msgstr ""
-
-#: src/Settings/SettingsPage.php:178
-msgid "Phone"
 msgstr ""
 
 #: src/Settings/SettingsPage.php:180
@@ -1211,9 +1299,15 @@ msgid "Book your visit in advance and bring the voucher with you, printed or on 
 msgstr ""
 
 #. translators: %s: name of the staff member.
-#: src/WooCommerce/ManualSale.php:132
+#: src/WooCommerce/ManualSale.php:117
 #, php-format
 msgid "Created manually in the voucher administration by %s."
+msgstr ""
+
+#. translators: %s: name of the person who sold the voucher.
+#: src/WooCommerce/ManualSale.php:120
+#, php-format
+msgid "Sold by %s."
 msgstr ""
 
 #. translators: %s: comma-separated voucher codes.
@@ -1252,11 +1346,6 @@ msgstr ""
 #: src/WooCommerce/OrderVouchers.php:172
 #, php-format
 msgid "These vouchers were already used or reserved and stay valid. Cancel them manually if needed: %s"
-msgstr ""
-
-#: src/WooCommerce/ProductVoucherFields.php:41
-#: templates/emails/vvoleman-vouchers.php:37
-msgid "Voucher"
 msgstr ""
 
 #: src/WooCommerce/ProductVoucherFields.php:56
@@ -1472,280 +1561,356 @@ msgid "Cannot copy"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/App.js:504
+#: src-js/template-editor/Canvas.js:51
+#: src-js/template-editor/Inspector.js:442
 msgid "Image"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/App.js:478
+#: src-js/template-editor/Inspector.js:124
 msgid "Choose image"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:145
 msgid "Format"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:147
 msgid "Page size"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:157
 msgid "Orientation"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:162
 msgid "Portrait"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:166
 msgid "Landscape"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:177
 msgid "Front side"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:178
 msgid "Back side"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:182
 msgid "Background color"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:190
 msgid "Background image"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:191
 msgid "PNG or JPEG covering the whole page, e.g. exported from your design."
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:208
 msgid "Replace"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:209
 msgid "Choose"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:219
 msgid "Remove"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:36
 msgid "Issued on"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:38
 msgid "Order number"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:40
 msgid "Shop phone"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:41
 msgid "Shop email"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:42
 msgid "Shop address"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:43
 msgid "Shop web"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:44
 msgid "Booking link"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/App.js:470
+#: src-js/template-editor/Inspector.js:251
 msgid "Text"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:253
+#: src-js/template-editor/Inspector.js:428
 msgid "Content"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:254
 msgid "Placeholders in braces are replaced with voucher data."
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:278
 msgid "Hide when a placeholder is empty"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:282
 msgid "For example \"for {recipient}\" when the customer left the name empty."
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:295
 msgid "Typography"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:315
 msgid "Size"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:335
 msgid "Letter spacing"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:349
 msgid "Line height"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:358
 msgid "Alignment"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:367
 msgid "Center"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:371
 msgid "Right"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:377
 msgid "Uppercase"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:389
+#: src-js/template-editor/Inspector.js:435
 msgid "Color"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/App.js:512
+#: src-js/template-editor/Inspector.js:396
 msgid "QR code"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:398
 msgid "QR code leads to"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:416
 msgid "Custom text"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:452
 msgid "Replace image"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:456
 msgid "Position and size"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:475
 msgid "Width"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:483
 msgid "Height"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:499
 msgid "Center horizontally"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:508
 msgid "Center vertically"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:512
 msgid "Quick width"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:522
 msgid "Element"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:530
 msgid "Forward"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/Inspector.js:538
 msgid "Backward"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/App.js:240
 msgid "Template saved. New vouchers will use this version, issued ones keep theirs."
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/App.js:258
 msgid "Saving failed."
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/App.js:337
 msgid "Front"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/App.js:338
 msgid "Back"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/App.js:355
 msgid "Template name"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/App.js:365
 msgid "Undo"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/App.js:371
 msgid "Redo"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/App.js:281
 msgid "Preview failed."
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/App.js:381
 msgid "Preview PDF"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/App.js:390
 msgid "Save"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/App.js:391
 msgid "Saved"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/App.js:438
 msgid "Add back side"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/App.js:456
 msgid "Remove back side"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/App.js:517
 msgid "Sample data"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/App.js:528
 msgid "Zoom out"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/App.js:539
 msgid "Zoom in"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/App.js:563
 msgid "Drag to move, handles resize. Arrows nudge by 0.5 mm, with Shift by 5 mm. Hold Alt to move without snapping."
 msgstr ""
 
 #. translators: %s: template name.
 #: build/template-editor/index.js:1
+#: src-js/template-editor/App.js:615
 #, js-format
 msgid "Preview of %s"
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/App.js:626
 msgid "Real PDF with sample data, exactly as customers will get it."
 msgstr ""
 
 #: build/template-editor/index.js:1
+#: src-js/template-editor/App.js:632
 msgid "PDF preview"
 msgstr ""
 

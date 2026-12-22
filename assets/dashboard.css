@@ -1,0 +1,72 @@
+/* Widgety poukazů na nástěnce. Písma jsou z pluginu (žádné CDN). */
+@font-face { font-family: "Vvoleman Montserrat"; src: url(fonts/Montserrat-Bold.ttf) format("truetype"); font-weight: 600 700; font-display: swap; }
+@font-face { font-family: "Vvoleman Open Sans"; src: url(fonts/OpenSans-Regular.ttf) format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Vvoleman Open Sans"; src: url(fonts/OpenSans-Bold.ttf) format("truetype"); font-weight: 600 700; font-display: swap; }
+
+#vvoleman_vouchers_check .hndle,
+#vvoleman_vouchers_issue .hndle { font-family: "Vvoleman Montserrat", sans-serif; font-weight: 600; font-size: 16px; }
+
+.vvoleman-widget { --vv-magenta: #c2187a; --vv-magenta-dark: #8f1159; --vv-pink: #fdf3f8; --vv-pink-line: #f3c6de; --vv-muted: #50575e; font-family: "Vvoleman Open Sans", sans-serif; font-size: 14px; color: #1d2327; }
+.vvoleman-widget[aria-busy="true"] { cursor: progress; }
+.vvoleman-widget form { margin: 0; }
+.vvoleman-widget__label { display: block; font-weight: 600; margin-bottom: 6px; }
+.vvoleman-widget__row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.vvoleman-widget__hint { margin: 8px 0 0; color: var(--vv-muted); font-size: 13px; }
+.vvoleman-widget__submit .vvoleman-widget__hint { margin: 0; }
+
+.vvoleman-code-input { flex: 1 1 auto; min-width: 0; height: 44px; padding: 0 12px !important; border: 1px solid #8c8f94; border-radius: 6px !important; font-family: "Vvoleman Montserrat", sans-serif; font-weight: 700; font-size: 16px !important; letter-spacing: 1px; text-transform: uppercase; }
+.vvoleman-code-input::placeholder { text-transform: none; letter-spacing: 0; font-weight: 400; }
+
+.vvoleman-button { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; height: 44px; padding: 0 20px; border: 1px solid var(--vv-magenta); border-radius: 6px; background: var(--vv-magenta); color: #fff; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+.vvoleman-button:hover, .vvoleman-button:focus { background: var(--vv-magenta-dark); border-color: var(--vv-magenta-dark); color: #fff; }
+.vvoleman-button:focus-visible, .vvoleman-link:focus-visible { outline: 2px solid var(--vv-magenta); outline-offset: 2px; }
+.vvoleman-button:disabled { opacity: .6; cursor: progress; }
+.vvoleman-button--outline { background: #fff; color: var(--vv-magenta); }
+.vvoleman-button--outline:hover, .vvoleman-button--outline:focus { background: var(--vv-pink); color: var(--vv-magenta-dark); }
+.vvoleman-link { padding: 0; border: 0; background: none; color: var(--vv-magenta); text-decoration: underline; font: inherit; cursor: pointer; }
+.vvoleman-inline { display: inline; }
+
+.vvoleman-card { margin-top: 18px; border: 1px solid var(--vv-pink-line); background: var(--vv-pink); }
+.vvoleman-card--pad { margin-top: 0; padding: 16px; }
+.vvoleman-card__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--vv-pink-line); }
+.vvoleman-card__code { font-family: "Vvoleman Montserrat", sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 1px; }
+.vvoleman-card__code--big { font-size: 22px; margin: 4px 0 2px; }
+.vvoleman-card__kind { color: var(--vv-muted); font-size: 13px; }
+.vvoleman-card__facts { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 8px 12px; margin: 0; padding: 14px 16px; }
+.vvoleman-card__facts dt { color: var(--vv-muted); }
+.vvoleman-card__facts dd { margin: 0; }
+.vvoleman-card__facts a { color: var(--vv-magenta); }
+.vvoleman-card__note { margin: 0 16px 12px; }
+.vvoleman-card__actions { display: flex; flex-wrap: wrap; gap: 10px; padding: 0 16px 16px; }
+.vvoleman-issued .vvoleman-card__actions { padding: 14px 0 0; }
+
+.vvoleman-badge { padding: 4px 10px; border-radius: 6px; font-weight: 600; font-size: 13px; white-space: nowrap; background: #f0f0f1; color: #1d2327; }
+.vvoleman-badge--valid { background: #00a32a; color: #fff; }
+.vvoleman-badge--expired { background: #fcf9e8; color: #614200; }
+.vvoleman-badge--cancelled { background: #d63638; color: #fff; }
+
+.vvoleman-entries { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.vvoleman-dots { display: inline-flex; gap: 3px; }
+.vvoleman-dots span { width: 12px; height: 12px; box-sizing: border-box; border-radius: 6px; border: 1px solid var(--vv-magenta); background: var(--vv-magenta); }
+.vvoleman-dots span.is-used { background: #fff; }
+
+.vvoleman-status { display: flex; gap: 10px; align-items: center; margin: 0 16px 16px; padding: 12px 14px; background: #fff; border: 1px solid #00a32a; color: #00450c; }
+.vvoleman-status svg { flex: none; color: #00a32a; }
+.vvoleman-alert { margin-top: 18px; padding: 14px 16px; border: 1px solid #d63638; background: #fcf0f1; color: #8a2424; }
+
+.vvoleman-widget__issue { display: flex; flex-direction: column; gap: 16px; }
+.vvoleman-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.vvoleman-fields legend { margin-bottom: 10px; padding: 0; font-family: "Vvoleman Montserrat", sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--vv-muted); }
+.vvoleman-field { display: flex; flex-direction: column; gap: 4px; font-weight: 600; min-width: 0; }
+.vvoleman-field--wide { grid-column: 1 / -1; }
+.vvoleman-field input, .vvoleman-field select, .vvoleman-field textarea { width: 100%; max-width: none; min-height: 40px; padding: 0 10px; border: 1px solid #8c8f94; border-radius: 6px; font-weight: 400; }
+.vvoleman-field textarea { padding: 8px 10px; resize: vertical; }
+.vvoleman-check { display: flex; gap: 10px; align-items: center; }
+.vvoleman-check input { accent-color: var(--vv-magenta); }
+.vvoleman-widget__issue .vvoleman-alert { margin-top: 0; }
+.vvoleman-widget input:focus, .vvoleman-widget select:focus, .vvoleman-widget textarea:focus { border-color: var(--vv-magenta); box-shadow: 0 0 0 1px var(--vv-magenta); outline: none; }
+
+@media (max-width: 600px) {
+	.vvoleman-fields { grid-template-columns: 1fr; }
+	.vvoleman-card__facts { grid-template-columns: 100px minmax(0, 1fr); }
+}

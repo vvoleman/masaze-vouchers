@@ -27,11 +27,14 @@ use Vvoleman\Vouchers\Infrastructure\WordPress\Installer;
 use Vvoleman\Vouchers\Infrastructure\WordPress\WordPressClock;
 use Vvoleman\Vouchers\Admin\TemplatesPage;
 use Vvoleman\Vouchers\Admin\VouchersPage;
-use Vvoleman\Vouchers\Admin\IssuePage;
+use Vvoleman\Vouchers\Admin\Dashboard\Dashboard;
+use Vvoleman\Vouchers\Admin\Dashboard\DashboardRest;
+use Vvoleman\Vouchers\Admin\Dashboard\CheckVoucherWidget;
+use Vvoleman\Vouchers\Admin\Dashboard\IssueVoucherWidget;
+use Vvoleman\Vouchers\Application\UndoWindow;
 use Vvoleman\Vouchers\Admin\ExportPage;
 use Vvoleman\Vouchers\Admin\OrderBox;
 use Vvoleman\Vouchers\WooCommerce\ManualSale;
-use Vvoleman\Vouchers\Admin\ReceptionPage;
 use Vvoleman\Vouchers\Application\Throttle;
 use Vvoleman\Vouchers\Infrastructure\WordPress\TransientCounter;
 use Vvoleman\Vouchers\Infrastructure\Persistence\DbVoucherSearch;
@@ -89,6 +92,9 @@ final class Plugin {
 		$dir            = dirname( FILE );
 		$order_vouchers = new OrderVouchers( $container->issue, $container->cancel_order, $container->ports->orders, $container->ports->catalog, $options, $container->send );
 		$manual_sale    = new ManualSale( $container->ports->catalog, $order_vouchers );
+		$undo           = new UndoWindow( $container->ports->clock );
+		$check          = new CheckVoucherWidget( $undo );
+		$issue          = new IssueVoucherWidget( $manual_sale );
 
 		/** @var list<Hookable> $services */
 		$services = array(
@@ -105,6 +111,16 @@ final class Plugin {
 			$manual_sale,
 			new Emails( $dir . '/templates/' ),
 			new TemplatesRest( $container, $fonts ),
+			new DashboardRest(
+				$container,
+				$manual_sale,
+				new Throttle( new TransientCounter(), 'lookup', 20, 10 * MINUTE_IN_SECONDS ),
+				$undo,
+				$check,
+				$issue,
+			),
+			// I mimo administraci: přesměrování recepce po přihlášení (wp-login.php).
+			new Dashboard( $check, $issue, FILE ),
 		);
 
 		if ( $site->recipient_field() ) {
@@ -115,8 +131,6 @@ final class Plugin {
 		}
 		if ( is_admin() ) {
 			$services[] = new OrderBox( $container, $order_vouchers );
-			$services[] = new IssuePage( $container, $manual_sale );
-			$services[] = new ReceptionPage( $container, new Throttle( new TransientCounter(), 'lookup', 20, 10 * MINUTE_IN_SECONDS ) );
 			$search     = new DbVoucherSearch( new WpdbDatabase( self::wpdb() ) );
 			$services[] = new VouchersPage( $container, $search, FILE );
 			$services[] = new ExportPage( $search, $container->ports->clock );

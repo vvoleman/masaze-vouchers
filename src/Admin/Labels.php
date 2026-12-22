@@ -46,6 +46,14 @@ final class Labels {
 		};
 	}
 
+	public static function payment( ManualPayment $payment ): string {
+		return match ( $payment ) {
+			ManualPayment::Cash     => __( 'Cash', 'vvoleman-vouchers' ),
+			ManualPayment::Card     => __( 'Card', 'vvoleman-vouchers' ),
+			ManualPayment::Transfer => __( 'Bank transfer', 'vvoleman-vouchers' ),
+		};
+	}
+
 	public static function redemption( string $state ): string {
 		return match ( RedemptionState::tryFrom( $state ) ) {
 			RedemptionState::Consumed => __( 'Redeemed', 'vvoleman-vouchers' ),
