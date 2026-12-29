@@ -25,6 +25,7 @@ use Vvoleman\Vouchers\Application\Port\TemplateUsage;
 use Vvoleman\Vouchers\Application\Port\Transaction;
 use Vvoleman\Vouchers\Application\Port\VoucherMailer;
 use Vvoleman\Vouchers\Application\Port\VoucherRepository;
+use Vvoleman\Vouchers\Application\Port\WithdrawalRegistry;
 
 final readonly class Ports {
 
@@ -44,5 +45,6 @@ final readonly class Ports {
 		public ShopProfile $shop,
 		public Formats $formats,
 		public VoucherMailer $mailer,
+		public WithdrawalRegistry $withdrawals,
 	) {}
 }

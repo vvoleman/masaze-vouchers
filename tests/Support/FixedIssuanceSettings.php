@@ -29,4 +29,8 @@ final class FixedIssuanceSettings implements IssuanceSettings {
 	public function default_template_id(): ?int {
 		return $this->template;
 	}
+
+	public function paid_statuses(): array {
+		return array( 'processing', 'completed' );
+	}
 }

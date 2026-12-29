@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace Vvoleman\Vouchers\WooCommerce;
 
 use Vvoleman\Vouchers\Application\IssueResult;
+use Vvoleman\Vouchers\Application\OrderReadiness;
 use Vvoleman\Vouchers\Application\Port\OrderGateway;
 use Vvoleman\Vouchers\Application\Port\ProductCatalog;
 use Vvoleman\Vouchers\Application\UseCase\CancelOrderVouchers;
@@ -41,6 +42,7 @@ final readonly class OrderVouchers implements Hookable {
 		private ProductCatalog $catalog,
 		private IssuanceOptions $options,
 		private SendOrderVouchers $send,
+		private OrderReadiness $readiness,
 	) {}
 
 	public function register(): void {
@@ -98,7 +100,25 @@ final readonly class OrderVouchers implements Hookable {
 	}
 
 	private function run_issue( int $order_id ): void {
-		$this->issue( $order_id );
+		// Od naplánování mohl zákazník odstoupit nebo obchod objednávku zrušit.
+		if ( $this->readiness->is_paid( $order_id ) ) {
+			$this->issue( $order_id );
+		}
+	}
+
+	/**
+	 * Naváže na vystavení a odeslání, které zastavilo odstoupení od smlouvy.
+	 *
+	 * @param int $order_id Objednávka.
+	 */
+	public function resume( int $order_id ): void {
+		if ( ! $this->readiness->is_paid( $order_id ) || ! $this->has_vouchers( $order_id ) ) {
+			return;
+		}
+		$this->schedule_issue( $order_id );
+		if ( $this->send->has_unsent( $order_id ) ) {
+			$this->schedule_send( $order_id, 1 );
+		}
 	}
 
 	/**
@@ -127,7 +147,7 @@ final readonly class OrderVouchers implements Hookable {
 	 */
 	private function run_send( int $order_id, int $attempt = 1 ): void {
 		$order = wc_get_order( $order_id );
-		if ( ! $order instanceof WC_Order || ! ManualSale::sends_email( $order ) ) {
+		if ( ! $order instanceof WC_Order || ! ManualSale::sends_email( $order ) || ! $this->readiness->is_paid( $order_id ) ) {
 			return;
 		}
 		$to_shop = in_array( $order->get_payment_method(), $this->options->print_methods(), true );
@@ -149,8 +169,10 @@ final readonly class OrderVouchers implements Hookable {
 		}
 		if ( $sent > 0 ) {
 			$this->orders->add_note( $order_id, $to_shop ? __( 'Vouchers were sent to the shop to print.', 'vvoleman-vouchers' ) : __( 'Vouchers were emailed to the customer.', 'vvoleman-vouchers' ) );
-			if ( $this->options->complete_order() && ! $order->has_status( 'completed' ) ) {
-				$order->update_status( 'completed' );
+			// Stav se čte znovu: během vytváření PDF mohl zákazník odstoupit a tu změnu nejde přepsat.
+			$current = wc_get_order( $order_id );
+			if ( $this->options->complete_order() && $current instanceof WC_Order && $this->readiness->is_paid( $order_id ) && ! $current->has_status( 'completed' ) ) {
+				$current->update_status( 'completed' );
 			}
 		}
 	}

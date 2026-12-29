@@ -91,6 +91,24 @@ final class RedemptionTest extends TestCase {
 		self::assertFalse( $hold->matches_request( 3, 1, true ) );
 	}
 
+	public function test_withdrawal_block_can_only_be_released(): void {
+		$block = Redemption::block( 3, 2, new RedemptionContext( Channel::withdrawal(), reference: 'withdrawal:7' ), $this->now );
+		self::assertTrue( $block->is_block() );
+		self::assertFalse( $block->is_expired_hold( $this->now->modify( '+50 years' ) ) );
+		$released = $block->transition( RedemptionState::Released, $this->now );
+		self::assertFalse( $released->is_block() );
+		self::assertTrue( $released->is_from_withdrawal() );
+
+		foreach ( array( static fn() => $block->transition( RedemptionState::Consumed, $block->created_at ), fn() => $block->extend( $this->now->modify( '+1 day' ), $this->now ) ) as $forbidden ) {
+			try {
+				$forbidden();
+				self::fail( 'A block must not be redeemed or extended.' );
+			} catch ( InvalidTransition $e ) {
+				self::assertStringContainsString( 'held', $e->getMessage() );
+			}
+		}
+	}
+
 	public function test_entries_range(): void {
 		$this->expectException( InvalidValue::class );
 		Redemption::consume( 3, 0, $this->context, $this->now );

@@ -9,7 +9,9 @@ declare(strict_types=1);
 
 namespace Vvoleman\Vouchers\Application;
 
+use Vvoleman\Vouchers\Domain\Channel;
 use Vvoleman\Vouchers\Domain\Redemption;
+use Vvoleman\Vouchers\Domain\RedemptionState;
 
 final readonly class RedemptionView {
 
@@ -39,6 +41,13 @@ final readonly class RedemptionView {
 		public string $created_at,
 		public string $updated_at,
 	) {}
+
+	/**
+	 * Drží vstupy kvůli odstoupení od smlouvy?
+	 */
+	public function is_block(): bool {
+		return RedemptionState::Held->value === $this->state && Channel::WITHDRAWAL === $this->channel;
+	}
 
 	public static function of( Redemption $redemption ): self {
 		return new self(

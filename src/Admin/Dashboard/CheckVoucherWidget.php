@@ -77,7 +77,10 @@ final readonly class CheckVoucherWidget {
 		$html .= '</dl>';
 
 		foreach ( $detail->redemptions as $hold ) {
-			if ( RedemptionState::Held->value === $hold->state ) {
+			if ( $hold->is_block() ) {
+				/* translators: %d: number of entries. */
+				$html .= '<p class="vvoleman-card__note"><strong>' . esc_html( sprintf( _n( 'Blocked, the customer has withdrawn from the contract (%d entry).', 'Blocked, the customer has withdrawn from the contract (%d entries).', $hold->entries, 'vvoleman-vouchers' ), $hold->entries ) ) . '</strong></p>';
+			} elseif ( RedemptionState::Held->value === $hold->state ) {
 				/* translators: 1: number of entries, 2: reference such as a booking ID. */
 				$html .= '<p class="vvoleman-card__note">' . esc_html( sprintf( _n( '%1$d entry reserved (%2$s)', '%1$d entries reserved (%2$s)', $hold->entries, 'vvoleman-vouchers' ), $hold->entries, '' === $hold->reference ? Labels::channel( $hold->channel ) : $hold->reference ) ) . '</p>';
 			}

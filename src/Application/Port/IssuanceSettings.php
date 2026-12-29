@@ -19,4 +19,11 @@ interface IssuanceSettings {
 	public function default_validity(): Validity;
 
 	public function default_template_id(): ?int;
+
+	/**
+	 * Stavy objednávky (bez prefixu wc-), které znamenají „zaplaceno“.
+	 *
+	 * @return list<string>
+	 */
+	public function paid_statuses(): array;
 }

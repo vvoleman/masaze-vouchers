@@ -57,4 +57,9 @@ final class WcOrderGateway implements OrderGateway {
 		$order = wc_get_order( $order_id );
 		return $order instanceof WC_Order ? $order->get_order_number() : (string) $order_id;
 	}
+
+	public function status( int $order_id ): string {
+		$order = wc_get_order( $order_id );
+		return $order instanceof WC_Order ? $order->get_status() : '';
+	}
 }

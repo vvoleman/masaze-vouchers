@@ -104,7 +104,7 @@ final readonly class ChangeRedemption {
 				}
 				$redemption = $redemption->transition( $target, $this->clock->now() );
 				$this->redemptions->save( $redemption );
-				$changes->record( self::event_for( $target ), $voucher, $redemption, $context );
+				$changes->record( self::event_for( $target, $redemption ), $voucher, $redemption, $context );
 				return RedemptionView::of( $redemption );
 			}
 		);
@@ -133,10 +133,10 @@ final readonly class ChangeRedemption {
 		return $this->redemptions->find( $id ) ?? throw RedemptionNotFound::create();
 	}
 
-	private static function event_for( RedemptionState $target ): EventType {
+	private static function event_for( RedemptionState $target, Redemption $redemption ): EventType {
 		return match ( $target ) {
 			RedemptionState::Consumed => EventType::Redeemed,
-			RedemptionState::Released => EventType::Released,
+			RedemptionState::Released => EventType::release_of( $redemption ),
 			RedemptionState::Reverted => EventType::RedemptionReverted,
 			RedemptionState::Held     => EventType::Held,
 		};

@@ -1,7 +1,7 @@
 <?php
 /**
  * Zrušení nebo vrácení peněz za objednávku: nečerpané poukazy se zruší, čerpané nebo blokované
- * zůstanou platné a volající na ně upozorní obsluhu (o vrácení vstupů rozhoduje člověk).
+ * rezervací zůstanou platné a volající na ně upozorní obsluhu (o vrácení vstupů rozhoduje člověk).
  *
  * @package Vvoleman\Vouchers
  */
@@ -17,7 +17,9 @@ use Vvoleman\Vouchers\Application\Port\Clock;
 use Vvoleman\Vouchers\Application\Port\RedemptionRepository;
 use Vvoleman\Vouchers\Application\Port\VoucherRepository;
 use Vvoleman\Vouchers\Application\UnitOfWork;
+use Vvoleman\Vouchers\Application\Withdrawal\WithdrawalPlanner;
 use Vvoleman\Vouchers\Domain\RedemptionContext;
+use Vvoleman\Vouchers\Domain\RedemptionState;
 use Vvoleman\Vouchers\Domain\VoucherStatus;
 
 final readonly class CancelOrderVouchers {
@@ -28,6 +30,7 @@ final readonly class CancelOrderVouchers {
 		private VoucherRepository $vouchers,
 		private RedemptionRepository $redemptions,
 		private Clock $clock,
+		private WithdrawalPlanner $withdrawals,
 	) {}
 
 	/**
@@ -44,10 +47,15 @@ final readonly class CancelOrderVouchers {
 					if ( VoucherStatus::Cancelled === $voucher->status ) {
 						continue;
 					}
-					$balance = $this->redemptions->balance( $voucher );
-					if ( $balance->consumed > 0 || $balance->held > 0 ) {
+					$usage = $this->withdrawals->usage( $voucher );
+					if ( $usage->in_use() ) {
 						$kept[] = $voucher->code->value;
 						continue;
+					}
+					foreach ( $usage->blocks as $block ) {
+						$released = $block->transition( RedemptionState::Released, $this->clock->now() );
+						$this->redemptions->save( $released );
+						$changes->record( EventType::Unblocked, $voucher, $released, $context );
 					}
 					$voucher = $voucher->cancel( $this->clock->now() );
 					$this->vouchers->save( $voucher );

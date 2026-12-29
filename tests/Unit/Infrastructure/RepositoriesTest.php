@@ -15,6 +15,7 @@ use Vvoleman\Vouchers\Application\Port\DuplicateIdempotencyKey;
 use Vvoleman\Vouchers\Application\Port\DuplicateOrderItem;
 use Vvoleman\Vouchers\Container;
 use Vvoleman\Vouchers\Domain\CalendarDate;
+use Vvoleman\Vouchers\Application\Withdrawal\NoWithdrawals;
 use Vvoleman\Vouchers\Domain\Channel;
 use Vvoleman\Vouchers\Domain\Code\VoucherCode;
 use Vvoleman\Vouchers\Domain\OrderLink;
@@ -120,6 +121,16 @@ final class RepositoriesTest extends TestCase {
 		self::assertSame( array( 4, 3, 2, 1 ), array_map( static fn( Redemption $r ): int => (int) $r->id, $this->redemptions->for_voucher( 1 ) ) );
 	}
 
+	public function test_block_without_end_never_expires(): void {
+		$voucher = $this->vouchers->add( Fixture::voucher( entries: 5 ) );
+		$now     = new DateTimeImmutable( '2026-06-15 10:00:00', new DateTimeZone( 'UTC' ) );
+		$block   = $this->redemptions->add( Redemption::block( 1, 5, new RedemptionContext( Channel::withdrawal(), reference: 'withdrawal:7' ), $now ) );
+
+		self::assertEquals( $block, $this->redemptions->find( (int) $block->id ) );
+		self::assertSame( 0, $this->redemptions->balance( $voucher )->remaining );
+		self::assertSame( array(), $this->redemptions->expired_holds( $now->modify( '+50 years' ), 10 ) );
+	}
+
 	public function test_duplicate_idempotency_key(): void {
 		$this->vouchers->add( Fixture::voucher() );
 		$now = new DateTimeImmutable( '2026-06-15 10:00:00', new DateTimeZone( 'UTC' ) );
@@ -139,7 +150,7 @@ final class RepositoriesTest extends TestCase {
 		$clock      = new FrozenClock();
 		$dispatcher = new RecordingDispatcher();
 		$container  = new Container(
-			new Ports( $this->vouchers, $this->redemptions, $this->log, new DatabaseTransaction( $this->db ), $dispatcher, $clock, new FakeOrderGateway(), new FakeProductCatalog(), new FixedIssuanceSettings(), new DbTemplateRepository( $this->db ), new FakeTemplateUsage(), new FakeRenderer(), new FixedShopProfile(), new PlainFormats(), new RecordingMailer() ),
+			new Ports( $this->vouchers, $this->redemptions, $this->log, new DatabaseTransaction( $this->db ), $dispatcher, $clock, new FakeOrderGateway(), new FakeProductCatalog(), new FixedIssuanceSettings(), new DbTemplateRepository( $this->db ), new FakeTemplateUsage(), new FakeRenderer(), new FixedShopProfile(), new PlainFormats(), new RecordingMailer(), new NoWithdrawals() ),
 			Fixture::built_in( ... ),
 			static fn(): string => 'voucher',
 		);

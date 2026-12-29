@@ -16,6 +16,13 @@ use Vvoleman\Vouchers\Checkout\BillingWithoutAddress;
 use Vvoleman\Vouchers\Compatibility\LegacyPlugin;
 use Vvoleman\Vouchers\Contracts\Hookable;
 use Vvoleman\Vouchers\I18n\Translations;
+use Vvoleman\Vouchers\Application\Withdrawal\NoWithdrawals;
+use Vvoleman\Vouchers\Integration\Vendidero\VendideroTranslations;
+use Vvoleman\Vouchers\Integration\Vendidero\VendideroWithdrawals;
+use Vvoleman\Vouchers\Integration\Vendidero\WithdrawalEmailNotice;
+use Vvoleman\Vouchers\Integration\Vendidero\WithdrawalMessages;
+use Vvoleman\Vouchers\Integration\Vendidero\WithdrawalRules;
+use Vvoleman\Vouchers\Integration\Vendidero\WithdrawalSync;
 use Vvoleman\Vouchers\Infrastructure\Persistence\DatabaseTransaction;
 use Vvoleman\Vouchers\Infrastructure\Persistence\DbEventLog;
 use Vvoleman\Vouchers\Infrastructure\Persistence\DbRedemptionRepository;
@@ -91,7 +98,7 @@ final class Plugin {
 		self::$settings  = new VoucherSettings( $templates );
 
 		$dir            = dirname( FILE );
-		$order_vouchers = new OrderVouchers( $container->issue, $container->cancel_order, $container->ports->orders, $container->ports->catalog, $options, $container->send );
+		$order_vouchers = new OrderVouchers( $container->issue, $container->cancel_order, $container->ports->orders, $container->ports->catalog, $options, $container->send, $container->readiness );
 		$manual_sale    = new ManualSale( $container->ports->catalog, $order_vouchers );
 		$undo           = new UndoWindow( $container->ports->clock );
 		$check          = new CheckVoucherWidget( $undo );
@@ -129,6 +136,13 @@ final class Plugin {
 		}
 		if ( $site->hide_address() ) {
 			$services[] = new BillingWithoutAddress();
+		}
+		if ( VendideroWithdrawals::is_available() ) {
+			$messages   = new WithdrawalMessages( $container->withdrawal_period, $container->ports->formats );
+			$services[] = new VendideroTranslations( $dir . '/languages/vendidero/' );
+			$services[] = new WithdrawalRules( $container->ports->orders, $container->ports->catalog );
+			$services[] = new WithdrawalSync( $container->apply_withdrawals, $container->ports->orders, $order_vouchers, $messages );
+			$services[] = new WithdrawalEmailNotice( $container->apply_withdrawals, $messages );
 		}
 		if ( is_admin() ) {
 			$services[] = new OrderBox( $container, $order_vouchers );
@@ -186,6 +200,7 @@ final class Plugin {
 				new WpShopProfile( $site ),
 				$formats,
 				new WcVoucherMailer( $formats ),
+				VendideroWithdrawals::is_available() ? new VendideroWithdrawals() : new NoWithdrawals(),
 			),
 			static fn(): TemplateDefinition => BuiltInTemplate::definition(
 				__( 'Gift voucher', 'vvoleman-vouchers' ),

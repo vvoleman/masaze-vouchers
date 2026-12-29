@@ -20,6 +20,9 @@ final readonly class Channel implements Stringable {
 	public const SYSTEM    = 'system';
 	public const ADMIN     = 'admin';
 
+	/** Odstoupení zákazníka od smlouvy. */
+	public const WITHDRAWAL = 'withdrawal';
+
 	private function __construct( public string $name ) {}
 
 	/**
@@ -43,6 +46,10 @@ final readonly class Channel implements Stringable {
 
 	public static function system(): self {
 		return new self( self::SYSTEM );
+	}
+
+	public static function withdrawal(): self {
+		return new self( self::WITHDRAWAL );
 	}
 
 	public function __toString(): string {

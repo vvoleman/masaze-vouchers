@@ -71,6 +71,7 @@ final class Labels {
 			Channel::IMPORT    => __( 'Import', 'vvoleman-vouchers' ),
 			Channel::SYSTEM    => __( 'System', 'vvoleman-vouchers' ),
 			Channel::ADMIN     => __( 'Administration', 'vvoleman-vouchers' ),
+			Channel::WITHDRAWAL => __( 'Withdrawal from contract', 'vvoleman-vouchers' ),
 			default            => $channel,
 		};
 	}
@@ -88,6 +89,8 @@ final class Labels {
 			EventType::Updated            => __( 'Edited', 'vvoleman-vouchers' ),
 			EventType::PdfDownloaded      => __( 'PDF downloaded', 'vvoleman-vouchers' ),
 			EventType::Imported           => __( 'Imported', 'vvoleman-vouchers' ),
+			EventType::Blocked            => __( 'Blocked', 'vvoleman-vouchers' ),
+			EventType::Unblocked          => __( 'Unblocked', 'vvoleman-vouchers' ),
 		};
 	}
 

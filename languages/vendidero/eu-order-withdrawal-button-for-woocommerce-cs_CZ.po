@@ -1,0 +1,1081 @@
+# Český překlad pluginu EU Order Withdrawal Button for WooCommerce (vendidero).
+msgid ""
+msgstr ""
+"Project-Id-Version: EU Order Withdrawal Button for WooCommerce 2.4.9\n"
+"Language: cs_CZ\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+"X-Domain: eu-order-withdrawal-button-for-woocommerce\n"
+
+msgctxt "owb"
+msgid "When you submit a withdrawal request through our withdraw from contract form, we collect and store the following personal data for the sole purpose of fulfilling the legal traceability of consumer rights under EU Directive 2023/2673:"
+msgstr "Když přes náš formulář odstoupíte od smlouvy, uložíme následující osobní údaje, a to jen proto, abychom mohli doložit uplatnění práv spotřebitele podle směrnice EU 2023/2673:"
+
+msgctxt "owb"
+msgid "Customer name and email address."
+msgstr "Jméno a e-mailová adresa zákazníka."
+
+msgctxt "owb"
+msgid "Order reference."
+msgstr "Označení objednávky."
+
+msgctxt "owb"
+msgid "IP address and browser User-Agent string used to submit the request."
+msgstr "IP adresa a údaj o prohlížeči (User-Agent), ze kterých byla žádost odeslána."
+
+msgctxt "owb"
+msgid "Date and time of the submission."
+msgstr "Datum a čas odeslání."
+
+msgctxt "owb"
+msgid "Additional information in case provided."
+msgstr "Doplňující informace, pokud je uvedete."
+
+msgctxt "owb"
+msgid "Withdrawal request confirmed"
+msgstr "Odstoupení od smlouvy potvrzeno"
+
+msgctxt "owb"
+msgid "Confirms the withdrawal request to the customer."
+msgstr "Potvrzuje zákazníkovi odstoupení od smlouvy."
+
+msgctxt "owb"
+msgid "Your withdrawal request has been confirmed."
+msgstr "Vaše odstoupení od smlouvy jsme potvrdili"
+
+msgctxt "owb"
+msgid "Withdrawal request received"
+msgstr "Odstoupení od smlouvy přijato"
+
+msgctxt "owb"
+msgid "Confirm that the withdrawal request has been received."
+msgstr "Potvrzuje, že odstoupení od smlouvy dorazilo."
+
+msgctxt "owb"
+msgid "Your partial withdrawal request has been received."
+msgstr "Přijali jsme vaše částečné odstoupení od smlouvy"
+
+msgctxt "owb"
+msgid "Your withdrawal request has been received."
+msgstr "Přijali jsme vaše odstoupení od smlouvy"
+
+msgctxt "owb"
+msgid "We received your partial withdrawal request"
+msgstr "Přijali jsme vaše částečné odstoupení od smlouvy"
+
+msgctxt "owb"
+msgid "We received your withdrawal request"
+msgstr "Přijali jsme vaše odstoupení od smlouvy"
+
+msgctxt "owb"
+msgid "Available placeholders: %s"
+msgstr "Dostupné zástupné texty: %s"
+
+msgctxt "owb"
+msgid "Enable/Disable"
+msgstr "Zapnout/vypnout"
+
+msgctxt "owb"
+msgid "Enable this email notification"
+msgstr "Zapnout tento e-mail"
+
+msgctxt "owb"
+msgid "Full withdrawal subject"
+msgstr "Předmět při úplném odstoupení"
+
+msgctxt "owb"
+msgid "Partial withdrawal subject"
+msgstr "Předmět při částečném odstoupení"
+
+msgctxt "owb"
+msgid "Full withdrawal email heading"
+msgstr "Nadpis při úplném odstoupení"
+
+msgctxt "owb"
+msgid "Partial withdrawal email heading"
+msgstr "Nadpis při částečném odstoupení"
+
+msgctxt "owb"
+msgid "Additional content"
+msgstr "Doplňující text"
+
+msgctxt "owb"
+msgid "Text to appear below the main email content."
+msgstr "Text pod hlavním obsahem e-mailu."
+
+msgctxt "owb"
+msgid "N/A"
+msgstr "Není"
+
+msgctxt "owb"
+msgid "Email type"
+msgstr "Typ e-mailu"
+
+msgctxt "owb"
+msgid "Choose which format of email to send."
+msgstr "Vyberte formát odesílaného e-mailu."
+
+msgctxt "owb"
+msgid "Withdrawal request rejected"
+msgstr "Odstoupení od smlouvy zamítnuto"
+
+msgctxt "owb"
+msgid "Informs the customer that their withdrawal request has been rejected."
+msgstr "Informuje zákazníka, že jeho odstoupení od smlouvy bylo zamítnuto."
+
+msgctxt "owb"
+msgid "Your withdrawal request has been rejected."
+msgstr "Vaše odstoupení od smlouvy jsme zamítli"
+
+msgctxt "owb"
+msgid "Withdrawal request deleted"
+msgstr "Žádost o odstoupení smazána"
+
+msgctxt "owb"
+msgid "Withdrawal request deleted emails are sent to chosen recipient(s) when a customer deletes a withdrawal request."
+msgstr "E-mail odejde zvoleným příjemcům, když zákazník svou žádost o odstoupení smaže."
+
+msgctxt "owb"
+msgid "[{site_title}]: Withdrawal request to {order_number} deleted"
+msgstr "[{site_title}]: Smazaná žádost o odstoupení k objednávce {order_number}"
+
+msgctxt "owb"
+msgid "Withdrawal request deleted: {order_number}"
+msgstr "Smazaná žádost o odstoupení: {order_number}"
+
+msgctxt "owb"
+msgid "Recipient(s)"
+msgstr "Příjemci"
+
+msgctxt "owb"
+msgid "Enter recipients (comma separated) for this email. Defaults to %s."
+msgstr "Příjemci tohoto e-mailu oddělení čárkou. Výchozí je %s."
+
+msgctxt "owb"
+msgid "New withdrawal request"
+msgstr "Nové odstoupení od smlouvy"
+
+msgctxt "owb"
+msgid "New withdrawal request emails are sent to chosen recipient(s) when a customer submits a withdrawal request."
+msgstr "E-mail odejde zvoleným příjemcům, když zákazník odstoupí od smlouvy."
+
+msgctxt "owb"
+msgid "[{site_title}]: Updated withdrawal request to {order_number}"
+msgstr "[{site_title}]: Upravené odstoupení od smlouvy k objednávce {order_number}"
+
+msgctxt "owb"
+msgid "[{site_title}]: New withdrawal request to {order_number}"
+msgstr "[{site_title}]: Nové odstoupení od smlouvy k objednávce {order_number}"
+
+msgctxt "owb"
+msgid "Updated withdrawal request: {order_number}"
+msgstr "Upravené odstoupení od smlouvy: {order_number}"
+
+msgctxt "owb"
+msgid "New withdrawal request: {order_number}"
+msgstr "Nové odstoupení od smlouvy: {order_number}"
+
+msgctxt "owb"
+msgid "Updated withdrawal subject"
+msgstr "Předmět při úpravě žádosti"
+
+msgctxt "owb"
+msgid "Updated withdrawal email heading"
+msgstr "Nadpis při úpravě žádosti"
+
+msgctxt "owb"
+msgid "Withdraw from contract"
+msgstr "Odstoupit od smlouvy"
+
+msgctxt "owb"
+msgid "Customer requested an update to the original withdrawal: %1$s"
+msgstr "Zákazník upravil původní odstoupení: %1$s"
+
+msgctxt "owb"
+msgid "Error while saving the withdrawal request."
+msgstr "Odstoupení se nepodařilo uložit."
+
+msgctxt "owb"
+msgid "A new %1$s has been submitted to this order"
+msgstr "K objednávce přišla žádost (%1$s)"
+
+msgctxt "owb"
+msgid "Partial withdrawal request"
+msgstr "Částečné odstoupení od smlouvy"
+
+msgctxt "owb"
+msgid "Full withdrawal request"
+msgstr "Úplné odstoupení od smlouvy"
+
+msgctxt "owb"
+msgid "A withdrawal request has been confirmed."
+msgstr "Odstoupení od smlouvy bylo potvrzeno."
+
+msgctxt "owb"
+msgid "A withdrawal request has been deleted."
+msgstr "Žádost o odstoupení byla smazána."
+
+msgctxt "owb"
+msgid "A withdrawal request has been deleted by the customer."
+msgstr "Zákazník žádost o odstoupení smazal."
+
+msgctxt "owb"
+msgid "A withdrawal request has been rejected: %1$s"
+msgstr "Odstoupení od smlouvy bylo zamítnuto: %1$s"
+
+msgctxt "owb"
+msgid "Invisible to visitors"
+msgstr "Návštěvníci ji nevidí"
+
+msgctxt "owb"
+msgid "Shortcode is missing"
+msgstr "Chybí shortcode"
+
+msgctxt "owb"
+msgid "Page is missing"
+msgstr "Stránka chybí"
+
+msgctxt "owb"
+msgid "Database Version"
+msgstr "Verze databáze"
+
+msgctxt "owb"
+msgid "Overrides"
+msgstr "Přepsané šablony"
+
+msgctxt "owb"
+msgid "Version %1$s is out of date. The core version %2$s is available at: %3$s"
+msgstr "Verze %1$s je zastaralá. Aktuální verze %2$s je zde: %3$s"
+
+msgctxt "owb"
+msgid "Outdated templates"
+msgstr "Zastaralé šablony"
+
+msgctxt "owb"
+msgid "Reason"
+msgstr "Důvod"
+
+msgctxt "owb"
+msgid "Withdrawals"
+msgstr "Odstoupení"
+
+msgctxt "owb-item-quantity"
+msgid "%1$s x %2$s"
+msgstr "%1$s x %2$s"
+
+msgctxt "owb"
+msgid "%1$s received on %2$s @ %3$s by <a href=\"mailto:%4$s\">%5$s</a> %6$s"
+msgstr "%1$s: přijato %2$s v %3$s, <a href=\"mailto:%4$s\">%5$s</a> %6$s"
+
+msgctxt "owb"
+msgid "Partial withdrawal"
+msgstr "Částečné odstoupení"
+
+msgctxt "owb"
+msgid "Full withdrawal"
+msgstr "Úplné odstoupení"
+
+msgctxt "owb"
+msgid "Confirmed %1$s at %2$s"
+msgstr "Potvrzeno %1$s v %2$s"
+
+msgctxt "owb"
+msgid "Rejected %1$s at %2$s"
+msgstr "Zamítnuto %1$s v %2$s"
+
+msgctxt "owb"
+msgid "Delete withdrawal"
+msgstr "Smazat odstoupení"
+
+msgctxt "owb"
+msgid "Withdrawn %1$sx"
+msgstr "Odstoupeno %1$sx"
+
+msgctxt "owb"
+msgid "Requested %1$sx"
+msgstr "Žádost o odstoupení %1$sx"
+
+msgctxt "owb"
+msgid "Email address matches"
+msgstr "E-mail odpovídá objednávce"
+
+msgctxt "owb"
+msgid "E-mail address unknown"
+msgstr "E-mail neodpovídá objednávce"
+
+msgctxt "owb"
+msgid "Confirm withdrawal requests"
+msgstr "Potvrdit odstoupení"
+
+msgctxt "owb"
+msgid "Reject withdrawal requests"
+msgstr "Zamítnout odstoupení"
+
+msgctxt "owb"
+msgid "Delete withdrawal requests"
+msgstr "Smazat žádosti o odstoupení"
+
+msgctxt "owb"
+msgid "Confirm withdrawal request"
+msgstr "Potvrdit odstoupení"
+
+msgctxt "owb"
+msgid "Reject withdrawal request"
+msgstr "Zamítnout odstoupení"
+
+msgctxt "owb"
+msgid "Delete withdrawal request"
+msgstr "Smazat žádost o odstoupení"
+
+msgctxt "owb"
+msgid "Received on %1$s @ %2$s by <a href=\"mailto:%3$s\">%4$s</a> %5$s"
+msgstr "Přijato %1$s v %2$s, <a href=\"mailto:%3$s\">%4$s</a> %5$s"
+
+msgctxt "owb"
+msgid "Are you sure to confirm the withdrawal request?"
+msgstr "Opravdu chcete odstoupení potvrdit?"
+
+msgctxt "owb"
+msgid "Reject the withdrawal request by providing a reason for the rejection."
+msgstr "Zamítněte odstoupení a uveďte důvod."
+
+msgctxt "owb"
+msgid "Reject request"
+msgstr "Zamítnout"
+
+msgctxt "owb"
+msgid "Describe why you've rejected the withdrawal request."
+msgstr "Popište, proč odstoupení zamítáte."
+
+msgctxt "owb"
+msgid "Are you sure to reject the withdrawal request?"
+msgstr "Opravdu chcete odstoupení zamítnout?"
+
+msgctxt "owb-setting-section"
+msgid "Withdrawals"
+msgstr "Odstoupení"
+
+msgctxt "owb"
+msgid "Personal data removed."
+msgstr "Osobní údaje odstraněny."
+
+msgctxt "owb"
+msgid "Removed personal data from withdrawal %s."
+msgstr "Z odstoupení %s byly odstraněny osobní údaje."
+
+msgctxt "owb"
+msgid "Personal data within withdrawal %s has been retained."
+msgstr "Osobní údaje v odstoupení %s zůstaly zachovány."
+
+msgctxt "owb"
+msgid "Contract Identification"
+msgstr "Označení smlouvy"
+
+msgctxt "owb"
+msgid "First name"
+msgstr "Jméno"
+
+msgctxt "owb"
+msgid "Last name"
+msgstr "Příjmení"
+
+msgctxt "owb"
+msgid "Email"
+msgstr "E-mail"
+
+msgctxt "owb"
+msgid "Date received"
+msgstr "Datum přijetí"
+
+msgctxt "owb"
+msgid "Additional information"
+msgstr "Doplňující informace"
+
+msgctxt "owb"
+msgid "IP Address"
+msgstr "IP adresa"
+
+msgctxt "owb"
+msgid "User Agent"
+msgstr "Prohlížeč (User-Agent)"
+
+msgctxt "owb"
+msgid "Items"
+msgstr "Položky"
+
+msgctxt "owb"
+msgid "Status"
+msgstr "Stav"
+
+msgctxt "owb"
+msgid "User&#8217;s withdrawals data."
+msgstr "Údaje o odstoupeních uživatele."
+
+msgctxt "owb"
+msgid "%s withdrawal status changed."
+msgid_plural "%s withdrawal statuses changed."
+msgstr[0] "Změněn stav %s odstoupení."
+msgstr[1] "Změněn stav %s odstoupení."
+msgstr[2] "Změněn stav %s odstoupení."
+
+msgctxt "owb"
+msgid "%s withdrawal moved to the Trash."
+msgid_plural "%s withdrawals moved to the Trash."
+msgstr[0] "%s odstoupení přesunuto do koše."
+msgstr[1] "%s odstoupení přesunuto do koše."
+msgstr[2] "%s odstoupení přesunuto do koše."
+
+msgctxt "owb"
+msgid "%s withdrawal restored from the Trash."
+msgid_plural "%s withdrawals restored from the Trash."
+msgstr[0] "%s odstoupení obnoveno z koše."
+msgstr[1] "%s odstoupení obnoveno z koše."
+msgstr[2] "%s odstoupení obnoveno z koše."
+
+msgctxt "owb"
+msgid "%s withdrawal permanently deleted."
+msgid_plural "%s withdrawals permanently deleted."
+msgstr[0] "%s odstoupení trvale smazáno."
+msgstr[1] "%s odstoupení trvale smazáno."
+msgstr[2] "%s odstoupení trvale smazáno."
+
+msgctxt "owb"
+msgid "Search results for: %s"
+msgstr "Výsledky hledání: %s"
+
+msgctxt "owb"
+msgid "Search withdrawals"
+msgstr "Hledat odstoupení"
+
+msgctxt "owb"
+msgid "When you receive a new withdrawal, it will appear here."
+msgstr "Nová odstoupení se objeví tady."
+
+msgctxt "owb"
+msgid "Withdrawal"
+msgstr "Odstoupení"
+
+msgctxt "owb"
+msgid "Order/Contract"
+msgstr "Objednávka/smlouva"
+
+msgctxt "owb"
+msgid "Date"
+msgstr "Datum"
+
+msgctxt "owb"
+msgid "Address"
+msgstr "Adresa"
+
+msgctxt "owb"
+msgid "Customer note"
+msgstr "Poznámka zákazníka"
+
+msgctxt "owb"
+msgid "Actions"
+msgstr "Akce"
+
+msgctxt "owb"
+msgid "Restore"
+msgstr "Obnovit"
+
+msgctxt "owb"
+msgid "Delete permanently"
+msgstr "Trvale smazat"
+
+msgctxt "owb"
+msgid "Confirm"
+msgstr "Potvrdit"
+
+msgctxt "owb"
+msgid "Reject"
+msgstr "Zamítnout"
+
+msgctxt "owb"
+msgid "Move to Trash"
+msgstr "Přesunout do koše"
+
+msgctxt "owb"
+msgid "All"
+msgstr "Vše"
+
+msgctxt "owb"
+msgid "Preview"
+msgstr "Náhled"
+
+msgctxt "owb"
+msgid "Search for an order"
+msgstr "Najít objednávku"
+
+msgctxt "owb"
+msgid "Order #%s"
+msgstr "Objednávka č. %s"
+
+msgctxt "owb"
+msgid "Partial %s"
+msgstr "Částečné %s"
+
+msgctxt "owb"
+msgid "Full %s"
+msgstr "Úplné %s"
+
+msgctxt "owb-human-readable-time-diff"
+msgid "%s ago"
+msgstr "před %s"
+
+msgctxt "owb"
+msgid "Withdrawal %s"
+msgstr "Odstoupení %s"
+
+msgctxt "owb"
+msgid "Close modal panel"
+msgstr "Zavřít okno"
+
+msgctxt "owb"
+msgid "Contact Details"
+msgstr "Kontaktní údaje"
+
+msgctxt "owb"
+msgid "Name"
+msgstr "Jméno"
+
+msgctxt "owb"
+msgid "Withdrawal Details"
+msgstr "Podrobnosti odstoupení"
+
+msgctxt "owb"
+msgid "Verification code"
+msgstr "Ověřovací kód"
+
+msgctxt "owb"
+msgid "Additional Information"
+msgstr "Doplňující informace"
+
+msgctxt "owb"
+msgid "Logs"
+msgstr "Záznamy"
+
+msgctxt "owb"
+msgid "%1$s at %2$s"
+msgstr "%1$s v %2$s"
+
+msgctxt "owb"
+msgid "Product"
+msgstr "Produkt"
+
+msgctxt "owb"
+msgid "Quantity"
+msgstr "Počet"
+
+msgctxt "owb"
+msgid "Sorry, no permission to view that order."
+msgstr "K této objednávce nemáte přístup."
+
+msgctxt "owb"
+msgid "Thank you. We've received your withdrawal request. You'll receive a confirmation of your request by email."
+msgstr "Děkujeme, vaše odstoupení od smlouvy jsme přijali. Potvrzení vám pošleme e-mailem."
+
+msgctxt "owb"
+msgid "Please wait a little longer before submitting. We’re running a quick security check."
+msgstr "Počkejte prosím pár sekund a odešlete formulář znovu. Probíhá krátká bezpečnostní kontrola."
+
+msgctxt "owb"
+msgid "Please enter your first name."
+msgstr "Vyplňte prosím jméno."
+
+msgctxt "owb"
+msgid "Please enter your last name."
+msgstr "Vyplňte prosím příjmení."
+
+msgctxt "owb"
+msgid "Please check your email address."
+msgstr "Zkontrolujte prosím e-mailovou adresu."
+
+msgctxt "owb"
+msgid "Sorry, we were unable to find an order based on the information you provided. Please try again - if the issue persists, please <a href=\"%s\">contact support</a> for help."
+msgstr "Podle zadaných údajů jsme objednávku nenašli. Zkuste to prosím znovu, a pokud to nepomůže, <a href=\"%s\">napište nám</a>."
+
+msgctxt "owb"
+msgid "Please select one or more items to withdraw."
+msgstr "Vyberte prosím aspoň jednu položku, od které odstupujete."
+
+msgctxt "owb"
+msgid "One ore more of the item(s) you've selected cannot be withdrawn. Please try again."
+msgstr "Od některé z vybraných položek nejde odstoupit. Zkuste to prosím znovu."
+
+msgctxt "owb"
+msgid "Please provide information to identify the contract."
+msgstr "Vyplňte prosím číslo objednávky nebo jiné označení smlouvy."
+
+msgctxt "owb"
+msgid "Please enter additional information."
+msgstr "Vyplňte prosím doplňující informace."
+
+msgctxt "owb"
+msgid "Sorry, but this order cannot be withdrawn. <a href=\"%s\">Contact support</a> for help."
+msgstr "Od této objednávky nejde přes formulář odstoupit. <a href=\"%s\">Napište nám</a> a pomůžeme vám."
+
+msgctxt "owb"
+msgid "You've already submitted an identical withdrawal request for this order."
+msgstr "Stejné odstoupení od této objednávky jste už odeslali."
+
+msgctxt "owb"
+msgid "You've submitted too many different unverified withdrawal requests. <a href=\"%s\">Contact support</a> for help."
+msgstr "Odeslali jste příliš mnoho neověřených žádostí. <a href=\"%s\">Napište nám</a> a pomůžeme vám."
+
+msgctxt "owb"
+msgid "Withdrawal status changed from %1$s to %2$s."
+msgstr "Stav odstoupení se změnil z %1$s na %2$s."
+
+msgctxt "owb"
+msgid "Withdrawal &ndash; %s"
+msgstr "Odstoupení &ndash; %s"
+
+msgctxt "owb-order-date-format"
+msgid "M d, Y @ h:i A"
+msgstr "j. n. Y H:i"
+
+msgctxt "owb-page-slug"
+msgid "withdraw-from-contract"
+msgstr "odstoupeni-od-smlouvy"
+
+msgctxt "owb-page-title"
+msgid "Withdraw from contract"
+msgstr "Odstoupení od smlouvy"
+
+msgctxt "owb"
+msgid "Withdraw"
+msgstr "Odstoupit"
+
+msgctxt "owb"
+msgid "Withdrawn"
+msgstr "Odstoupeno"
+
+msgctxt "owb"
+msgid "Withdrawal requested"
+msgstr "Žádost o odstoupení"
+
+msgctxt "owb"
+msgid "Withdrawal requested %1$sx"
+msgstr "Žádost o odstoupení %1$sx"
+
+msgctxt "owb-email-preview"
+msgid "John"
+msgstr "Jan"
+
+msgctxt "owb-email-preview"
+msgid "Doe"
+msgstr "Novák"
+
+msgctxt "owb-email-preview"
+msgid "An example rejection reason."
+msgstr "Ukázkový důvod zamítnutí."
+
+msgctxt "owb"
+msgid "Requested"
+msgstr "Čeká na vyřízení"
+
+msgctxt "owb"
+msgid "Confirmed"
+msgstr "Potvrzeno"
+
+msgctxt "owb"
+msgid "Rejected"
+msgstr "Zamítnuto"
+
+msgctxt "owb"
+msgid "Sorry, we've detected a technical issue while submitting your withdrawal. Please try again - if the issue persists, please <a href=\"%s\">contact support</a> for help."
+msgstr "Při odesílání došlo k technické chybě. Zkuste to prosím znovu, a pokud to nepomůže, <a href=\"%s\">napište nám</a>."
+
+msgctxt "owb"
+msgid "Settings"
+msgstr "Nastavení"
+
+msgctxt "owb"
+msgid "Pending withdrawal"
+msgstr "Čeká na odstoupení"
+
+msgctxt "owb"
+msgid "Pending withdrawal (%s)"
+msgid_plural "Pending withdrawals (%s)"
+msgstr[0] "Čeká na odstoupení (%s)"
+msgstr[1] "Čeká na odstoupení (%s)"
+msgstr[2] "Čeká na odstoupení (%s)"
+
+msgctxt "owb"
+msgid "Withdrawn (%s)"
+msgid_plural "Withdrawn (%s)"
+msgstr[0] "Odstoupeno (%s)"
+msgstr[1] "Odstoupeno (%s)"
+msgstr[2] "Odstoupeno (%s)"
+
+msgctxt "owb"
+msgid "Requested (%s)"
+msgid_plural "Requested (%s)"
+msgstr[0] "Čeká na vyřízení (%s)"
+msgstr[1] "Čeká na vyřízení (%s)"
+msgstr[2] "Čeká na vyřízení (%s)"
+
+msgctxt "owb"
+msgid "Confirmed (%s)"
+msgid_plural "Confirmed (%s)"
+msgstr[0] "Potvrzeno (%s)"
+msgstr[1] "Potvrzeno (%s)"
+msgstr[2] "Potvrzeno (%s)"
+
+msgctxt "owb"
+msgid "Rejected (%s)"
+msgid_plural "Rejected (%s)"
+msgstr[0] "Zamítnuto (%s)"
+msgstr[1] "Zamítnuto (%s)"
+msgstr[2] "Zamítnuto (%s)"
+
+msgctxt "owb"
+msgid "General"
+msgstr "Obecné"
+
+msgctxt "owb"
+msgid "Configure your EU-compliant order withdrawal button. <a target=\"_blank\" href=\"https://vendidero.com/implementing-legally-compliant-eu-order-withdrawal-button-in-woocommerce\">Learn more</a>"
+msgstr "Nastavení tlačítka pro odstoupení od smlouvy podle práva EU. <a target=\"_blank\" href=\"https://vendidero.com/implementing-legally-compliant-eu-order-withdrawal-button-in-woocommerce\">Více informací</a>"
+
+msgctxt "owb"
+msgid "Withdrawal page"
+msgstr "Stránka pro odstoupení"
+
+msgctxt "owb"
+msgid "This page should contain your withdrawal form shortcode."
+msgstr "Stránka má obsahovat shortcode formuláře pro odstoupení."
+
+msgctxt "owb"
+msgid "Valid"
+msgstr "V pořádku"
+
+msgctxt "owb"
+msgid "Invalid: %1$s"
+msgstr "Chyba: %1$s"
+
+msgctxt "owb"
+msgid "Embed in footer"
+msgstr "Vložit do patičky"
+
+msgctxt "owb"
+msgid "Embed the withdrawal button directly in the footer. Disable this option if you plan to embed the page manually."
+msgstr "Vloží tlačítko přímo do patičky. Vypněte, pokud na stránku odkazujete sami."
+
+msgctxt "owb"
+msgid "Display everywhere"
+msgstr "Zobrazit všude"
+
+msgctxt "owb"
+msgid "Display the button on every page, not just on shop-related pages."
+msgstr "Tlačítko bude na všech stránkách, nejen na stránkách obchodu."
+
+msgctxt "owb"
+msgid "Guest validation"
+msgstr "Ověření hostů"
+
+msgctxt "owb"
+msgid "Choose how to validate guest withdrawal requests. Spam protection via a built-in honeypot field and IP limits apply."
+msgstr "Jak ověřovat žádosti nepřihlášených zákazníků. Proti spamu chrání skryté pole a limit na IP adresu."
+
+msgctxt "owb"
+msgid "Please note: As to current legal interpretation a validation lock would mean that a consumer who makes a typo might no longer be able to submit their withdrawal within the prescribed time limit—which directly contradicts the protective purpose of Section 356a of the German Civil Code (BGB). Please seek legal advise before using."
+msgstr "Pozor: podle současného výkladu by kvůli tvrdému ověření nemusel spotřebitel po překlepu stihnout odstoupit ve lhůtě, což odporuje účelu § 356a německého občanského zákoníku (BGB). Před zapnutím se poraďte s právníkem."
+
+msgctxt "owb"
+msgid "Enforce that the order number entered exists."
+msgstr "Zadané číslo objednávky musí existovat."
+
+msgctxt "owb"
+msgid "Order must exist and email must match the one from the original order."
+msgstr "Objednávka musí existovat a e-mail musí odpovídat objednávce."
+
+msgctxt "owb"
+msgid "Either order number or email address must exist."
+msgstr "Musí existovat číslo objednávky nebo e-mail."
+
+msgctxt "owb"
+msgid "Do not validate"
+msgstr "Neověřovat"
+
+msgctxt "owb"
+msgid "Partial withdrawals"
+msgstr "Částečné odstoupení"
+
+msgctxt "owb"
+msgid "Allow customers and verified guests to select which order items to withdraw."
+msgstr "Zákazníci a ověření hosté si můžou vybrat, od kterých položek odstoupí."
+
+msgctxt "owb"
+msgid "Mandatory fields"
+msgstr "Povinná pole"
+
+msgctxt "owb"
+msgid "Select fields that should be mandatory while submitting a new withdrawal"
+msgstr "Pole, která musí zákazník při odstoupení vyplnit"
+
+msgctxt "owb"
+msgid "Allow guests to enter additional information in a separate text field."
+msgstr "Hosté můžou do zvláštního pole napsat doplňující informace."
+
+msgctxt "owb"
+msgid "Non-refundable"
+msgstr "Bez možnosti odstoupit"
+
+msgctxt "owb"
+msgid "Choose certain product types to exclude from being withdrawn."
+msgstr "Typy produktů, od kterých nejde odstoupit."
+
+msgctxt "owb"
+msgid "Withdrawal period"
+msgstr "Lhůta pro odstoupení"
+
+msgctxt "owb"
+msgid "Choose the number of days, starting with the orders' completed date, to accept withdrawals for orders."
+msgstr "Kolik dní od dokončení objednávky se odstoupení přijímá."
+
+msgctxt "owb"
+msgid "Days"
+msgstr "dní"
+
+msgctxt "owb"
+msgid "Keep in mind that the withdrawal period does not begin until the customer receives the order. If necessary add a buffer period depending on your shipping process. Use 0 to make withdrawals available at any time."
+msgstr "Lhůta začíná běžet, až když zákazník objednávku dostane. Podle potřeby přidejte rezervu na doručení. Hodnota 0 znamená bez omezení."
+
+msgctxt "owb"
+msgid "Unverified requests"
+msgstr "Neověřené žádosti"
+
+msgctxt "owb"
+msgid "Do not adjust order status for unverified requests."
+msgstr "Neměnit stav objednávky u neověřených žádostí."
+
+msgctxt "owb"
+msgid "For some requests, the email address differs from the original stored within the order. Make sure these requests do not automatically set the pending withdrawal order status."
+msgstr "U některých žádostí se e-mail liší od e-mailu v objednávce. Takové žádosti nezmění stav objednávky na „Čeká na odstoupení“."
+
+msgctxt "owb"
+msgid "Contact email"
+msgstr "Kontaktní e-mail"
+
+msgctxt "owb"
+msgid "Please provide an email address where customers can contact you if they have any issues."
+msgstr "E-mail, na který se zákazníci můžou obrátit, když si nevědí rady."
+
+msgctxt "owb"
+msgid "My account page"
+msgstr "Stránka Můj účet"
+
+msgctxt "owb"
+msgid "On the my account page, add a link to create a new withdrawal request for the order in case available."
+msgstr "Přidá na stránku Můj účet odkaz pro odstoupení, pokud od objednávky odstoupit jde."
+
+msgctxt "owb"
+msgid "Virtual Product"
+msgstr "Virtuální produkt"
+
+msgctxt "owb"
+msgid "Downloadable Product"
+msgstr "Produkt ke stažení"
+
+msgctxt "owb"
+msgid "Deleted item %1$s."
+msgstr "Smazaná položka %1$s."
+
+msgctxt "owb"
+msgid "Updated item from %1$s to %2$s."
+msgstr "Položka změněna z %1$s na %2$s."
+
+msgctxt "owb"
+msgid "Added item %s."
+msgstr "Přidaná položka %s."
+
+msgctxt "owb-full-name-placeholder"
+msgid "Not specified"
+msgstr "Neuvedeno"
+
+msgctxt "owb-first-name"
+msgid "%1$s"
+msgstr "%1$s"
+
+msgctxt "owb-last-name"
+msgid "%1$s"
+msgstr "%1$s"
+
+msgctxt "owb-full-name"
+msgid "%1$s %2$s"
+msgstr "%1$s %2$s"
+
+msgctxt "owb-order-number"
+msgid "Not specified"
+msgstr "Neuvedeno"
+
+msgctxt "owb"
+msgid "WooCommerce"
+msgstr "WooCommerce"
+
+msgctxt "owb"
+msgid "Parent order changed from %1$s to %2$s."
+msgstr "Objednávka změněna z %1$s na %2$s."
+
+msgctxt "owb"
+msgid "Withdrawal status set to %s."
+msgstr "Stav odstoupení nastaven na %s."
+
+msgctxt "owb"
+msgid "A withdrawal request has been deleted:"
+msgstr "Žádost o odstoupení byla smazána:"
+
+msgctxt "owb"
+msgid "A withdrawal request has been updated:"
+msgstr "Zákazník upravil odstoupení od smlouvy:"
+
+msgctxt "owb"
+msgid "You’ve received a new withdrawal request:"
+msgstr "Zákazník odstoupil od smlouvy:"
+
+msgctxt "owb"
+msgid "Hi %s,"
+msgstr "Dobrý den, %s,"
+
+msgctxt "owb"
+msgid "Hi,"
+msgstr "Dobrý den,"
+
+msgctxt "owb"
+msgid "We’ve wanted to let you know that your withdrawal request has been reviewed and is hereby confirmed."
+msgstr "vaše odstoupení od smlouvy jsme posoudili a tímto ho potvrzujeme."
+
+msgctxt "owb"
+msgid "We’ve received your withdrawal request on %1$s at %2$s and it is now being processed."
+msgstr "vaše odstoupení od smlouvy jsme přijali %1$s v %2$s a teď ho vyřizujeme."
+
+msgctxt "owb"
+msgid "We regret to inform you that your withdrawal request has been rejected."
+msgstr "vaše odstoupení od smlouvy jsme bohužel museli zamítnout."
+
+msgctxt "owb"
+msgid "verified"
+msgstr "ověřený"
+
+msgctxt "owb"
+msgid "unknown"
+msgstr "neověřený"
+
+msgctxt "owb"
+msgid "Suspected order"
+msgstr "Pravděpodobná objednávka"
+
+msgctxt "owb"
+msgid "Withdrawal summary"
+msgstr "Souhrn odstoupení"
+
+msgctxt "owb"
+msgid "Received on"
+msgstr "Přijato"
+
+msgctxt "owb-datetime"
+msgid "%1$s at %2$s"
+msgstr "%1$s v %2$s"
+
+msgctxt "owb"
+msgid "Full name"
+msgstr "Jméno a příjmení"
+
+msgctxt "owb"
+msgid "As you requested, we have deleted your original withdrawal request to %1$s."
+msgstr "Podle vašeho přání jsme smazali původní odstoupení od objednávky %1$s."
+
+msgctxt "owb"
+msgid "As you requested, we have edited your original withdrawal request."
+msgstr "Podle vašeho přání jsme původní odstoupení upravili."
+
+msgctxt "owb"
+msgid "Edit withdrawal request"
+msgstr "Upravit odstoupení"
+
+msgctxt "owb"
+msgid "Choose items"
+msgstr "Vybrat položky"
+
+msgctxt "owb"
+msgid "More than one matching order found"
+msgstr "Našli jsme víc odpovídajících objednávek"
+
+msgctxt "owb"
+msgid "We could not find an order based on your criteria"
+msgstr "Podle zadaných údajů jsme objednávku nenašli"
+
+msgctxt "owb"
+msgid "Want to withdraw certain items only?"
+msgstr "Chcete odstoupit jen od některých položek?"
+
+msgctxt "owb"
+msgid "We found more than one order matching your criteria—please use the link below to edit your withdrawal or select a different order."
+msgstr "Zadaným údajům odpovídá víc objednávek. Přes odkaz níže můžete odstoupení upravit nebo vybrat jinou objednávku."
+
+msgctxt "owb"
+msgid "We could not find an order based on your criteria—please use the link below to select one of the orders matching your email address."
+msgstr "Podle zadaných údajů jsme objednávku nenašli. Přes odkaz níže vyberte jednu z objednávek na váš e-mail."
+
+msgctxt "owb"
+msgid "View order: %s"
+msgstr "Zobrazit objednávku: %s"
+
+msgctxt "owb"
+msgid "Edit withdrawal request: %s"
+msgstr "Upravit odstoupení: %s"
+
+msgctxt "owb"
+msgid "Choose items to withdraw now: %s"
+msgstr "Vybrat položky: %s"
+
+msgctxt "owb"
+msgid "Order #%1$s was placed on %2$s."
+msgstr "Objednávka č. %1$s ze dne %2$s."
+
+msgctxt "owb"
+msgid "I want to select the items to cancel manually."
+msgstr "Chci vybrat jen některé položky."
+
+msgctxt "owb"
+msgid "Select all"
+msgstr "Vybrat vše"
+
+msgctxt "owb"
+msgid "Non-withdrawable"
+msgstr "Nejde odstoupit"
+
+msgctxt "owb"
+msgid "Contract Identification, e.g. order number"
+msgstr "Číslo objednávky nebo jiné označení smlouvy"
+
+msgctxt "owb"
+msgid "Email (repeat)"
+msgstr "E-mail (znovu)"
+
+msgctxt "owb"
+msgid "Please select an order"
+msgstr "Vyberte objednávku"
+
+msgctxt "owb"
+msgid "Order #%1$s"
+msgstr "Objednávka č. %1$s"
+
+msgctxt "owb"
+msgid "Order"
+msgstr "Objednávka"
+
+msgctxt "owb"
+msgid "Please delete my original withdrawal request to %1$s."
+msgstr "Smažte moje původní odstoupení od objednávky %1$s."
+
+msgctxt "owb"
+msgid "Sorry, there are currently no orders available to withdraw. If you have questions regarding one of your orders, please <a href=\"%s\">contact support</a> for help."
+msgstr "Teď nemáte žádnou objednávku, od které by šlo odstoupit. S dotazy k objednávkám <a href=\"%s\">nám napište</a>."
+
+msgctxt "owb"
+msgid "Confirm withdrawal"
+msgstr "Potvrdit odstoupení od smlouvy"

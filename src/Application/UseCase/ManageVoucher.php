@@ -75,7 +75,7 @@ final readonly class ManageVoucher {
 					if ( RedemptionState::Held === $redemption->state ) {
 						$released = $redemption->transition( RedemptionState::Released, $now );
 						$this->redemptions->save( $released );
-						$changes->record( EventType::Released, $voucher, $released, $context );
+						$changes->record( EventType::release_of( $released ), $voucher, $released, $context );
 					}
 				}
 				$cancelled = $voucher->cancel( $now );

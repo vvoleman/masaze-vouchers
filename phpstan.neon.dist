@@ -6,5 +6,6 @@ parameters:
 		- views
 		- uninstall.php
 	scanFiles:
+		- tests/stubs/vendidero.php
 		- vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php
 		- vendor/php-stubs/woocommerce-stubs/woocommerce-packages-stubs.php

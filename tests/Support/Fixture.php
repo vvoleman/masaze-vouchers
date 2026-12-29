@@ -57,6 +57,7 @@ final class Fixture {
 	public FakeTemplateUsage $template_usage;
 	public FakeRenderer $renderer;
 	public RecordingMailer $mailer;
+	public InMemoryWithdrawals $withdrawals;
 	public Container $container;
 
 	public function __construct() {
@@ -73,6 +74,7 @@ final class Fixture {
 		$this->template_usage = new FakeTemplateUsage();
 		$this->renderer       = new FakeRenderer();
 		$this->mailer         = new RecordingMailer();
+		$this->withdrawals    = new InMemoryWithdrawals();
 
 		$this->container = new Container(
 			new Ports(
@@ -91,6 +93,7 @@ final class Fixture {
 				new FixedShopProfile(),
 				new PlainFormats(),
 				$this->mailer,
+				$this->withdrawals,
 			),
 			self::built_in( ... ),
 			static fn(): string => 'Poukaz',

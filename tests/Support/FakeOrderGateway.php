@@ -25,4 +25,11 @@ final class FakeOrderGateway implements OrderGateway {
 	public function number( int $order_id ): string {
 		return 'N' . $order_id;
 	}
+
+	/** @var array<int, string> */
+	public array $statuses = array();
+
+	public function status( int $order_id ): string {
+		return $this->statuses[ $order_id ] ?? '';
+	}
 }

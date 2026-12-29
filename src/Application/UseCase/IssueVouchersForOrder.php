@@ -27,6 +27,7 @@ use Vvoleman\Vouchers\Application\Port\RedemptionRepository;
 use Vvoleman\Vouchers\Application\Port\VoucherRepository;
 use Vvoleman\Vouchers\Application\UnitOfWork;
 use Vvoleman\Vouchers\Application\VoucherView;
+use Vvoleman\Vouchers\Application\Withdrawal\WithdrawalPlanner;
 use Vvoleman\Vouchers\Domain\Channel;
 use Vvoleman\Vouchers\Domain\Code\CodeGenerator;
 use Vvoleman\Vouchers\Domain\OrderLink;
@@ -52,6 +53,7 @@ final readonly class IssueVouchersForOrder {
 		private IssuanceSettings $settings,
 		private TemplateResolver $templates,
 		private Clock $clock,
+		private WithdrawalPlanner $withdrawals,
 	) {}
 
 	/**
@@ -64,17 +66,24 @@ final readonly class IssueVouchersForOrder {
 				$issued    = array();
 				$existing  = array();
 				$generator = new CodeGenerator( $this->settings->code_format() );
+				$plan      = $this->withdrawals->plan( $order_id, $this->vouchers->for_order( $order_id ) );
 				foreach ( $this->orders->lines( $order_id ) as $line ) {
 					$config = $this->catalog->voucher_config( $line->product_id, $line->variation_id );
 					if ( null === $config ) {
 						continue;
 					}
+					$missing = $plan->to_issue( $line->item_id );
 					for ( $index = 1; $index <= $line->quantity; $index++ ) {
 						$found = $this->vouchers->find_by_order_item( $line->item_id, $index );
 						if ( null !== $found ) {
 							$existing[] = $this->view( $found );
 							continue;
 						}
+						// Kusy, od kterých zákazník odstoupil, se nevystavují.
+						if ( $missing < 1 ) {
+							continue;
+						}
+						--$missing;
 						$voucher  = $this->add( $this->build( $line, $index, $config, $generator, $source ), $generator );
 						$issued[] = $changes->record( EventType::Issued, $voucher, null, new RedemptionContext( Channel::system() ) );
 					}

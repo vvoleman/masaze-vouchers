@@ -33,4 +33,11 @@ interface OrderGateway {
 	 * Číslo objednávky, jak ho vidí zákazník (může se lišit od ID).
 	 */
 	public function number( int $order_id ): string;
+
+	/**
+	 * Aktuální stav objednávky bez prefixu wc- ('' = objednávka neexistuje).
+	 *
+	 * @param int $order_id Objednávka.
+	 */
+	public function status( int $order_id ): string;
 }

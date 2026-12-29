@@ -52,6 +52,11 @@ final readonly class CalendarDate implements Stringable {
 		return new self( $first->format( 'Y-m-' ) . sprintf( '%02d', $day ) );
 	}
 
+	public function plus_days( int $days ): self {
+		$date = new DateTimeImmutable( $this->iso, new DateTimeZone( 'UTC' ) );
+		return new self( $date->modify( sprintf( '%+d days', $days ) )->format( 'Y-m-d' ) );
+	}
+
 	public function is_before( self $other ): bool {
 		return $this->iso < $other->iso;
 	}

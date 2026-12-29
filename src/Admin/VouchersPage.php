@@ -27,6 +27,7 @@ use Vvoleman\Vouchers\Domain\Exception\RedemptionNotFound;
 use Vvoleman\Vouchers\Domain\Exception\VoucherNotFound;
 use Vvoleman\Vouchers\Domain\RedemptionContext;
 use Vvoleman\Vouchers\Domain\RedemptionState;
+use Vvoleman\Vouchers\Domain\Withdrawal\WithdrawalStatus;
 use Vvoleman\Vouchers\Domain\VoucherState;
 use Vvoleman\Vouchers\Domain\VoucherType;
 
@@ -283,7 +284,8 @@ final readonly class VouchersPage implements Hookable {
 		}
 		echo '</tr></thead><tbody>';
 		foreach ( $detail->redemptions as $redemption ) {
-			$status = Labels::redemption( $redemption->state );
+			$is_block = $redemption->is_block();
+			$status   = $is_block ? __( 'Blocked', 'vvoleman-vouchers' ) : Labels::redemption( $redemption->state );
 			if ( RedemptionState::Held->value === $redemption->state && null !== $redemption->held_until ) {
 				/* translators: %s: date and time. */
 				$status .= ' ' . sprintf( __( 'until %s', 'vvoleman-vouchers' ), self::datetime( $redemption->held_until ) );
@@ -296,9 +298,28 @@ final readonly class VouchersPage implements Hookable {
 				submit_button( __( 'Revert redemption', 'vvoleman-vouchers' ), 'small', 'submit', false );
 				echo '</form></details>';
 			}
+			if ( $can_revert && $is_block && ! $this->has_open_withdrawal( $detail->voucher->order_id ) ) {
+				self::form_open( 'unblock', $detail->voucher->id, $redemption->id );
+				submit_button( __( 'Unblock', 'vvoleman-vouchers' ), 'small', 'submit', false );
+				echo '</form>';
+			}
 			echo '</td></tr>';
 		}
 		echo '</tbody></table>';
+	}
+
+	/**
+	 * Dokud obchod žádost nevyřídí, blokace drží. Odblokovat jde až po potvrzení odstoupení.
+	 *
+	 * @param int $order_id Objednávka.
+	 */
+	private function has_open_withdrawal( int $order_id ): bool {
+		foreach ( $this->container->ports->withdrawals->for_order( $order_id ) as $withdrawal ) {
+			if ( WithdrawalStatus::Open === $withdrawal->status ) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/**
@@ -369,7 +390,7 @@ final readonly class VouchersPage implements Hookable {
 		$capability = match ( $operation ) {
 			'pdf'    => Capabilities::VIEW,
 			'redeem' => Capabilities::REDEEM,
-			'edit', 'cancel', 'revert', 'resend' => Capabilities::MANAGE,
+			'edit', 'cancel', 'revert', 'unblock', 'resend' => Capabilities::MANAGE,
 			default  => null,
 		};
 		if ( null === $capability ) {
@@ -389,6 +410,7 @@ final readonly class VouchersPage implements Hookable {
 				'edit'   => $this->edit( $voucher_id, $input, $user ),
 				'cancel' => $this->cancel( $voucher_id, $input, $user ),
 				'revert' => $this->revert( $voucher_id, $redemption, $input, $user ),
+				'unblock' => $this->unblock( $voucher_id, $redemption, $user ),
 				'resend' => $this->resend( $voucher_id, $user ),
 			};
 		} catch ( Throwable $e ) {
@@ -444,6 +466,16 @@ final readonly class VouchersPage implements Hookable {
 		}
 		$this->container->change->revert( $redemption_id, new RedemptionContext( Channel::admin(), user_id: $user, note: VoucherForm::text( $input, 'reason' ) ) );
 		Notices::add( __( 'Redemption reverted.', 'vvoleman-vouchers' ) );
+	}
+
+	private function unblock( int $voucher_id, int $redemption_id, int $user ): void {
+		$voucher = $this->container->show->handle( $voucher_id );
+		$blocks  = array_filter( $voucher->redemptions, static fn( RedemptionView $r ): bool => $r->id === $redemption_id && $r->is_block() );
+		if ( array() === $blocks || $this->has_open_withdrawal( $voucher->voucher->order_id ) ) {
+			throw RedemptionNotFound::create();
+		}
+		$this->container->change->release( $redemption_id, new RedemptionContext( Channel::admin(), user_id: $user ) );
+		Notices::add( __( 'Voucher unblocked.', 'vvoleman-vouchers' ) );
 	}
 
 	private function resend( int $voucher_id, int $user ): void {

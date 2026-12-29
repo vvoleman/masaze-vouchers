@@ -16,6 +16,13 @@ Co plugin umí:
 - PHP API pro doplňky (`vvoleman_vouchers()`: lookup, consume, hold, extend_hold, consume_hold, release, revert) a hooky `vvoleman_vouchers/*`.
 - Pole „Pro koho je poukaz“ na produktu, blok živého náhledu poukazu, pokladna bez poštovní adresy a blok potvrzení objednávky s QR Platbou (každé jde vypnout v nastavení).
 
+Odstoupení od smlouvy (nepovinné napojení na plugin „EU Order Withdrawal Button for WooCommerce“ od vendidera, `src/Integration/Vendidero/`; bez něj se nic nemění):
+- Přijatá žádost navázaná na objednávku poukazy zablokuje (bez konce platnosti blokace), zamítnutí nebo smazání je odblokuje, potvrzení nepoužité zruší. Žádost s cizím e-mailem nic neblokuje.
+- Uplatněný, načatý nebo rezervovaný poukaz se sám neruší: zbytek se zablokuje a obchod dostane upozornění v poznámce a e-mailu. Po potvrzení jde v detailu poukazu odblokovat nebo zrušit.
+- Vždy se srovná celá objednávka podle aktuálních žádostí (`ApplyWithdrawals`, rozdělení kusů `WithdrawalPlan`), takže nezáleží na pořadí událostí a opakování nic nezmění.
+- Od poukazu jde odstoupit, i když je virtuální produkt. Pozdní žádost se přijme a označí, lhůta běží od prvního odeslání poukazu.
+- Čeština vendidera je v `languages/vendidero/`. Po úpravě `.po`: `wp i18n make-mo <soubor>.po <složka>` (`make i18n` ji nesestavuje).
+
 Zásady nové verze:
 - Kódy z `random_int`, dlouhé a bez zaměnitelných znaků (`CodeGenerator`).
 - PDF mimo veřejné `uploads/`, ke stažení jen přes ověřený odkaz.

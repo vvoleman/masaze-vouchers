@@ -3,7 +3,8 @@
  * Jeden záznam čerpání: načerpané nebo zablokované vstupy poukazu.
  *
  * Každé čerpání permanentky je samostatný záznam. Blokace (held) drží vstupy pro rezervaci,
- * dokud se nenačerpá, neuvolní nebo nevyprší.
+ * dokud se nenačerpá, neuvolní nebo nevyprší. Blokace kvůli odstoupení od smlouvy nemá konec:
+ * nevyprší sama a nejde načerpat, jen uvolnit.
  *
  * @package Vvoleman\Vouchers
  */
@@ -26,7 +27,7 @@ final readonly class Redemption {
 	 * @param Channel                $channel         Kanál.
 	 * @param string                 $reference       Odkaz na cizí záznam.
 	 * @param string|null            $idempotency_key Klíč operace, která záznam vytvořila.
-	 * @param DateTimeImmutable|null $held_until      Do kdy platí blokace (UTC).
+	 * @param DateTimeImmutable|null $held_until      Do kdy platí blokace (UTC), null = bez konce.
 	 * @param int|null               $user_id         Kdo záznam vytvořil.
 	 * @param string                 $note            Poznámka.
 	 * @param DateTimeImmutable      $created_at      Vytvořeno (UTC).
@@ -48,9 +49,6 @@ final readonly class Redemption {
 	) {
 		if ( $entries < 1 || $entries > Voucher::MAX_ENTRIES ) {
 			throw InvalidValue::because( 'A redemption covers 1 to 999 entries.' );
-		}
-		if ( RedemptionState::Held === $state && null === $held_until ) {
-			throw InvalidValue::because( 'A hold needs an expiry.' );
 		}
 	}
 
@@ -79,6 +77,29 @@ final readonly class Redemption {
 		return new self( null, $voucher_id, $entries, RedemptionState::Held, $context->channel, $context->reference, $context->idempotency_key, $until, $context->user_id, $context->note, $now, $now );
 	}
 
+	/**
+	 * Blokace kvůli odstoupení od smlouvy, bez konce platnosti.
+	 *
+	 * @param int               $voucher_id ID poukazu.
+	 * @param int               $entries    Počet vstupů.
+	 * @param RedemptionContext $context    Kontext s odkazem na žádost.
+	 * @param DateTimeImmutable $now        Teď.
+	 */
+	public static function block( int $voucher_id, int $entries, RedemptionContext $context, DateTimeImmutable $now ): self {
+		return new self( null, $voucher_id, $entries, RedemptionState::Held, Channel::withdrawal(), $context->reference, null, null, $context->user_id, $context->note, $now, $now );
+	}
+
+	/**
+	 * Drží vstupy kvůli odstoupení od smlouvy?
+	 */
+	public function is_block(): bool {
+		return RedemptionState::Held === $this->state && $this->is_from_withdrawal();
+	}
+
+	public function is_from_withdrawal(): bool {
+		return Channel::WITHDRAWAL === $this->channel->name;
+	}
+
 	public function with_id( int $id ): self {
 		return $this->copy( $this->state, $this->held_until, $this->updated_at, $id );
 	}
@@ -94,7 +115,7 @@ final readonly class Redemption {
 		if ( $this->state === $target ) {
 			return $this;
 		}
-		if ( ! $this->state->can_become( $target ) ) {
+		if ( ! $this->state->can_become( $target ) || ( $this->is_block() && RedemptionState::Released !== $target ) ) {
 			throw InvalidTransition::from( $this->state->value, $target->value );
 		}
 		return $this->copy( $target, $this->held_until, $now );
@@ -108,7 +129,7 @@ final readonly class Redemption {
 	 * @throws InvalidTransition|InvalidValue Když záznam není blokace nebo konec je v minulosti.
 	 */
 	public function extend( DateTimeImmutable $until, DateTimeImmutable $now ): self {
-		if ( RedemptionState::Held !== $this->state ) {
+		if ( RedemptionState::Held !== $this->state || $this->is_block() ) {
 			throw InvalidTransition::from( $this->state->value, RedemptionState::Held->value );
 		}
 		if ( $until <= $now ) {
