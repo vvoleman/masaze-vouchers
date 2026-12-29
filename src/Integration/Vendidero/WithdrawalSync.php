@@ -36,6 +36,9 @@ final class WithdrawalSync implements Hookable {
 		add_action( 'eu_owb_woocommerce_withdrawal_request_created', $this->created( ... ), 10, 2 );
 		add_action( 'eu_owb_woocommerce_withdrawal_request_confirmed', $this->confirmed( ... ), 10, 2 );
 		add_action( 'eu_owb_woocommerce_withdrawal_request_rejected', $this->rejected( ... ), 10, 2 );
+		// Od verze 2.5.0: zákazník vezme žádost zpět, obchod zapíše odstoupení ručně.
+		add_action( 'eu_owb_woocommerce_withdrawal_request_retracted', $this->rejected( ... ), 10, 2 );
+		add_action( 'eu_owb_woocommerce_manual_withdrawal_created', $this->confirmed( ... ), 10, 2 );
 		add_action( 'eu_owb_woocommerce_withdrawal_request_deleted', $this->withdrawn( ... ) );
 
 		add_action( 'woocommerce_before_order_object_save', $this->remember_parents( ... ) );

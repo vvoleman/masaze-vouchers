@@ -1,7 +1,8 @@
-# Český překlad pluginu EU Order Withdrawal Button for WooCommerce (vendidero).
+# Český překlad pluginu EU Order Withdrawal Button for WooCommerce (vendidero), verze 2.4.9 a připravovaná 2.5.0.
+# Ukončení předplatného (contract termination) z 2.5.0 zůstává anglicky, ve výchozím stavu je vypnuté.
 msgid ""
 msgstr ""
-"Project-Id-Version: EU Order Withdrawal Button for WooCommerce 2.4.9\n"
+"Project-Id-Version: EU Order Withdrawal Button for WooCommerce 2.5.0\n"
 "Language: cs_CZ\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1079,3 +1080,170 @@ msgstr "Teď nemáte žádnou objednávku, od které by šlo odstoupit. S dotazy
 msgctxt "owb"
 msgid "Confirm withdrawal"
 msgstr "Potvrdit odstoupení od smlouvy"
+
+msgctxt "owb"
+msgid "Received after the calculated withdrawal period (ended on %s). Please check whether the withdrawal is valid, e.g. based on the actual delivery date."
+msgstr "Přišlo po vypočtené lhůtě pro odstoupení (skončila %s). Zkontrolujte, jestli odstoupení platí, například podle skutečného data doručení."
+
+msgctxt "owb"
+msgid "Received after the calculated withdrawal period. Please check whether the withdrawal is valid, e.g. based on the actual delivery date."
+msgstr "Přišlo po vypočtené lhůtě pro odstoupení. Zkontrolujte, jestli odstoupení platí, například podle skutečného data doručení."
+
+msgctxt "owb"
+msgid "Withdrawal recorded manually."
+msgstr "Odstoupení zapsané ručně."
+
+msgctxt "owb"
+msgid "A %1$s has been recorded manually: %2$s."
+msgstr "Ručně zapsáno (%1$s): %2$s."
+
+msgctxt "owb"
+msgid "The customer has retracted the withdrawal request and keeps the order."
+msgstr "Zákazník vzal odstoupení zpět a objednávku si ponechává."
+
+msgctxt "owb"
+msgid "Late withdrawals"
+msgstr "Pozdní odstoupení"
+
+msgctxt "owb"
+msgid "Choose the number of additional days, after the withdrawal period, to still accept withdrawals. These requests are marked as possibly late and need to be checked manually."
+msgstr "Kolik dní po skončení lhůty se odstoupení ještě přijímá. Takové žádosti se označí jako možná pozdní a je potřeba je zkontrolovat ručně."
+
+msgctxt "owb"
+msgid "As the actual delivery date is unknown, the calculated withdrawal period may end before the actual withdrawal period, e.g. in case orders are completed on shipment. Requests received within these additional days are accepted but marked as possibly late so that you can check them manually. Use 0 to reject requests right after the withdrawal period."
+msgstr "Skutečné datum doručení plugin nezná, takže vypočtená lhůta může skončit dřív než ta skutečná, například když objednávku dokončíte už při odeslání. Žádosti v těchto dnech navíc se přijmou a označí jako možná pozdní, abyste je mohli zkontrolovat. Hodnota 0 znamená odmítat žádosti hned po skončení lhůty."
+
+msgctxt "owb"
+msgid "Withdrawal recorded manually as the order status has been changed from %1$s to %2$s."
+msgstr "Odstoupení zapsané ručně, protože se stav objednávky změnil z %1$s na %2$s."
+
+msgctxt "owb"
+msgid "Retracted"
+msgstr "Vzato zpět"
+
+msgctxt "owb"
+msgid "Retracted (%s)"
+msgid_plural "Retracted (%s)"
+msgstr[0] "Vzato zpět (%s)"
+msgstr[1] "Vzato zpět (%s)"
+msgstr[2] "Vzato zpět (%s)"
+
+msgctxt "owb"
+msgid "Keep order"
+msgstr "Ponechat objednávku"
+
+msgctxt "owb"
+msgid "The customer has retracted the withdrawal request and keeps the order:"
+msgstr "Zákazník vzal odstoupení zpět a objednávku si ponechává:"
+
+msgctxt "owb"
+msgid "Keep my order"
+msgstr "Ponechat objednávku"
+
+msgctxt "owb"
+msgid "Changed your mind?"
+msgstr "Rozmysleli jste si to?"
+
+msgctxt "owb"
+msgid "As long as we have not processed your withdrawal request, you may retract it and keep your order instead."
+msgstr "Dokud vaše odstoupení nevyřídíme, můžete ho vzít zpět a objednávku si ponechat."
+
+msgctxt "owb"
+msgid "Withdrawal request retracted"
+msgstr "Odstoupení od smlouvy vzato zpět"
+
+msgctxt "owb"
+msgid "Withdrawal request retracted emails are sent to chosen recipient(s) when a customer retracts a withdrawal request to keep the order."
+msgstr "E-mail odejde zvoleným příjemcům, když zákazník vezme odstoupení zpět a objednávku si ponechá."
+
+msgctxt "owb"
+msgid "[{site_title}]: Withdrawal request to {order_number} retracted"
+msgstr "[{site_title}]: Zákazník vzal zpět odstoupení od objednávky {order_number}"
+
+msgctxt "owb"
+msgid "Withdrawal request retracted: {order_number}"
+msgstr "Odstoupení vzato zpět: {order_number}"
+
+msgctxt "owb"
+msgid "Sorry, we were unable to find your withdrawal request. Please use the link from the email we have sent to you - if the issue persists, please <a href=\"%s\">contact support</a> for help."
+msgstr "Vaše odstoupení jsme nenašli. Použijte prosím odkaz z e-mailu, který jsme vám poslali, a pokud to nepomůže, <a href=\"%s\">napište nám</a>."
+
+msgctxt "owb"
+msgid "You have retracted your withdrawal request on %1$s at %2$s. You keep your order %3$s."
+msgstr "Odstoupení jste vzali zpět %1$s v %2$s. Objednávka %3$s vám zůstává."
+
+msgctxt "owb"
+msgid "You have retracted your withdrawal request and keep your order."
+msgstr "Odstoupení jste vzali zpět a objednávka vám zůstává."
+
+msgctxt "owb"
+msgid "Your withdrawal request has already been processed and can no longer be retracted. Please <a href=\"%s\">contact us</a> in case you would like to keep your order."
+msgstr "Vaše odstoupení jsme už vyřídili a nejde ho vzít zpět. Pokud si chcete objednávku ponechat, <a href=\"%s\">napište nám</a>."
+
+msgctxt "owb"
+msgid "You have submitted a withdrawal request for your order %1$s on %2$s at %3$s. Changed your mind? Retract your withdrawal request and keep your order instead."
+msgstr "Od objednávky %1$s jste odstoupili %2$s v %3$s. Rozmysleli jste si to? Vezměte odstoupení zpět a objednávku si ponechte."
+
+msgctxt "owb"
+msgid "Your withdrawal request"
+msgstr "Vaše odstoupení od smlouvy"
+
+msgctxt "owb"
+msgid "Retract withdrawal and keep order"
+msgstr "Vzít odstoupení zpět a ponechat objednávku"
+
+msgctxt "owb-withdrawal-status"
+msgid "%s (possibly late)"
+msgstr "%s (možná pozdní)"
+
+msgctxt "owb"
+msgid "%1$s recorded manually on %2$s @ %3$s for <a href=\"mailto:%4$s\">%5$s</a>"
+msgstr "%1$s: zapsáno ručně %2$s v %3$s, <a href=\"mailto:%4$s\">%5$s</a>"
+
+msgctxt "owb"
+msgid "Retracted by the customer %1$s at %2$s"
+msgstr "Zákazník vzal zpět %1$s v %2$s"
+
+msgctxt "owb"
+msgid "Retracted by the customer"
+msgstr "Zákazník vzal zpět"
+
+msgctxt "owb"
+msgid "Record withdrawal"
+msgstr "Zapsat odstoupení"
+
+msgctxt "owb"
+msgid "Record a withdrawal the customer declared by other means, e.g. by phone or email. No emails are sent to the customer."
+msgstr "Zapište odstoupení, které zákazník oznámil jinak, například telefonem nebo e-mailem. Zákazníkovi se nic neposílá."
+
+msgctxt "owb"
+msgid "Time"
+msgstr "Čas"
+
+msgctxt "owb"
+msgid "Note"
+msgstr "Poznámka"
+
+msgctxt "owb"
+msgid "e.g. Customer withdrew by phone."
+msgstr "např. Zákazník odstoupil telefonicky."
+
+msgctxt "owb"
+msgid "Are you sure to record the withdrawal?"
+msgstr "Opravdu chcete odstoupení zapsat?"
+
+msgctxt "owb"
+msgid "This order does not contain any items left to withdraw or has a pending withdrawal request."
+msgstr "Objednávka už nemá položky, od kterých by šlo odstoupit, nebo má nevyřízenou žádost."
+
+msgctxt "owb"
+msgid "Please choose at least one item to record the withdrawal for."
+msgstr "Vyberte aspoň jednu položku, od které zákazník odstupuje."
+
+msgctxt "owb"
+msgid "The withdrawal could not be recorded."
+msgstr "Odstoupení se nepodařilo zapsat."
+
+msgctxt "owb"
+msgid "Keep my order: %s"
+msgstr "Ponechat objednávku: %s"
