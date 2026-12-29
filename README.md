@@ -20,7 +20,7 @@ Odstoupení od smlouvy (nepovinné napojení na plugin „EU Order Withdrawal Bu
 - Přijatá žádost navázaná na objednávku poukazy zablokuje (bez konce platnosti blokace), zamítnutí nebo smazání je odblokuje, potvrzení nepoužité zruší. Žádost s cizím e-mailem nic neblokuje.
 - Uplatněný, načatý nebo rezervovaný poukaz se sám neruší: zbytek se zablokuje a obchod dostane upozornění v poznámce a e-mailu. Po potvrzení jde v detailu poukazu odblokovat nebo zrušit.
 - Vždy se srovná celá objednávka podle aktuálních žádostí (`ApplyWithdrawals`, rozdělení kusů `WithdrawalPlan`), takže nezáleží na pořadí událostí a opakování nic nezmění.
-- Od poukazu jde odstoupit, i když je virtuální produkt. Pozdní žádost se přijme a označí, lhůta běží od prvního odeslání poukazu.
+- Od poukazu jde odstoupit, i když je virtuální produkt. Pozdní žádost se přijme a označí, lhůta běží od prvního odeslání poukazu a z víkendu nebo svátku se posouvá na další pracovní den (české svátky podle země obchodu, jiné přes filtr `vvoleman_vouchers/is_holiday`).
 - Čeština vendidera je v `languages/vendidero/`. Po úpravě `.po`: `wp i18n make-mo <soubor>.po <složka>` (`make i18n` ji nesestavuje).
 
 Zásady nové verze:

@@ -77,7 +77,7 @@ final class Container {
 		$this->cancel_order      = new CancelOrderVouchers( $this->work, $this->locator, $p->vouchers, $p->redemptions, $p->clock, $withdrawal_planner );
 		$this->send              = new SendOrderVouchers( $this->work, $p->vouchers, $this->documents, $p->mailer, $withdrawal_planner, $p->log );
 		$this->apply_withdrawals = new ApplyWithdrawals( $this->work, $this->locator, $p->vouchers, $p->redemptions, $withdrawal_planner, $p->clock );
-		$this->withdrawal_period = new WithdrawalPeriod( $p->vouchers, $p->log, $p->clock );
+		$this->withdrawal_period = new WithdrawalPeriod( $p->vouchers, $p->log, $p->clock, $p->holidays );
 		$this->readiness         = new OrderReadiness( $p->orders, $p->issuance );
 		$this->show              = new ShowVoucher( $p->vouchers, $p->redemptions, $p->log, $p->clock );
 		$this->download          = new DownloadVoucher( $this->work, $p->vouchers, $this->documents );

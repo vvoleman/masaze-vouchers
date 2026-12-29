@@ -1,7 +1,8 @@
 <?php
 /**
  * Lhůta pro odstoupení: běží ode dne po doručení poukazu e-mailem. Pozdní žádost se neodmítá,
- * jen se obchodu označí.
+ * jen se obchodu označí. Když poslední den připadne na víkend nebo svátek, končí lhůta
+ * nejbližší následující pracovní den (§ 607 občanského zákoníku).
  *
  * @package Vvoleman\Vouchers
  */
@@ -14,12 +15,13 @@ use DateTimeImmutable;
 use Vvoleman\Vouchers\Application\EventType;
 use Vvoleman\Vouchers\Application\Port\Clock;
 use Vvoleman\Vouchers\Application\Port\EventLog;
+use Vvoleman\Vouchers\Application\Port\Holidays;
 use Vvoleman\Vouchers\Application\Port\VoucherRepository;
 use Vvoleman\Vouchers\Domain\CalendarDate;
 
 final readonly class WithdrawalPeriod {
 
-	public function __construct( private VoucherRepository $vouchers, private EventLog $log, private Clock $clock ) {}
+	public function __construct( private VoucherRepository $vouchers, private EventLog $log, private Clock $clock, private Holidays $holidays ) {}
 
 	/**
 	 * Den, kdy zákazník dostal poslední poukaz objednávky. Opakované odeslání lhůtu neposouvá.
@@ -57,6 +59,9 @@ final readonly class WithdrawalPeriod {
 			return null;
 		}
 		$deadline = $delivered->plus_days( $days );
+		while ( $deadline->is_weekend() || $this->holidays->is_holiday( $deadline ) ) {
+			$deadline = $deadline->plus_days( 1 );
+		}
 		return CalendarDate::of( $received_at, $this->clock->timezone() )->is_after( $deadline ) ? $deadline : null;
 	}
 }

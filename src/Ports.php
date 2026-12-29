@@ -15,6 +15,7 @@ use Vvoleman\Vouchers\Application\Port\DocumentRenderer;
 use Vvoleman\Vouchers\Application\Port\EventDispatcher;
 use Vvoleman\Vouchers\Application\Port\EventLog;
 use Vvoleman\Vouchers\Application\Port\Formats;
+use Vvoleman\Vouchers\Application\Port\Holidays;
 use Vvoleman\Vouchers\Application\Port\IssuanceSettings;
 use Vvoleman\Vouchers\Application\Port\OrderGateway;
 use Vvoleman\Vouchers\Application\Port\ProductCatalog;
@@ -46,5 +47,6 @@ final readonly class Ports {
 		public Formats $formats,
 		public VoucherMailer $mailer,
 		public WithdrawalRegistry $withdrawals,
+		public Holidays $holidays,
 	) {}
 }

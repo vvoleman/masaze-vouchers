@@ -58,6 +58,7 @@ final class Fixture {
 	public FakeRenderer $renderer;
 	public RecordingMailer $mailer;
 	public InMemoryWithdrawals $withdrawals;
+	public FixedHolidays $holidays;
 	public Container $container;
 
 	public function __construct() {
@@ -75,6 +76,7 @@ final class Fixture {
 		$this->renderer       = new FakeRenderer();
 		$this->mailer         = new RecordingMailer();
 		$this->withdrawals    = new InMemoryWithdrawals();
+		$this->holidays       = new FixedHolidays();
 
 		$this->container = new Container(
 			new Ports(
@@ -94,6 +96,7 @@ final class Fixture {
 				new PlainFormats(),
 				$this->mailer,
 				$this->withdrawals,
+				$this->holidays,
 			),
 			self::built_in( ... ),
 			static fn(): string => 'Poukaz',

@@ -45,6 +45,17 @@ final class WithdrawalPeriodTest extends TestCase {
 		self::assertSame( '2026-06-15', $this->f->container->withdrawal_period->delivered_on( 7 )?->iso );
 	}
 
+	public function test_deadline_on_weekend_or_holiday_moves_to_next_working_day(): void {
+		// Doručeno v pondělí 15. 6. 2026, 12 dní vychází na sobotu 27. 6., pondělí 29. 6. je pracovní den.
+		$this->f->container->send->handle( 7 );
+		self::assertNull( $this->missed( '2026-06-29 12:00', 12 ) );
+		self::assertSame( '2026-06-29', $this->missed( '2026-06-30 12:00', 12 ) );
+
+		$this->f->holidays->days = array( '2026-06-29' );
+		self::assertNull( $this->missed( '2026-06-30 12:00', 12 ) );
+		self::assertSame( '2026-06-30', $this->missed( '2026-07-01 12:00', 12 ) );
+	}
+
 	public function test_period_does_not_run_before_delivery_or_without_limit(): void {
 		self::assertNull( $this->f->container->withdrawal_period->delivered_on( 7 ) );
 		self::assertNull( $this->missed( '2027-06-15 12:00' ) );

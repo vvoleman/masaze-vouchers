@@ -36,6 +36,7 @@ use Vvoleman\Vouchers\Tests\Support\FixedShopProfile;
 use Vvoleman\Vouchers\Tests\Support\PlainFormats;
 use Vvoleman\Vouchers\Tests\Support\RecordingMailer;
 use Vvoleman\Vouchers\Tests\Support\FakeProductCatalog;
+use Vvoleman\Vouchers\Tests\Support\FixedHolidays;
 use Vvoleman\Vouchers\Tests\Support\Fixture;
 use Vvoleman\Vouchers\Tests\Support\FixedIssuanceSettings;
 use Vvoleman\Vouchers\Tests\Support\FrozenClock;
@@ -150,7 +151,7 @@ final class RepositoriesTest extends TestCase {
 		$clock      = new FrozenClock();
 		$dispatcher = new RecordingDispatcher();
 		$container  = new Container(
-			new Ports( $this->vouchers, $this->redemptions, $this->log, new DatabaseTransaction( $this->db ), $dispatcher, $clock, new FakeOrderGateway(), new FakeProductCatalog(), new FixedIssuanceSettings(), new DbTemplateRepository( $this->db ), new FakeTemplateUsage(), new FakeRenderer(), new FixedShopProfile(), new PlainFormats(), new RecordingMailer(), new NoWithdrawals() ),
+			new Ports( $this->vouchers, $this->redemptions, $this->log, new DatabaseTransaction( $this->db ), $dispatcher, $clock, new FakeOrderGateway(), new FakeProductCatalog(), new FixedIssuanceSettings(), new DbTemplateRepository( $this->db ), new FakeTemplateUsage(), new FakeRenderer(), new FixedShopProfile(), new PlainFormats(), new RecordingMailer(), new NoWithdrawals(), new FixedHolidays() ),
 			Fixture::built_in( ... ),
 			static fn(): string => 'voucher',
 		);

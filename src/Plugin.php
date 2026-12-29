@@ -70,6 +70,7 @@ use Vvoleman\Vouchers\Settings\VoucherSettings;
 use Vvoleman\Vouchers\WooCommerce\CartLimit;
 use Vvoleman\Vouchers\WooCommerce\OrderVouchers;
 use Vvoleman\Vouchers\WooCommerce\ProductVoucherFields;
+use Vvoleman\Vouchers\WooCommerce\ShopHolidays;
 use Vvoleman\Vouchers\WooCommerce\WcOrderGateway;
 use Vvoleman\Vouchers\WooCommerce\WcProductCatalog;
 use LogicException;
@@ -201,6 +202,7 @@ final class Plugin {
 				$formats,
 				new WcVoucherMailer( $formats ),
 				VendideroWithdrawals::is_available() ? new VendideroWithdrawals() : new NoWithdrawals(),
+				new ShopHolidays(),
 			),
 			static fn(): TemplateDefinition => BuiltInTemplate::definition(
 				__( 'Gift voucher', 'vvoleman-vouchers' ),

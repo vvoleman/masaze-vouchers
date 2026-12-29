@@ -57,6 +57,10 @@ final readonly class CalendarDate implements Stringable {
 		return new self( $date->modify( sprintf( '%+d days', $days ) )->format( 'Y-m-d' ) );
 	}
 
+	public function is_weekend(): bool {
+		return (int) ( new DateTimeImmutable( $this->iso, new DateTimeZone( 'UTC' ) ) )->format( 'N' ) >= 6;
+	}
+
 	public function is_before( self $other ): bool {
 		return $this->iso < $other->iso;
 	}
